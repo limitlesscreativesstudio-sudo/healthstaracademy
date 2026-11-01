@@ -5,7 +5,7 @@ import HeroBanner from "@/components/HeroBanner";
 import SEO from "@/components/SEO";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbs";
 import studentBloodPressure from "@/assets/student-blood-pressure.jpg";
-import { useState, useMemo } from "react";
+import { useState, useMemo, type ReactNode } from "react";
 import { getNextUpcomingCohort, getCohortDeadlines } from "@/data/cohortSchedule";
 
 const ENROLLMENT_LINK = "/pre-qualification";
@@ -32,7 +32,7 @@ const AdmissionsPage = () => {
     "$175 non-refundable application fee",
   ];
 
-  const faqs = [
+  const faqs: { question: string; answer: string; answerNode?: ReactNode }[] = [
     { question: "Do you offer payment plans?", answer: "Yes! We accept payments through Stripe, which offers flexible options including Klarna, Afterpay, Zip, and Apple Pay for full tuition payment or payment plans. We've also partnered with Self-Help Federal Credit Union and Denefits for additional financing. Denefits offers no credit check financing with guaranteed approvals and instant pre-approval decisions." },
     { question: "What is the refund policy?", answer: "Students who withdraw within 5 days of the program start date are entitled to a tuition refund minus a $495 administrative fee (maximum refund: $2,004). After 5 days, no tuition refund is available. The $175 application fee is non-refundable in all cases. See our Refund Policy page for full details." },
     { question: "What's the difference between the $175 application fee and the $495 administrative fee?", answer: "They are two separate fees. The $175 application fee is paid upfront with your enrollment application and covers application review and seat reservation — it is non-refundable. The $495 administrative fee only applies if you enroll and then withdraw within 5 days of program start; it is deducted from your tuition refund. Students who complete the program never pay the $495 fee." },
@@ -45,6 +45,15 @@ const AdmissionsPage = () => {
     { question: "Where are the clinical sites?", answer: "Clinical training is held at approved healthcare facilities in Stockton, Lodi, and Hayward—with plans to expand throughout California." },
     { question: "Do I get any equipment or materials?", answer: "Yes! All students are provided a Chromebook to use during the program for accessing course materials (must be returned upon completion). Your tuition also includes textbooks, workbook, uniform, BP cuff/stethoscope, and lab supplies." },
     { question: `What is the deadline for the ${nextCohort.startDate} cohort, and what happens if my documents are submitted late?`, answer: `The application deadline for the ${nextCohort.startDate} cohort is ${getCohortDeadlines(nextCohort).applyByLabel}. All required documents, enrollment application, and tuition payment must be completed by this date. If your documents are submitted after the deadline, your enrollment may be deferred to the next available cohort. We cannot guarantee a spot in your preferred cohort if materials are received late. Contact us at (209) 323-4169 if you need assistance meeting the deadline.` },
+    {
+      question: "My CNA certificate expired. Do I have to take the whole program again?",
+      answer: "Not always. The California Department of Public Health (CDPH) says that if your CNA certificate has been expired for less than two years and you did not meet the renewal requirements, you can reactivate it by submitting the renewal application (CDPH 283C) and passing the Competency Evaluation Examination with a CDPH approved testing vendor within two years of your certificate's expiration date. Your own status is decided by CDPH, so read the full steps on the CDPH renewal page before you plan. If you need to train again, start with the 2 minute eligibility check.",
+      answerNode: (
+        <p className="text-gray-dark leading-relaxed">
+          Not always. The California Department of Public Health (CDPH) says that if your CNA certificate has been expired for less than two years and you did not meet the renewal requirements, you can reactivate it by submitting the renewal application (CDPH 283C) and passing the Competency Evaluation Examination with a CDPH approved testing vendor within two years of your certificate's expiration date. Your own status is decided by CDPH, so read the full steps on the <a href="https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/How-to-Complete-Your-Renewal-Application.aspx" target="_blank" rel="noopener noreferrer" className="text-purple hover:underline">CDPH renewal page</a> before you plan. If you need to train again, start with the <Link to="/pre-qualification" className="text-purple hover:underline">2 minute eligibility check</Link>.
+        </p>
+      ),
+    },
   ];
 
   const faqStructuredData = {
@@ -397,7 +406,7 @@ const AdmissionsPage = () => {
                 </button>
                 {openFaq === index && (
                   <div className="pb-6 pl-9 animate-fade-in">
-                    <p className="text-gray-dark leading-relaxed">{faq.answer}</p>
+                    {faq.answerNode ? faq.answerNode : <p className="text-gray-dark leading-relaxed">{faq.answer}</p>}
                   </div>
                 )}
               </div>
