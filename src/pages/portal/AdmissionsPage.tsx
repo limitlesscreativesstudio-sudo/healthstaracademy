@@ -5,7 +5,7 @@ import HeroBanner from "@/components/HeroBanner";
 import SEO from "@/components/SEO";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbs";
 import studentBloodPressure from "@/assets/student-blood-pressure.jpg";
-import { useState, useMemo } from "react";
+import { useState, useMemo, type ReactNode } from "react";
 import { getNextUpcomingCohort, getCohortDeadlines } from "@/data/cohortSchedule";
 
 const ENROLLMENT_LINK = "/pre-qualification";
@@ -32,7 +32,7 @@ const AdmissionsPage = () => {
     "$175 non-refundable application fee",
   ];
 
-  const faqs = [
+  const faqs: { question: string; answer: string; answerNode?: ReactNode }[] = [
     { question: "Do you offer payment plans?", answer: "Yes! We accept payments through Stripe, which offers flexible options including Klarna, Afterpay, Zip, and Apple Pay for full tuition payment or payment plans. We've also partnered with Self-Help Federal Credit Union and Denefits for additional financing. Denefits offers no credit check financing with guaranteed approvals and instant pre-approval decisions." },
     { question: "What is the refund policy?", answer: "Students who withdraw within 5 days of the program start date are entitled to a tuition refund minus a $495 administrative fee (maximum refund: $2,004). After 5 days, no tuition refund is available. The $175 application fee is non-refundable in all cases. See our Refund Policy page for full details." },
     { question: "What's the difference between the $175 application fee and the $495 administrative fee?", answer: "They are two separate fees. The $175 application fee is paid upfront with your enrollment application and covers application review and seat reservation — it is non-refundable. The $495 administrative fee only applies if you enroll and then withdraw within 5 days of program start; it is deducted from your tuition refund. Students who complete the program never pay the $495 fee." },
