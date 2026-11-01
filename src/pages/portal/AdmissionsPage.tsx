@@ -45,6 +45,15 @@ const AdmissionsPage = () => {
     { question: "Where are the clinical sites?", answer: "Clinical training is held at approved healthcare facilities in Stockton, Lodi, and Hayward—with plans to expand throughout California." },
     { question: "Do I get any equipment or materials?", answer: "Yes! All students are provided a Chromebook to use during the program for accessing course materials (must be returned upon completion). Your tuition also includes textbooks, workbook, uniform, BP cuff/stethoscope, and lab supplies." },
     { question: `What is the deadline for the ${nextCohort.startDate} cohort, and what happens if my documents are submitted late?`, answer: `The application deadline for the ${nextCohort.startDate} cohort is ${getCohortDeadlines(nextCohort).applyByLabel}. All required documents, enrollment application, and tuition payment must be completed by this date. If your documents are submitted after the deadline, your enrollment may be deferred to the next available cohort. We cannot guarantee a spot in your preferred cohort if materials are received late. Contact us at (209) 323-4169 if you need assistance meeting the deadline.` },
+    {
+      question: "My CNA certificate expired. Do I have to take the whole program again?",
+      answer: "Not always. The California Department of Public Health (CDPH) says that if your CNA certificate has been expired for less than two years and you did not meet the renewal requirements, you can reactivate it by submitting the renewal application (CDPH 283C) and passing the Competency Evaluation Examination with a CDPH approved testing vendor within two years of your certificate's expiration date. Your own status is decided by CDPH, so read the full steps on the CDPH renewal page before you plan. If you need to train again, start with the 2 minute eligibility check.",
+      answerNode: (
+        <p className="text-gray-dark leading-relaxed">
+          Not always. The California Department of Public Health (CDPH) says that if your CNA certificate has been expired for less than two years and you did not meet the renewal requirements, you can reactivate it by submitting the renewal application (CDPH 283C) and passing the Competency Evaluation Examination with a CDPH approved testing vendor within two years of your certificate's expiration date. Your own status is decided by CDPH, so read the full steps on the <a href="https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/How-to-Complete-Your-Renewal-Application.aspx" target="_blank" rel="noopener noreferrer" className="text-purple hover:underline">CDPH renewal page</a> before you plan. If you need to train again, start with the <Link to="/pre-qualification" className="text-purple hover:underline">2 minute eligibility check</Link>.
+        </p>
+      ),
+    },
   ];
 
   const faqStructuredData = {
