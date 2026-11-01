@@ -406,7 +406,7 @@ const AdmissionsPage = () => {
                 </button>
                 {openFaq === index && (
                   <div className="pb-6 pl-9 animate-fade-in">
-                    <p className="text-gray-dark leading-relaxed">{faq.answer}</p>
+                    {faq.answerNode ? faq.answerNode : <p className="text-gray-dark leading-relaxed">{faq.answer}</p>}
                   </div>
                 )}
               </div>
