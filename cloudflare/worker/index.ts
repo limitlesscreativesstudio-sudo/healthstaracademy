@@ -590,7 +590,7 @@ export default {
 
     if (req.method === "OPTIONS" && path.startsWith("/api/")) return new Response(null, { status: 204, headers: corsHeaders(req) });
 
-    if (/^\/(portal|admin|~oauth)(\/|$)/.test(path) && env.PORTAL_ORIGIN) {
+    if (/^\/(portal|admin|~oauth|\.lovable)(\/|$)/.test(path) && env.PORTAL_ORIGIN && new URL(env.PORTAL_ORIGIN).host !== url.host) {
       return Response.redirect(`${env.PORTAL_ORIGIN}${path}${url.search}`, 302);
     }
 

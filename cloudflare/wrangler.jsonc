@@ -1,6 +1,6 @@
 // Health Star Academy public site on Cloudflare Workers.
 // Built and deployed by Cloudflare Workers Builds from this repository:
-//   build:  VITE_PORTAL_ORIGIN=https://healthstaracademy.org VITE_HSA_API_BASE= npm run build
+//   build:  VITE_PORTAL_ORIGIN=https://portal.healthstaracademy.org VITE_HSA_API_BASE= npm run build
 //   deploy: npx wrangler deploy -c cloudflare/wrangler.jsonc
 // The Lovable build ignores this folder.
 {
@@ -15,7 +15,7 @@
     "directory": "../dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/sitemap.xml", "/staff/*", "/portal", "/portal/*", "/admin", "/admin/*", "/~oauth/*"]
+    "run_worker_first": ["/api/*", "/sitemap.xml", "/staff/*", "/portal", "/portal/*", "/admin", "/admin/*", "/~oauth/*", "/.lovable/*"]
   },
   "kv_namespaces": [{ "binding": "HSA", "id": "7227461d415542269db0fefe807e791c" }],
   "ai": { "binding": "AI" },
@@ -24,7 +24,7 @@
   "vars": {
     "SUPABASE_URL": "https://pguwdjjpeogrxldcrvof.supabase.co",
     "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBndXdkampwZW9ncnhsZGNydm9mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA5NjkyNDUsImV4cCI6MjA4NjU0NTI0NX0.Ls1XUwIs_RNvencZ0pQhozYa4IyngotIZV08HPbtQu4",
-    "PORTAL_ORIGIN": "https://healthstaracademy.org",
+    "PORTAL_ORIGIN": "https://portal.healthstaracademy.org",
     "SITE_ORIGIN": "https://healthstaracademy.org"
   }
 }
