@@ -165,7 +165,7 @@ Deno.serve(async (req) => {
       }
 
       const { data: inviterProfile } = await admin.from("profiles").select("full_name").eq("user_id", caller.id).maybeSingle();
-      const acceptUrl = `${origin || "https://healthstaracademy.org"}/portal/accept-invite?token=${token}`;
+      const acceptUrl = `${origin || req.headers.get("origin") || "https://portal.healthstaracademy.org"}/portal/accept-invite?token=${token}`;
       const mailRes = await sendInviteEmail({
         to: normalized,
         courseTitle: course.title,

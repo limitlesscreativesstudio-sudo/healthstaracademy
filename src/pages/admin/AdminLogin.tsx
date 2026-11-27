@@ -51,7 +51,7 @@ const AdminLogin = () => {
     setLoading(true);
     try {
       const { error } = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
+        redirect_uri: `${window.location.origin}/admin`,
         extraParams: {
           login_hint: "healthstaracademy01@gmail.com",
           prompt: "select_account",

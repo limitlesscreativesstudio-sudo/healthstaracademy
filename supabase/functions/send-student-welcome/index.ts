@@ -14,18 +14,15 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 
-const SITE = "https://healthstaracademy.lovable.app";
-const LOGIN_URL = `${SITE}/portal/teach/login`;
-const RESET_REDIRECT = `${SITE}/portal/teach/update-password`;
-
 function buildHtml(opts: {
   name: string;
   email: string;
   tempPassword?: string | null;
   resetLink: string;
+  loginUrl: string;
   courseTitle?: string | null;
 }) {
-  const { name, email, tempPassword, resetLink, courseTitle } = opts;
+  const { name, email, tempPassword, resetLink, loginUrl, courseTitle } = opts;
   return `<!doctype html>
 <html><body style="margin:0;padding:0;background-color:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#2D2D47;">
   <div style="max-width:600px;margin:0 auto;padding:24px;">
@@ -43,7 +40,7 @@ function buildHtml(opts: {
 
     <div style="background:#F5F3FF;border-radius:10px;padding:16px;margin:20px 0;">
       <p style="margin:0 0 8px;font-size:14px;"><strong>How to sign in</strong></p>
-      <p style="margin:0 0 6px;font-size:14px;">1. Go to <a href="${LOGIN_URL}" style="color:#7C4DFF;">${LOGIN_URL}</a></p>
+      <p style="margin:0 0 6px;font-size:14px;">1. Go to <a href="${loginUrl}" style="color:#7C4DFF;">${loginUrl}</a></p>
       <p style="margin:0 0 6px;font-size:14px;">2. Email: <strong>${email}</strong></p>
       ${tempPassword ? `<p style="margin:0 0 6px;font-size:14px;">3. Temporary password: <strong>${tempPassword}</strong></p>` : `<p style="margin:0 0 6px;font-size:14px;">3. Use the button below to set your password</p>`}
     </div>
@@ -108,10 +105,11 @@ Deno.serve(async (req) => {
     if (!email || !email.includes("@")) return json({ error: "Valid email is required" }, 400);
 
 
+    const origin = req.headers.get("origin") || "https://portal.healthstaracademy.org";
     const { data: link, error: linkErr } = await admin.auth.admin.generateLink({
       type: "recovery",
       email,
-      options: { redirectTo: RESET_REDIRECT },
+      options: { redirectTo: `${origin}/portal/teach/update-password` },
     });
     if (linkErr || !link?.properties?.action_link) {
       return json({ error: linkErr?.message ?? "Could not generate reset link" }, 400);
@@ -139,6 +137,7 @@ Deno.serve(async (req) => {
       email,
       tempPassword,
       resetLink: link.properties.action_link,
+      loginUrl: `${origin}/portal/teach/login`,
       courseTitle,
     });
 

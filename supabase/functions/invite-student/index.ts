@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
     const finalRedirect =
       typeof redirectTo === "string" && redirectTo.length > 0
         ? redirectTo
-        : "https://healthstaracademy.org/portal/teach/login";
+        : `${req.headers.get("origin") || "https://portal.healthstaracademy.org"}/portal/teach/login`;
 
     const results: Array<{ email: string; ok: boolean; message: string }> = [];
 

@@ -1,5 +1,11 @@
 # Portal updates
 
+## Portal hosting separation
+- [x] Add the exact portal-host public-path redirect and origin-aware authentication return links without changing pages or data.
+- [x] Verify 13 redirect tests, browser checks using the portal host with local preview responses, and automatic build; public redirects preserve path, query and hash, while portal, admin, consent and localhost load normally.
+- [ ] Add the portal origin and wildcard to allowed auth redirect URLs: only the user can edit this list in More → Users → Auth settings → Advanced; preserve existing entries.
+- [ ] Deploy updated invite, roster and welcome email links and verify real authentication: blocked by the paused backend; deployment attempted and refused.
+
 ## HHA compliance wording
 - [x] Qualify the HHA graduate certificate claim and add priority list notices to public HHA controls, questionnaire, results and emails. Existing HHA buttons contain no apply or enroll labels; CNA and LMS behavior unchanged.
 - [x] Verify public notices, desktop and phone result presentation with simulated responses, both email previews, 20 existing rule tests and automatic build. Updated email function deployed; website not published.
