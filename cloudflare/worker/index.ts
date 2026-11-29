@@ -12,6 +12,7 @@ interface Env {
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
   PORTAL_ORIGIN: string;
+  LOVABLE_ORIGIN?: string;
   SITE_ORIGIN: string;
   ADMIN_KEY?: string;
 }
@@ -581,6 +582,34 @@ async function inbox(req: Request, env: Env): Promise<Response> {
   return page(html);
 }
 
+// ---------- portal sign in proxy ----------
+
+async function proxyLovableAuth(req: Request, url: URL, env: Env): Promise<Response> {
+  const upstream = new URL(env.LOVABLE_ORIGIN || "https://healthstaracademy-org.lovable.app");
+  const target = new URL(url.pathname + url.search, upstream);
+  const headers = new Headers(req.headers);
+  headers.delete("host");
+  headers.set("x-forwarded-host", url.host);
+  const res = await fetch(target.toString(), {
+    method: req.method,
+    headers,
+    body: req.method === "GET" || req.method === "HEAD" ? undefined : req.body,
+    redirect: "manual",
+  });
+  const out = new Response(res.body, res);
+  const loc = res.headers.get("location");
+  if (loc) {
+    const l = new URL(loc, target);
+    if (l.host === upstream.host) out.headers.set("location", `${url.origin}${l.pathname}${l.search}${l.hash}`);
+  }
+  const cookies = res.headers.getSetCookie();
+  if (cookies.length) {
+    out.headers.delete("set-cookie");
+    for (const c of cookies) out.headers.append("set-cookie", c.replace(/;\s*domain=[^;]*/i, ""));
+  }
+  return out;
+}
+
 // ---------- router ----------
 
 export default {
@@ -592,6 +621,16 @@ export default {
 
     if (/^\/(portal|admin|~oauth|\.lovable)(\/|$)/.test(path) && env.PORTAL_ORIGIN && new URL(env.PORTAL_ORIGIN).host !== url.host) {
       return Response.redirect(`${env.PORTAL_ORIGIN}${path}${url.search}`, 302);
+    }
+
+    // The LMS portal is served from this worker on its own host (portal.healthstaracademy.org).
+    if (env.PORTAL_ORIGIN && new URL(env.PORTAL_ORIGIN).host === url.host) {
+      // Lovable Cloud sign in (Continue with Google) is brokered by Lovable's hosting edge, so proxy it there.
+      if (path.startsWith("/~oauth/")) return proxyLovableAuth(req, url, env);
+      // The bare portal address opens the sign in page instead of bouncing to the public site.
+      if (path === "/") return Response.redirect(`${url.origin}/portal/login${url.search}`, 302);
+      // Keep the portal out of search engines; the public site is the indexed one.
+      if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
 
     if (path === "/sitemap.xml") return sitemap(req, env);
