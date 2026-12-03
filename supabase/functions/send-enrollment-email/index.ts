@@ -517,6 +517,7 @@ Deno.serve(async (req) => {
     const email = generateEmail(data);
 
     let emailStatus = RESEND_API_KEY ? "sent" : "failed";
+    let resendError: string | undefined;
 
     if (RESEND_API_KEY) {
       try {
@@ -538,6 +539,7 @@ Deno.serve(async (req) => {
         if (!resendResponse.ok) {
           const errorData = await resendResponse.text();
           console.error(`Resend API error [${resendResponse.status}]: ${errorData}`);
+          resendError = `[${resendResponse.status}] ${errorData}`.slice(0, 500);
           emailStatus = "failed";
         } else {
           const result = await resendResponse.json();
@@ -562,12 +564,13 @@ Deno.serve(async (req) => {
           subject: email.subject,
           recipient: data.student_email,
           student_name: data.student_name,
+          ...(resendError ? { resend_error: resendError } : {}),
         },
       });
     }
 
     return new Response(
-      JSON.stringify({ success: true, email_type: data.email_type, status: emailStatus }),
+      JSON.stringify({ success: true, email_type: data.email_type, status: emailStatus, ...(resendError ? { resend_error: resendError } : {}) }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (error) {
