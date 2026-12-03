@@ -221,7 +221,7 @@ const CohortManager = () => {
                 <Star className="h-3 w-3 mr-1 inline" /> TEMPLATE
               </Badge>
             ) : (
-              <Badge className={cohort.status === "open" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>
+              <Badge className={cohort.status === "open" ? "bg-green-100 text-green-800" : cohort.status === "archived" ? "bg-gray-100 text-gray-700" : "bg-red-100 text-red-800"}>
                 {cohort.status.toUpperCase()}
               </Badge>
             )}

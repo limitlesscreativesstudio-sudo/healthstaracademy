@@ -59,7 +59,7 @@ export function scheduleCohorts(): PublicCohort[] {
     id: `schedule-${c.startISO}`,
     name: `${c.programType === "weekend" ? "Weekend" : "Daytime"} cohort ${c.startDate}`,
     start_date: c.startISO,
-    status: c.programType === "weekend" ? "paused" : "open",
+    status: "open",
     capacity: 0,
     program_type: c.programType ?? "daytime",
     enrollment_deadline: c.deadlineISO,
@@ -82,13 +82,15 @@ export async function loadPublicCohorts(): Promise<PublicCohort[]> {
       8000,
     );
     if (error) throw error;
-    if (data && data.length) return data as PublicCohort[];
+    const visible = ((data ?? []) as PublicCohort[]).filter((c) => c.status !== "archived");
+    if (visible.length) return visible;
   } catch {
     /* fall through to the Cloudflare copy */
   }
   try {
     const cached = await cloudGet<{ cohorts: PublicCohort[] }>("/api/cohorts");
-    if (cached.cohorts?.length) return cached.cohorts;
+    const visibleCached = (cached.cohorts ?? []).filter((c) => c.status !== "archived");
+    if (visibleCached.length) return visibleCached;
   } catch {
     /* fall through to the schedule */
   }

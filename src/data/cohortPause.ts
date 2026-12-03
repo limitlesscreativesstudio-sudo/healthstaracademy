@@ -15,7 +15,7 @@ export const COHORT_PAUSE_CTA_LINK = "/pre-qualification";
 
 // Site-wide pause for the Weekend track only. Daytime cohorts continue as
 // normal. Flip to false once weekend dates are re-confirmed.
-export const WEEKENDS_PAUSED = true;
+export const WEEKENDS_PAUSED = false;
 
 export const WEEKEND_PAUSE_HEADLINE = "Weekend cohorts are paused";
 

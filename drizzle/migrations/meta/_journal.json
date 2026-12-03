@@ -113,6 +113,13 @@
       "when": 1792407683800,
       "tag": "0015_hha_course_shell",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796301256434,
+      "tag": "0016_allow_archived_cohort_status",
+      "breakpoints": true
     }
   ]
 }

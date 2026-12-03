@@ -68,6 +68,7 @@ const CohortsPage = () => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const allCohorts = allCohortsRaw
+    .filter(c => c.status !== "archived")
     .filter(c => new Date(c.start_date + "T00:00:00") >= today)
     // Remaining 2026 dates are closed out — only next year's cohorts are offered
     .filter(c => isCohortOpenForSignup(c.start_date))
@@ -158,6 +159,9 @@ const CohortsPage = () => {
                 minimum={15}
                 cohortLabel={startDateFormatted}
               />
+            )}
+            {isWeekend && (
+              <p className="text-xs text-gray-dark mt-2 bg-cyan/5 border border-cyan/20 rounded-lg p-2">Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.</p>
             )}
           </div>
 
@@ -331,6 +335,8 @@ const CohortsPage = () => {
           </section>
         ) : (
           <>
+            <section className="pt-10 bg-neutral-light"><div className="container-custom"><p className="text-center text-sm md:text-base text-gray-dark max-w-2xl mx-auto">We close from mid November through the first week of January each year for paperwork and compliance.</p></div></section>
+
             {/* Loading state */}
             {isLoading && (
               <section className="py-12 bg-neutral-light">
@@ -366,6 +372,7 @@ const CohortsPage = () => {
                       <span className="ml-3 inline-block bg-cyan/20 text-cyan-deep text-sm font-bold px-3 py-1 rounded-full align-middle">NEW</span>
                     </h2>
                     <p className="text-gray-dark max-w-2xl mx-auto">Saturday & Sunday, 6:00 AM – 6:00 PM · 8 weekends (16 class days)</p>
+                    <p className="text-sm text-gray-dark max-w-2xl mx-auto mt-3 bg-cyan/5 border border-cyan/20 rounded-xl p-3">Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.</p>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
                     {weekendCohorts.map((c, i) => renderCohortCard(c, i, true))}
