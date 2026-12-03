@@ -160,9 +160,6 @@ const CohortsPage = () => {
                 cohortLabel={startDateFormatted}
               />
             )}
-            {isWeekend && (
-              <p className="text-xs text-gray-dark mt-2 bg-cyan/5 border border-cyan/20 rounded-lg p-2">Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.</p>
-            )}
           </div>
 
           {isClosed ? (
