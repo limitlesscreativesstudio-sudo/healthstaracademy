@@ -3,13 +3,13 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.6.2";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.1.0";
 
 // src/lib/mcp/tools/list-my-courses.ts
-import { defineTool, ToolError } from "npm:@lovable.dev/mcp-js@3.6.2";
+import { defineTool, ToolError } from "npm:@lovable.dev/mcp-js@3.1.0";
 
 // src/lib/mcp/supabase.ts
-import { createClient } from "npm:@supabase/supabase-js@2.120.0";
+import { createClient } from "npm:@supabase/supabase-js@^2.95.3";
 function runtimeEnv(name) {
   const runtime = globalThis;
   return runtime.Deno?.env?.get?.(name) ?? runtime.process?.env?.[name];
@@ -82,7 +82,7 @@ var list_my_courses_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-course-quizzes.ts
-import { defineTool as defineTool2, ToolError as ToolError2 } from "npm:@lovable.dev/mcp-js@3.6.2";
+import { defineTool as defineTool2, ToolError as ToolError2 } from "npm:@lovable.dev/mcp-js@3.1.0";
 import { z } from "npm:zod@^3.25.76";
 var list_course_quizzes_default = defineTool2({
   name: "list_course_quizzes",
@@ -125,5 +125,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.6.2/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.1.0/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
