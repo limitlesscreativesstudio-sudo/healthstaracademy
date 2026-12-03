@@ -142,7 +142,7 @@ const CnaStateExamPrep22Skills = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">How Health Star Students Prepare</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Our hybrid CNA program includes a built-in <Link to="/cna-exam-prep" className="text-purple font-semibold hover:underline">CNA Exam Prep system</Link> with 175 practice questions across 15 categories and three practice modes — timed, untimed, and category-focused. Combined with in-person skills labs in Stockton, Lodi, and Hayward, our pass rate stays well above the California state average.
+                Our hybrid CNA program includes a built-in <Link to="/programs/exam-prep" className="text-purple font-semibold hover:underline">CNA Exam Prep system</Link> with 175 practice questions across 15 categories and three practice modes — timed, untimed, and category-focused. Combined with in-person skills labs in Stockton, Lodi, and Hayward, our pass rate stays well above the California state average.
               </p>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Frequently Asked Questions</h2>

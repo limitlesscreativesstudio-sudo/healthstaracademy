@@ -353,7 +353,7 @@ const CnaQuestionnaire = () => {
               </div>
 
               <p className="text-sm text-muted-foreground">
-                Questions? Call <a href="tel:9162088097" className="text-purple hover:underline">(916) 208-8097</a> or email <a href="mailto:info@healthstaracademy.org" className="text-purple hover:underline">info@healthstaracademy.org</a>
+                Questions? Call <a href="tel:2093234169" className="text-purple hover:underline">(209) 323-4169</a> or email <a href="mailto:info@healthstaracademy.org" className="text-purple hover:underline">info@healthstaracademy.org</a>
               </p>
             </div>
           </section>

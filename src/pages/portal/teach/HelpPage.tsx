@@ -13,7 +13,7 @@ const HelpPage: React.FC = () => {
     { label: 'Take a Quiz or Exam', desc: 'What to expect during timed quizzes and CNA exams.', href: '/portal/courses' },
     { label: 'Check Your Grades', desc: 'View your grade matrix, feedback, and rubric scores.', href: '/portal/courses' },
     { label: 'Notifications & Inbox', desc: 'Manage how your instructors reach you.', href: '/portal/account#notifications' },
-    { label: 'CNA State Exam Prep', desc: 'Practice questions and skills you must master before testing.', href: '/exam-prep' },
+    { label: 'CNA State Exam Prep', desc: 'Practice questions and skills you must master before testing.', href: '/programs/exam-prep' },
   ];
 
   return (
@@ -27,15 +27,15 @@ const HelpPage: React.FC = () => {
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))', gap:16 }}>
             <div>
               <div style={{ fontSize:11, color:C.muted, textTransform:'uppercase', letterSpacing:0.5, marginBottom:4 }}>Phone</div>
-              <a href="tel:2094032907" style={{ fontSize:15, color:C.primary, textDecoration:'none', fontWeight:600 }}>(209) 403-2907</a>
+              <a href="tel:2093234169" style={{ fontSize:15, color:C.primary, textDecoration:'none', fontWeight:600 }}>(209) 323-4169</a>
             </div>
             <div>
               <div style={{ fontSize:11, color:C.muted, textTransform:'uppercase', letterSpacing:0.5, marginBottom:4 }}>Email</div>
-              <a href="mailto:Healthstaracademy01@gmail.com" style={{ fontSize:14, color:C.primary, textDecoration:'none', fontWeight:600 }}>Healthstaracademy01@gmail.com</a>
+              <a href="mailto:info@healthstaracademy.org" style={{ fontSize:14, color:C.primary, textDecoration:'none', fontWeight:600 }}>info@healthstaracademy.org</a>
             </div>
             <div>
               <div style={{ fontSize:11, color:C.muted, textTransform:'uppercase', letterSpacing:0.5, marginBottom:4 }}>Office Hours</div>
-              <div style={{ fontSize:13, color:C.text }}>Mon–Fri, 9 AM – 5 PM PT</div>
+              <div style={{ fontSize:13, color:C.text }}>Mon to Thu 9 AM to 5 PM, Fri 9 AM to 1 PM PT</div>
             </div>
           </div>
         </section>
@@ -57,7 +57,7 @@ const HelpPage: React.FC = () => {
           </p>
           <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
             <Link to="/portal/inbox" style={{ padding:'8px 18px', background:C.primary, color:'white', borderRadius:5, textDecoration:'none', fontWeight:600, fontSize:13 }}>Message Instructor</Link>
-            <a href="mailto:Healthstaracademy01@gmail.com?subject=LMS%20Portal%20Issue" style={{ padding:'8px 18px', background:C.white, border:`1px solid ${C.border}`, color:C.text, borderRadius:5, textDecoration:'none', fontWeight:600, fontSize:13 }}>Email Support</a>
+            <a href="mailto:info@healthstaracademy.org?subject=LMS%20Portal%20Issue" style={{ padding:'8px 18px', background:C.white, border:`1px solid ${C.border}`, color:C.text, borderRadius:5, textDecoration:'none', fontWeight:600, fontSize:13 }}>Email Support</a>
           </div>
         </section>
       </div>
