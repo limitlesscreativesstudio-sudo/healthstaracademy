@@ -374,6 +374,9 @@ const CohortsPage = () => {
                     <p className="text-gray-dark text-sm md:text-base mb-4">
                       We're restructuring the Weekend track and folding in our upcoming Psych Tech program. Daytime cohorts continue on schedule.
                     </p>
+                  <p className="text-gray-dark text-sm md:text-base mb-4">
+                    Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.
+                  </p>
                     <Button variant="outline" size="sm" asChild>
                       <Link to="/pre-qualification">Join the Weekend interest list</Link>
                     </Button>

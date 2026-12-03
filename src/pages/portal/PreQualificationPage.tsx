@@ -233,7 +233,7 @@ const CnaQuestionnaire = () => {
     { key: "is_over_18" as const, label: "Are you at least 18 years of age?", note: "Parental consent required if younger" },
     { key: "has_valid_id" as const, label: "Do you have a valid, physical government-issued ID?", note: "You must bring the original document — Driver's License, CA ID, Passport, or Green Card (no photocopies)" },
     { key: "has_ssn" as const, label: "Do you have your physical Social Security Card?", note: "You must bring the original card — no photocopies or digital versions accepted" },
-    { key: "can_pass_background" as const, label: "Can you pass a criminal background check (LiveScan)?", note: "" },
+    { key: "can_pass_background" as const, label: "Can you pass a criminal background check (LiveScan)?", note: "If you know something on your record may keep you from passing the California DOJ LiveScan, check with CDPH, the agency that certifies CNAs, before you apply. The $175 application fee is non-refundable." },
     { key: "has_health_proof" as const, label: "Can you provide proof of good health?", note: "Physical exam, PPD TB Test, or Chest X-ray" },
     { key: "has_diploma" as const, label: "Do you have a GED or High School Diploma?", note: "If no, you can qualify by passing an entrance exam (75%+)" },
     { key: "can_pay_fee" as const, label: "Are you able to pay the $175 non-refundable program application fee if you qualify for enrollment?", note: "Answering no will not disqualify you — our admissions team will go over payment options with you" },
@@ -263,6 +263,9 @@ const CnaQuestionnaire = () => {
                 <ul className="space-y-2 text-gray-dark">
                   <li><strong>Student Name:</strong> {personal.first_name} {personal.last_name}</li>
                   {cohortDateLabel && <li><strong>Cohort Start Date:</strong> {cohortDateLabel}</li>}
+                  {cohortDateLabel && programTrack === "weekend" && (
+                    <li className="list-none bg-cyan/5 border border-cyan/20 rounded-lg p-3 text-sm text-charcoal">Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.</li>
+                  )}
                   <li><strong>Qualification Status:</strong> <span className="text-green-600 font-semibold">QUALIFIED</span></li>
                 </ul>
               </div>
@@ -766,7 +769,7 @@ const CnaQuestionnaire = () => {
                 {programTrack === "weekend" && (
                   <div className="bg-cyan/5 border border-cyan/20 rounded-xl p-4 mb-6">
                     <p className="text-sm text-charcoal">
-                      ℹ️ <strong>Weekend cohorts require a minimum of 15 enrolled students</strong> to proceed. If the minimum is not met, students will be moved to the next available weekend cohort.
+                      ℹ️ Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.
                     </p>
                   </div>
                 )}

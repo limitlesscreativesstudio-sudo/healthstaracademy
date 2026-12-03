@@ -67,7 +67,7 @@ const WeekendEnrollmentCounter = ({
             <span className="font-medium text-charcoal">
               {minimum - enrolled} more needed.
             </span>{" "}
-            If not met, students will be moved to the next cohort.
+            Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.
           </>
         )}
       </p>

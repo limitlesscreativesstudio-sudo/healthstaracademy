@@ -40,7 +40,7 @@ async function appendToGoogleSheet(
   serviceAccountKey: string,
   spreadsheetId: string,
   values: string[][],
-  range = "2025 Responses!A:W"
+  range = "'2027 Responses and Enrollment'!A:Z"
 ) {
   // Try to parse, logging first chars on failure for debugging
   let key;
