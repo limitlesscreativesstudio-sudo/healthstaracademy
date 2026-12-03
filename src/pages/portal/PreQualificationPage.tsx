@@ -294,7 +294,7 @@ const CnaQuestionnaire = () => {
                 <ol className="space-y-3 text-gray-dark">
                   <li className="flex gap-3">
                     <span className="font-bold text-purple min-w-[24px]">1.</span>
-                    <span><strong>Complete Enrollment Application:</strong> Click the link below to open your enrollment application. Once you complete it, email it to <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline break-all">info@healthstaracademy.org</a></span>
+                    <span><strong>Complete Enrollment Application:</strong> Click the link below to open your enrollment application. Once you complete it, email it to <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline whitespace-nowrap">info@healthstaracademy.org</a></span>
                   </li>
                   <li className="flex gap-3">
                     <span className="font-bold text-purple min-w-[24px]">2.</span>
@@ -332,7 +332,7 @@ const CnaQuestionnaire = () => {
               <div className="bg-cyan/10 border border-cyan/30 rounded-xl p-4 mb-6">
                 <p className="text-charcoal">
                   📧 <strong>Where to send your application:</strong> Once you complete your enrollment application, email it to{" "}
-                  <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline break-all">info@healthstaracademy.org</a>.
+                  <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline whitespace-nowrap">info@healthstaracademy.org</a>.
                 </p>
               </div>
 

@@ -128,7 +128,7 @@ const AdmissionsPage = () => {
                   {item.sendTo && (
                     <p className="text-gray-dark leading-relaxed mt-2">
                       Once you complete your application, email it to{" "}
-                      <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline break-all">info@healthstaracademy.org</a>.
+                      <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline whitespace-nowrap">info@healthstaracademy.org</a>.
                     </p>
                   )}
                 </div>
