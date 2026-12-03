@@ -105,7 +105,7 @@ function qualifyCna(d: Record<string, unknown>): Qualification {
   const needsConsent = !d.is_over_18;
   if (needsExam) notes.push("Needs entrance exam (no diploma)");
   if (needsConsent) notes.push("Needs parent consent (under 18)");
-  if (d.can_pay_fee === false) notes.push("Cannot pay the $175 application fee up front, discuss payment options");
+  if (d.can_pay_fee === false) notes.push("Cannot pay the $175 enrollment fee up front, discuss payment options");
   return { status: "qualified", notes: notes.length ? notes.join("; ") : "Fully qualified", needsExam, needsConsent };
 }
 
@@ -291,7 +291,7 @@ Speak warmly, professionally and with compassion. Always use the exact name "Hea
 
 Facts you may share (do not invent anything else; if you do not know, say an admissions advisor can help and give the phone number):
 - Hybrid program: 160 hours, 60 hours of online theory plus 100 hours of in person clinical training.
-- Tuition: $2,499 total, or a weekly payment plan of 5 payments of $499.80. A $175 non refundable application fee applies. Financing through Denefits (no credit check) and Self Help Credit Union.
+- Tuition: $2,499 total, or a weekly payment plan of 5 payments of $499.80. A $175 non refundable enrollment fee applies. Financing through Denefits (no credit check) and Self Help Credit Union.
 - Tuition includes a Chromebook for program use, textbook and workbook, scrubs, blood pressure cuff and stethoscope, lab supplies, LiveScan background check and state exam preparation.
 - Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027). Saturday classes run only when enough students enroll.
 - Entrance exam (75% to pass) only if no high school diploma or GED. Parental consent if under 18.
@@ -443,7 +443,7 @@ Voice: warm, professional, empowering, compassionate. Use "career support", neve
 STRICT FACT RULE: use only these facts about Health Star Academy and do not invent statistics, wages, pass rates, quotes, testimonials, rankings or dates:
 - CDPH approved, BBB accredited, hybrid program of 160 hours: 60 hours online theory and 100 hours in person clinical training.
 - Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027). Saturday classes run only when enough students enroll.
-- Tuition $2,499 total, or 5 weekly payments of $499.80; $175 non refundable application fee; financing through Denefits and Self Help Credit Union.
+- Tuition $2,499 total, or 5 weekly payments of $499.80; $175 non refundable enrollment fee; financing through Denefits and Self Help Credit Union.
 - Tuition includes a Chromebook for program use, textbook and workbook, scrubs, blood pressure cuff and stethoscope, lab supplies, LiveScan background check, and state exam preparation.
 - Entrance exam with a 75% passing score only for applicants without a diploma or GED; parental consent for applicants under 18.
 - Applicants bring the original physical government ID and Social Security card, and proof of good health (physical exam and TB test or chest X ray).

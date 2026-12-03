@@ -25,7 +25,7 @@ const FinancingCnaTraining = () => {
     "mainEntity": [
       { "@type": "Question", "name": "Can I get CNA training for free in California?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — WIOA workforce grants, some employer-sponsored programs, and certain skilled nursing facilities pay for CNA training in exchange for a 6-12 month work commitment. Eligibility varies by county." }},
       { "@type": "Question", "name": "Does CNA training require a credit check?", "acceptedAnswer": { "@type": "Answer", "text": "At Health Star Academy, no. We accept Denefits financing which uses no-credit-check, soft-pull approval, so your score isn't affected and prior credit issues don't disqualify you." }},
-      { "@type": "Question", "name": "How much does CNA training cost in California?", "acceptedAnswer": { "@type": "Answer", "text": "California CDPH-approved CNA programs range from $1,200 to $3,500. Health Star Academy charges $2,499 plus a $175 application fee — total $2,674 — with hybrid online theory included." }},
+      { "@type": "Question", "name": "How much does CNA training cost in California?", "acceptedAnswer": { "@type": "Answer", "text": "California CDPH-approved CNA programs range from $1,200 to $3,500. Health Star Academy charges $2,499 plus a $175 enrollment fee — total $2,674 — with hybrid online theory included." }},
       { "@type": "Question", "name": "Is FAFSA available for CNA programs?", "acceptedAnswer": { "@type": "Answer", "text": "FAFSA is typically not available for short CNA certificate programs because they fall below federal financial-aid hour thresholds. Use Denefits, WIOA, or employer reimbursement instead." }}
     ]
   };
@@ -98,7 +98,7 @@ const FinancingCnaTraining = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Option 2: In-House Payment Plan</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Prefer to pay us directly? We offer a <strong>2-payment plan</strong> ($175 application fee + 2 installments of $1,249.50) and a <strong>4-payment plan</strong> for working students. No interest, no third-party platform.
+                Prefer to pay us directly? We offer a <strong>2-payment plan</strong> ($175 enrollment fee + 2 installments of $1,249.50) and a <strong>4-payment plan</strong> for working students. No interest, no third-party platform.
               </p>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">

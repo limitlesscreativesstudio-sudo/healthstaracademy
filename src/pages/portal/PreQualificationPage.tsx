@@ -237,13 +237,13 @@ const CnaQuestionnaire = () => {
   };
 
   const eligibilityQuestions = [
-    { key: "is_over_18" as const, label: "Are you at least 18 years of age?", note: "Parental consent required if younger" },
+    { key: "is_over_18" as const, label: "Are you at least 18 years of age?", note: "Minimum age is 17. Parental consent is required if you are under 18." },
     { key: "has_valid_id" as const, label: "Do you have a valid, physical government-issued ID?", note: "You must bring the original document — Driver's License, CA ID, Passport, or Green Card (no photocopies)" },
     { key: "has_ssn" as const, label: "Do you have your physical Social Security Card?", note: "You must bring the original card — no photocopies or digital versions accepted" },
-    { key: "can_pass_background" as const, label: "Can you pass a criminal background check (LiveScan)?", note: "If you know something on your record may keep you from passing the California DOJ LiveScan, check with CDPH, the agency that certifies CNAs, before you apply. The $175 application fee is non-refundable." },
+    { key: "can_pass_background" as const, label: "Can you pass a criminal background check (LiveScan)?", note: "If you know something on your record may keep you from passing the California DOJ LiveScan, check with CDPH, the agency that certifies CNAs, before you apply. The $175 enrollment fee is non-refundable." },
     { key: "has_health_proof" as const, label: "Can you provide proof of good health?", note: "Physical exam, PPD TB Test, or Chest X-ray" },
     { key: "has_diploma" as const, label: "Do you have a GED or High School Diploma?", note: "If no, you can qualify by passing an entrance exam (75%+)" },
-    { key: "can_pay_fee" as const, label: "Are you able to pay the $175 non-refundable program application fee if you qualify for enrollment?", note: "Answering no will not disqualify you — our admissions team will go over payment options with you" },
+    { key: "can_pay_fee" as const, label: "Are you able to pay the $175 non-refundable program enrollment fee if you qualify for enrollment?", note: "Answering no will not disqualify you — our admissions team will go over payment options with you" },
   ];
 
   // Success / disqualified screens
@@ -308,7 +308,7 @@ const CnaQuestionnaire = () => {
                   </li>
                   <li className="flex gap-3">
                     <span className="font-bold text-purple min-w-[24px]">2.</span>
-                    <span><strong>Pay Application Fee:</strong> Submit your $175 non-refundable application fee using the payment link below</span>
+                    <span><strong>Pay Enrollment Fee:</strong> Submit your $175 non-refundable enrollment fee using the payment link below</span>
                   </li>
                   <li className="flex gap-3">
                     <span className="font-bold text-purple min-w-[24px]">3.</span>
@@ -334,7 +334,7 @@ const CnaQuestionnaire = () => {
                 </Button>
                 <Button variant="default" size="lg" asChild>
                   <a href="https://buy.stripe.com/dRm28k2j1fwx9Kv36X6sw02" target="_blank" rel="noopener noreferrer">
-                    💳 Pay Application Fee ($175)
+                    💳 Pay Enrollment Fee ($175)
                   </a>
                 </Button>
               </div>
@@ -933,7 +933,7 @@ const CnaQuestionnaire = () => {
                       className="mt-0.5 h-5 w-5 md:h-4 md:w-4"
                     />
                     <Label htmlFor="consent" className="text-sm text-charcoal cursor-pointer leading-relaxed">
-                      I consent to Health Star Academy collecting and processing my personal information for enrollment purposes in accordance with the <a href="/privacy-policy" target="_blank" className="text-purple hover:underline">Privacy Policy</a>. A <strong>non-refundable $175 application fee</strong> is required if you meet eligibility and wish to proceed with full enrollment. *
+                      I consent to Health Star Academy collecting and processing my personal information for enrollment purposes in accordance with the <a href="/privacy-policy" target="_blank" className="text-purple hover:underline">Privacy Policy</a>. A <strong>non-refundable $175 enrollment fee</strong> is required if you meet eligibility and wish to proceed with full enrollment. *
                     </Label>
                   </div>
                 </div>

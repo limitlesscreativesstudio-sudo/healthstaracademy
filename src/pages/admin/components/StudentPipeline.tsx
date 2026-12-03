@@ -293,7 +293,7 @@ const StudentPipeline = () => {
               {expandedId === student.id ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
             </div>
 
-            {expandedId === student.id && student.program === "HHA" && <div className="p-4 space-y-2 bg-muted/20"><p className="font-semibold">Pending CDPH approval. Planned for 2027.</p><p>Preferred schedule: {student.preferred_schedule}</p><p>{student.qualification_notes}</p><p>Application fee readiness: {student.can_pay_fee ? "Yes" : "No"}</p><p>Currently CNA: {student.is_cna ? "Yes" : "No"}. Interested in CNA next: {student.wants_cna_next ? "Yes" : "No"}.</p><p>Parental consent needed: {student.needs_parent_consent ? "Yes" : "No"}. Entrance exam needed: {student.needs_entrance_exam ? "Yes" : "No"}.</p></div>}
+            {expandedId === student.id && student.program === "HHA" && <div className="p-4 space-y-2 bg-muted/20"><p className="font-semibold">Pending CDPH approval. Planned for 2027.</p><p>Preferred schedule: {student.preferred_schedule}</p><p>{student.qualification_notes}</p><p>Enrollment fee readiness: {student.can_pay_fee ? "Yes" : "No"}</p><p>Currently CNA: {student.is_cna ? "Yes" : "No"}. Interested in CNA next: {student.wants_cna_next ? "Yes" : "No"}.</p><p>Parental consent needed: {student.needs_parent_consent ? "Yes" : "No"}. Entrance exam needed: {student.needs_entrance_exam ? "Yes" : "No"}.</p></div>}
             {expandedId === student.id && student.program !== "HHA" && (
               <div className="px-4 pb-4 grid grid-cols-1 md:grid-cols-3 gap-4 bg-muted/20 animate-fade-in">
                 <div>

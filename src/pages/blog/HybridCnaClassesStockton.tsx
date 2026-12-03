@@ -107,7 +107,7 @@ const HybridCnaClassesStockton = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Tuition & Financing</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Program tuition is <strong>$2,499</strong>, with a <strong>$175 application fee</strong>. We accept <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing</Link> with no credit check — most Stockton students start without paying everything upfront.
+                Program tuition is <strong>$2,499</strong>, with a <strong>$175 enrollment fee</strong>. We accept <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing</Link> with no credit check — most Stockton students start without paying everything upfront.
               </p>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">CNA Job Market in Stockton</h2>

@@ -130,7 +130,7 @@ const SyllabusTab: React.FC<Props> = ({ courseUuid, canEdit = false }) => {
       <div style={S.section}>
         <h3 style={S.h3}>Prerequisites</h3>
         <ul style={{ margin:0, paddingLeft:20 }}>
-          {['Program Application','Application fee of $175.00 — non-refundable in any event','Physical government-issued ID','Social Security Card','PPD or Negative Chest X-Ray, Live Scan','GED / High School Diploma (preferred but not required)','Entrance Exam','Physical Exam'].map(x => <li key={x} style={S.li}>{x}</li>)}
+          {['Program Application','Enrollment fee of $175.00 — non-refundable in any event','Physical government-issued ID','Social Security Card','PPD or Negative Chest X-Ray, Live Scan','GED / High School Diploma (preferred but not required)','Entrance Exam','Physical Exam'].map(x => <li key={x} style={S.li}>{x}</li>)}
         </ul>
       </div>
 

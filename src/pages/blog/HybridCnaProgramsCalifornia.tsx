@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "How much does a hybrid CNA program cost?",
-    a: "Tuition at Health Star Academy is $2,499 total, plus a $175 non-refundable application fee. Denefits financing with no credit check is available.",
+    a: "Tuition at Health Star Academy is $2,499 total, plus a $175 non-refundable enrollment fee. Denefits financing with no credit check is available.",
   },
   {
     q: "Can I work while taking a hybrid CNA class?",
@@ -171,7 +171,7 @@ const HybridCnaProgramsCalifornia = () => {
                   "Confirm the program is CDPH-approved — ask for the program number",
                   "Ask where clinicals happen and how far you will drive",
                   "Check whether online classes are live or just recorded videos",
-                  "Get the full price in writing: tuition, application fee, scrubs, exam fee",
+                  "Get the full price in writing: tuition, enrollment fee, scrubs, exam fee",
                   "Ask about the state exam pass rate and career support after graduation",
                   "Look for real hands-on clinical practice",
                 ].map((item) => (
@@ -185,7 +185,7 @@ const HybridCnaProgramsCalifornia = () => {
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">What a hybrid CNA program costs in California</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
                 Hybrid CNA programs in California typically run between $1,800 and $3,500 once fees are included. Health Star
-                Academy charges <strong>$2,499 total tuition</strong> plus a <strong>$175 non-refundable application fee</strong>,
+                Academy charges <strong>$2,499 total tuition</strong> plus a <strong>$175 non-refundable enrollment fee</strong>,
                 and offers <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing</Link>{" "}
                 with no credit check so you can start on a payment plan.
               </p>

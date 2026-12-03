@@ -102,7 +102,7 @@ const CdphApprovedCnaSacramento = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Tuition, Fees, and Financing</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Total tuition is <strong>$2,499</strong>, plus a one-time <strong>$175 application fee</strong>. We offer <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing</Link> with no credit check, so most Sacramento students pay nothing down to start.
+                Total tuition is <strong>$2,499</strong>, plus a one-time <strong>$175 enrollment fee</strong>. We offer <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing</Link> with no credit check, so most Sacramento students pay nothing down to start.
               </p>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Enrollment Steps for Sacramento Students</h2>

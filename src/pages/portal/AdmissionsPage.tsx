@@ -16,27 +16,27 @@ const AdmissionsPage = () => {
 
   const enrollmentSteps = [
     { step: 1, icon: ClipboardCheck, title: "Pre-Qualification Questionnaire", description: "Complete our pre-qualification questionnaire to ensure you have everything needed to start the program. If anything is missing, you'll need to obtain it and resubmit before moving to the next step.", link: "/pre-qualification" },
-    { step: 2, icon: FileText, title: "Enrollment Application & Application Fee", description: `Complete and sign the enrollment application by ${getCohortDeadlines(nextCohort).applyByLabel} for the ${nextCohort.startDate} cohort. Submit necessary documents and pay the $175 non-refundable application fee to secure your spot.`, sendTo: true },
+    { step: 2, icon: FileText, title: "Enrollment Application & Enrollment Fee", description: `Complete and sign the enrollment application by ${getCohortDeadlines(nextCohort).applyByLabel} for the ${nextCohort.startDate} cohort. Submit necessary documents and pay the $175 non-refundable enrollment fee to secure your spot.`, sendTo: true },
     { step: 3, icon: UserCheck, title: "LiveScan Background Check", description: "You'll receive an email with instructions to complete your LiveScan background check at an approved location." },
     { step: 4, icon: CalendarCheck, title: "Select Cohort & Pay Tuition", description: `Choose your preferred cohort start date (next available: ${nextCohort.startDate}) and complete tuition payment. All required documents must be submitted by ${getCohortDeadlines(nextCohort).applyByLabel}.` },
     { step: 5, icon: GraduationCap, title: "Enrollment, Handbook Review & Orientation", description: "Once payment is complete, you're enrolled in Canvas LMS. You'll receive the student handbook to review and sign, then attend orientation where you'll receive all tools needed—including a Chromebook provided for use during the program—to access course materials." },
   ];
 
   const requirements = [
-    "Must be at least 18 years of age (parental consent required if younger)",
+    "Must be at least 17 years of age (parental or guardian consent required if under 18)",
     "Physical Government Issued ID (Driver's License, CA ID, Passport, Green Card)",
     "Social Security Card",
     "Must Pass Criminal Background Check (LiveScan)",
     "Proof of good health (physical exam, PPD TB Test or Chest X-ray)",
     "GED/High School Diploma preferred (or pass entrance exam with 75% or above)",
-    "$175 non-refundable application fee",
+    "$175 non-refundable enrollment fee",
   ];
 
   const faqs: { question: string; answer: string; answerNode?: ReactNode }[] = [
     { question: "Do you offer payment plans?", answer: "Yes! We accept payments through Stripe, which offers flexible options including Klarna, Afterpay, Zip, and Apple Pay for full tuition payment or payment plans. We've also partnered with Self-Help Federal Credit Union and Denefits for additional financing. Denefits offers no credit check financing with guaranteed approvals and instant pre-approval decisions." },
-    { question: "What is the refund policy?", answer: "Students who withdraw within 5 days of the program start date are entitled to a tuition refund minus a $495 administrative fee (maximum refund: $2,004). After 5 days, no tuition refund is available. The $175 application fee is non-refundable in all cases. See our Refund Policy page for full details." },
-    { question: "What's the difference between the $175 application fee and the $495 administrative fee?", answer: "They are two separate fees. The $175 application fee is paid upfront with your enrollment application and covers application review and seat reservation — it is non-refundable. The $495 administrative fee only applies if you enroll and then withdraw within 5 days of program start; it is deducted from your tuition refund. Students who complete the program never pay the $495 fee." },
-    { question: "Is there a separate, non-refundable application or registration fee?", answer: "Yes, there is a $175 non-refundable application fee that must be paid when submitting your enrollment application." },
+    { question: "What is the refund policy?", answer: "Students who withdraw within 5 days of the program start date are entitled to a tuition refund minus a $495 administrative fee (maximum refund: $2,004). After 5 days, no tuition refund is available. The $175 enrollment fee is non-refundable in all cases. See our Refund Policy page for full details." },
+    { question: "What's the difference between the $175 enrollment fee and the $495 administrative fee?", answer: "They are two separate fees. The $175 enrollment fee is paid upfront with your enrollment application and covers application review and seat reservation — it is non-refundable. The $495 administrative fee only applies if you enroll and then withdraw within 5 days of program start; it is deducted from your tuition refund. Students who complete the program never pay the $495 fee." },
+    { question: "Is there a separate, non-refundable application or registration fee?", answer: "Yes, there is a $175 non-refundable enrollment fee that must be paid when submitting your enrollment application." },
     { question: "What is the attendance policy, and what are the procedures for making up missed classes or clinical hours?", answer: "Students may miss no more than 2 days throughout the program. Any missed days must be made up to complete the program requirements." },
     { question: "What if I have a criminal record?", answer: "Certain offenses may prevent state CNA certification. Contact us to discuss your situation confidentially. We'll help you understand your options." },
     { question: "Can I work while attending?", answer: "Absolutely! Our hybrid format with flexible online theory and scheduled clinicals is designed for working adults." },
@@ -73,7 +73,7 @@ const AdmissionsPage = () => {
     <>
       <SEO
         title="CNA Admissions & Enrollment | Health Star Academy"
-        description="Apply to our CDPH-approved CNA program. $2,499 tuition + $175 application fee. Denefits financing available, no credit check. New cohorts monthly."
+        description="Apply to our CDPH-approved CNA program. $2,499 tuition + $175 enrollment fee. Denefits financing available, no credit check. New cohorts monthly."
         canonical="/programs/admissions"
         keywords="CNA enrollment Stockton, CNA admission requirements California, CNA tuition cost, Denefits CNA financing, CNA payment plan, apply CNA program Sacramento"
         structuredData={[faqStructuredData, buildBreadcrumbSchema([{ name: "Programs", path: "/programs" }, { name: "Admissions", path: "/programs/admissions" }])]}
@@ -307,7 +307,7 @@ const AdmissionsPage = () => {
                 "Can I really afford this?"
               </h3>
               <p className="text-gray-dark text-sm leading-relaxed mb-4">
-                Total tuition is <strong>$2,499</strong> with a <strong>$175 application fee</strong> to start.
+                Total tuition is <strong>$2,499</strong> with a <strong>$175 enrollment fee</strong> to start.
                 We accept Stripe (Klarna, Afterpay, Zip, Apple Pay), Self-Help Federal Credit Union, and{" "}
                 <strong>Denefits — no credit check, instant pre-approval</strong>. Most students start for under $200 down.
               </p>

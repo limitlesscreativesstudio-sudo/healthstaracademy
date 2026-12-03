@@ -26,7 +26,7 @@ const CnaProgramsFremontEastBay = () => {
       { "@type": "Question", "name": "Is there a CNA program in Fremont, California?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Health Star Academy serves Fremont students with a CDPH-approved hybrid CNA program — online theory plus in-person clinicals at our Hayward partner facility, about 15 minutes from downtown Fremont." }},
       { "@type": "Question", "name": "How long are East Bay CNA programs?", "acceptedAnswer": { "@type": "Answer", "text": "Health Star Academy's daytime track completes in 6 weeks. A weekend track is available for working students and takes 8 weekends. Both meet California's 160-hour CDPH requirement." }},
       { "@type": "Question", "name": "Where are East Bay clinicals held?", "acceptedAnswer": { "@type": "Answer", "text": "Our East Bay students complete their 100 clinical hours at our Bay Area skilled nursing partner facility in Hayward, easily accessible from Fremont, Union City, San Leandro, and Oakland." }},
-      { "@type": "Question", "name": "How much does CNA training cost in the East Bay?", "acceptedAnswer": { "@type": "Answer", "text": "Health Star Academy's hybrid CNA program is $2,499 plus a $175 application fee. We accept Denefits no-credit-check financing so you can start training immediately and pay over time." }}
+      { "@type": "Question", "name": "How much does CNA training cost in the East Bay?", "acceptedAnswer": { "@type": "Answer", "text": "Health Star Academy's hybrid CNA program is $2,499 plus a $175 enrollment fee. We accept Denefits no-credit-check financing so you can start training immediately and pay over time." }}
     ]
   };
 
@@ -117,7 +117,7 @@ const CnaProgramsFremontEastBay = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Tuition & Financing</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Total program cost is $2,499 plus a $175 application fee. East Bay students have full access to <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits no-credit-check financing</Link>, in-house payment plans, and WIOA workforce grants through Alameda County's AJCC offices.
+                Total program cost is $2,499 plus a $175 enrollment fee. East Bay students have full access to <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits no-credit-check financing</Link>, in-house payment plans, and WIOA workforce grants through Alameda County's AJCC offices.
               </p>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Frequently Asked Questions</h2>

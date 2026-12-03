@@ -73,7 +73,7 @@ const HowToBecomeCnaCalifornia = () => {
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">California CNA Requirements at a Glance</h2>
               <ul className="space-y-3 mb-6">
                 {[
-                  "Be at least 16 years old (most employers prefer 18+)",
+                  "Be at least 17 years old (Health Star Academy's minimum; parental consent required under 18)",
                   "Pass a criminal background check and Live Scan fingerprinting",
                   "Provide a valid government-issued photo ID and Social Security number",
                   "Complete a CDPH-approved CNA training program (minimum 160 hours: 60 theory + 100 clinical)",
@@ -127,7 +127,7 @@ const HowToBecomeCnaCalifornia = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">How Much Does CNA Training Cost in California?</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Tuition ranges from $1,800 to $3,500 statewide. Health Star Academy’s total program is <strong>$2,499</strong>, plus a one-time <strong>$175 application fee</strong>. We also offer <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing</Link> with no credit check so you can start without paying everything upfront.
+                Tuition ranges from $1,800 to $3,500 statewide. Health Star Academy’s total program is <strong>$2,499</strong>, plus a one-time <strong>$175 enrollment fee</strong>. We also offer <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing</Link> with no credit check so you can start without paying everything upfront.
               </p>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">CNA Salary & Job Outlook in California</h2>

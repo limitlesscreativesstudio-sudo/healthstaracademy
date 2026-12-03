@@ -20,7 +20,7 @@ const PrivacyPolicyPage = () => {
             <h1 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">
               Privacy Policy
             </h1>
-            <p className="text-gray-dark mb-8">Last Updated: February 16, 2026</p>
+            <p className="text-gray-dark mb-8">Last Updated: December 3, 2026</p>
 
             <div className="prose prose-lg max-w-none space-y-8 text-gray-dark">
               <section>
@@ -126,7 +126,7 @@ const PrivacyPolicyPage = () => {
               <section>
                 <h2 className="font-heading text-xl font-bold text-charcoal mb-3">10. Children's Privacy</h2>
                 <p className="leading-relaxed">
-                  Our CNA program accepts students who are at least 16 years of age. Students under 18 require parental or guardian consent for enrollment. We do not knowingly collect information from children under 16.
+                  Our CNA program accepts students who are at least 17 years of age. Students under 18 require parental or guardian consent for enrollment. We do not knowingly collect information from children under 16.
                 </p>
               </section>
 

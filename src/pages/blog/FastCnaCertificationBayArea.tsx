@@ -98,7 +98,7 @@ const FastCnaCertificationBayArea = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Total Cost & Financing</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Tuition is <strong>$2,499</strong> total, with a <strong>$175 application fee</strong>. We accept <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing with no credit check</Link>, so you can start training immediately and pay over time.
+                Tuition is <strong>$2,499</strong> total, with a <strong>$175 enrollment fee</strong>. We accept <Link to="/programs/admissions" className="text-purple font-semibold hover:underline">Denefits financing with no credit check</Link>, so you can start training immediately and pay over time.
               </p>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">CDPH-Approved — That Matters</h2>
