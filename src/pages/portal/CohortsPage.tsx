@@ -13,6 +13,7 @@ import cohortStudentFemale4 from "@/assets/cohort-student-female-4.jpg";
 import cohortStudentMale2 from "@/assets/cohort-student-male-2.jpg";
 import cohortStudentMale3 from "@/assets/cohort-student-male-3.jpg";
 import { loadPublicCohorts } from "@/lib/hsaCloud";
+import { isActivePaymentLink } from "@/data/paymentLinks";
 import { useQuery } from "@tanstack/react-query";
 import {
   COHORTS_PAUSED,
@@ -170,7 +171,7 @@ const CohortsPage = () => {
           ) : (
             <>
               <div className="flex flex-col gap-2 mt-auto">
-                {cohort.paid_in_full_link && (
+                {isActivePaymentLink(cohort.paid_in_full_link) && (
                   <Button variant="default" size="default" asChild className="w-full">
                     <a href={cohort.paid_in_full_link} target="_blank" rel="noopener noreferrer">
                       <DollarSign className="h-4 w-4 mr-1" />
@@ -178,13 +179,22 @@ const CohortsPage = () => {
                     </a>
                   </Button>
                 )}
-                {cohort.payment_plan_link && (
+                {isActivePaymentLink(cohort.payment_plan_link) && (
                   <Button variant="secondary" size="default" asChild className="w-full">
                     <a href={cohort.payment_plan_link} target="_blank" rel="noopener noreferrer">
                       <Clock className="h-4 w-4 mr-1" />
                       Weekly Plan - $499.80/wk
                     </a>
                   </Button>
+                )}
+                {!isActivePaymentLink(cohort.paid_in_full_link) && !isActivePaymentLink(cohort.payment_plan_link) && (
+                  <p className="text-sm text-gray-dark text-center">
+                    Tuition payment links for this cohort are coming soon.{" "}
+                    <Link to="/pre-qualification" className="font-semibold text-purple underline">
+                      Start with the 2 minute eligibility check
+                    </Link>
+                    .
+                  </p>
                 )}
               </div>
 
