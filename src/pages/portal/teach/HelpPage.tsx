@@ -35,7 +35,7 @@ const HelpPage: React.FC = () => {
             </div>
             <div>
               <div style={{ fontSize:11, color:C.muted, textTransform:'uppercase', letterSpacing:0.5, marginBottom:4 }}>Office Hours</div>
-              <div style={{ fontSize:13, color:C.text }}>Mon to Thu 9 AM to 5 PM, Fri 9 AM to 1 PM PT</div>
+              <div style={{ fontSize:13, color:C.text }}>Mon to Fri 9 AM to 2 PM PT</div>
             </div>
           </div>
         </section>

@@ -67,7 +67,7 @@ const ContactPage = () => {
     { icon: MessageSquare, title: "Texts", content: "(916) 208 8097", link: "sms:9162088097" },
     { icon: Mail, title: "Email", content: "info@healthstaracademy.org", link: "mailto:info@healthstaracademy.org" },
     { icon: MapPin, title: "Address", content: "5250 Claremont Avenue, Suite 127\nStockton, CA 95207", link: "https://maps.google.com/?q=5250+Claremont+Avenue+Suite+127+Stockton+CA+95207" },
-    { icon: Clock, title: "Office Hours", content: "Mon - Thurs: 9:00 AM - 5:00 PM\nFriday: 9:00 AM - 1:00 PM" },
+    { icon: Clock, title: "Office Hours", content: "Monday to Friday: 9:00 AM to 2:00 PM" },
   ];
 
   const interestOptions = [

@@ -151,8 +151,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
               <li className="flex items-start gap-3">
                 <Clock className="h-5 w-5 text-cyan flex-shrink-0 mt-0.5" />
                 <span className="text-gray-medium text-sm">
-                  Mon-Thu: 9am-5pm<br />
-                  Fri: 9am-1pm
+                  Mon to Fri: 9am to 2pm
                 </span>
               </li>
             </ul>

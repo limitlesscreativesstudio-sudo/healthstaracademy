@@ -176,7 +176,7 @@ const HealthcareCareerPath = () => {
               The healthcare industry offers stability, purpose, and opportunity unlike any other field. Whether you're seeking your first career, transitioning from another industry, or returning to the workforce, CNA certification provides a solid foundation for a lifetime of professional growth.
             </p>
             <p className="text-gray-dark mb-6 leading-relaxed">
-              At Health Star Academy, new classes start monthly, and seats fill quickly. Our admissions team is available Monday through Thursday from 9 AM to 5 PM, and Friday from 9 AM to 1 PM to answer your questions and guide you through the enrollment process.
+              At Health Star Academy, new classes start monthly, and seats fill quickly. Our admissions team is available Monday through Friday from 9 AM to 2 PM to answer your questions and guide you through the enrollment process.
             </p>
             <p className="text-gray-dark mb-6 leading-relaxed">
               Don't let another day pass without taking action toward your healthcare career. Your future patients are waiting for compassionate, skilled caregivers like you. Start your application today and take the first step on your healthcare career path.
