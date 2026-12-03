@@ -20,7 +20,7 @@ export default function ProgramPaths() {
         <h3 className="font-heading text-2xl font-semibold mb-3">Step 2: Certified Nursing Assistant (CNA)</h3>
         <p className="text-purple font-semibold mb-3">CDPH approved hybrid training</p>
         <p className="text-gray-dark mb-4">60 hours online theory and 100 hours clinical training in Stockton, Lodi and Hayward.</p>
-        <p className="text-sm text-gray-dark mb-6">6 week Daytime or 8 weekend tracks. Tuition $2,499 plus $175 enrollment fee. Next CNA cohort January 4, 2027.</p>
+        <p className="text-sm text-gray-dark mb-6">a 6 week Daytime track or an 8 weekend Weekend track. Tuition $2,499 plus $175 enrollment fee. Next CNA cohort January 4, 2027.</p>
         <div className="flex flex-wrap gap-3 mt-auto"><Button asChild><Link to="/pre-qualification?program=cna">Start Your Application</Link></Button><Button variant="outline" asChild><Link to="/programs">View Program</Link></Button></div>
       </article>
     </div>

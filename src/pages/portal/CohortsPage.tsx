@@ -113,7 +113,7 @@ const CohortsPage = () => {
         )}
       >
         <div className="aspect-[4/3] overflow-hidden relative">
-          <img
+          <img loading="lazy" decoding="async"
             src={image}
             alt={`CNA ${isWeekend ? "Weekend " : ""}Training Student - ${startDateFormatted}`}
             className={cn("w-full h-full object-cover", isClosed && "grayscale")}

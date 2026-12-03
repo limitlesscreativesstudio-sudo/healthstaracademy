@@ -58,7 +58,7 @@ const CdphApprovedCnaSacramento = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={instructorTeachingMannequin} alt="CDPH-approved CNA training instructor demonstrating skills" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={instructorTeachingMannequin} alt="CDPH-approved CNA training instructor demonstrating skills" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <p className="text-gray-dark mb-6 leading-relaxed text-lg">
@@ -67,7 +67,7 @@ const CdphApprovedCnaSacramento = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Why CDPH Approval Matters</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                The California Department of Public Health (CDPH) is the only agency that can approve CNA training programs in California. If a school is not CDPH-approved, <strong>your hours don’t count</strong> toward state certification and you cannot sit for the state exam. Always verify a program’s CDPH approval before paying tuition. Health Star Academy is fully <a href="https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/NATP.aspx" target="_blank" rel="noopener noreferrer" className="text-purple font-semibold hover:underline">CDPH-approved</a>.
+                The California Department of Public Health (CDPH) is the only agency that can approve CNA training programs in California. If a school is not CDPH-approved, <strong>your hours don’t count</strong> toward state certification and you cannot sit for the state exam. Always verify a program’s CDPH approval before paying tuition. Health Star Academy is fully <a href="https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/Certified-Nurse-Assistant-Training-Programs.aspx" target="_blank" rel="noopener noreferrer" className="text-purple font-semibold hover:underline">CDPH-approved</a>.
               </p>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">How the Hybrid Format Works for Sacramento Students</h2>
@@ -87,7 +87,7 @@ const CdphApprovedCnaSacramento = () => {
               </ul>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={studentCareTraining} alt="CNA student practicing patient care during clinical training" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={studentCareTraining} alt="CNA student practicing patient care during clinical training" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Clinical Sites Near Sacramento</h2>

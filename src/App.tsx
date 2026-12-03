@@ -1,18 +1,6 @@
-import CustomLogin from "./pages/CustomLogin";
-import PortalLogin from "./pages/portal/teach/PortalLogin";
-import AcceptInvite from './pages/portal/teach/AcceptInvite';
-import CourseView from './pages/portal/teach/CourseView';
-import GlobalCalendar from './pages/portal/teach/GlobalCalendar';
-import Inbox from './pages/portal/teach/Inbox';
-import HistoryPage from './pages/portal/teach/HistoryPage';
-import HelpPage from './pages/portal/teach/HelpPage';
-import InstructorGuide from './pages/portal/teach/InstructorGuide';
+import { lazy, Suspense } from "react";
 import { AuthProvider } from './pages/portal/teach/AuthContext';
 import ProtectedRoute from './pages/portal/teach/ProtectedRoute';
-import OAuthConsent from './pages/OAuthConsent';
-import ForgotPassword from './pages/portal/teach/ForgotPassword';
-import UpdatePassword from './pages/portal/teach/UpdatePassword';
-import ResetEmailSent from './pages/portal/teach/ResetEmailSent';
 import RoleGuard from './components/portal/RoleGuard';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -27,58 +15,72 @@ import Footer from "./components/Footer";
 import StickyMobileCTA from "./components/StickyMobileCTA";
 import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/portal/HomePage";
-import AboutPage from "./pages/portal/AboutPage";
-import ProgramsPage from "./pages/portal/ProgramsPage";
-import LocationsPage from "./pages/portal/LocationsPage";
-import CityLandingPage from "./pages/portal/CityLandingPage";
-import AdmissionsPage from "./pages/portal/AdmissionsPage";
-import PreQualificationPage from "./pages/portal/PreQualificationPage";
-import CohortsPage from "./pages/portal/CohortsPage";
-import GalleryPage from "./pages/portal/GalleryPage";
-import ContactPage from "./pages/portal/ContactPage";
-import BlogPage from "./pages/portal/BlogPage";
-import HealthcareCareerPath from "./pages/blog/HealthcareCareerPath";
-import CNATrainingExcellence from "./pages/blog/CNATrainingExcellence";
-import NursingCareerFoundations from "./pages/blog/NursingCareerFoundations";
-import HowToBecomeCnaCalifornia from "./pages/blog/HowToBecomeCnaCalifornia";
-import FastCnaCertificationBayArea from "./pages/blog/FastCnaCertificationBayArea";
-import CdphApprovedCnaSacramento from "./pages/blog/CdphApprovedCnaSacramento";
-import HybridCnaClassesStockton from "./pages/blog/HybridCnaClassesStockton";
-import Programs2027HhaAndCna from "./pages/blog/Programs2027HhaAndCna";
-import HybridCnaProgramsCalifornia from "./pages/blog/HybridCnaProgramsCalifornia";
-import CnaStateExamPrep22Skills from "./pages/blog/CnaStateExamPrep22Skills";
-import CnaSalaryCalifornia2026 from "./pages/blog/CnaSalaryCalifornia2026";
-import DayInTheLifeOfCna from "./pages/blog/DayInTheLifeOfCna";
-import FinancingCnaTraining from "./pages/blog/FinancingCnaTraining";
-import CnaVsHhaVsMedTech from "./pages/blog/CnaVsHhaVsMedTech";
-import CnaProgramsFremontEastBay from "./pages/blog/CnaProgramsFremontEastBay";
-import CnaToRnCalifornia from "./pages/blog/CnaToRnCalifornia";
-import AgentBlogPost from "./pages/blog/AgentBlogPost";
-import ExamPrepPage from "./pages/portal/ExamPrepPage";
-import CareersPage from "./pages/portal/CareersPage";
-import CommunityResourcesPage from "./pages/portal/CommunityResourcesPage";
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import StudentDashboard from "./pages/portal/teach/StudentDashboard";
-import StudentHome from "./pages/portal/teach/StudentHome";
-import AssignmentView from "./pages/portal/teach/AssignmentView";
-import AssignmentDetail from "./pages/portal/teach/AssignmentDetail";
-import QuizView from "./pages/portal/teach/QuizView";
 import PortalLayout from "./components/portal/PortalLayout";
-import Account from "./pages/portal/teach/Account";
-import CareerPortal from "./pages/portal/teach/CareerPortal";
-import RequiredWork from "./pages/portal/teach/RequiredWork";
-import AllCoursesPage from "./pages/portal/teach/AllCoursesPage";
-import PrivacyPolicyPage from "./pages/portal/PrivacyPolicyPage";
-import TermsOfServicePage from "./pages/portal/TermsOfServicePage";
-import RefundPolicyPage from "./pages/portal/RefundPolicyPage";
-import NotFound from "./pages/portal/NotFound";
-import ComparePage from "./pages/portal/ComparePage";
-import CompetitorPage from "./pages/portal/CompetitorPage";
 import ConciergeBubble from "./components/agents/ConciergeBubble";
 import PortalHandoff from "./components/PortalHandoff";
-import StarChartPage from "./pages/portal/StarChartPage";
-import StarChartIssuePage from "./pages/portal/StarChartIssuePage";
+
+const CustomLogin = lazy(() => import("./pages/CustomLogin"));
+const PortalLogin = lazy(() => import("./pages/portal/teach/PortalLogin"));
+const AcceptInvite = lazy(() => import("./pages/portal/teach/AcceptInvite"));
+const CourseView = lazy(() => import("./pages/portal/teach/CourseView"));
+const GlobalCalendar = lazy(() => import("./pages/portal/teach/GlobalCalendar"));
+const Inbox = lazy(() => import("./pages/portal/teach/Inbox"));
+const HistoryPage = lazy(() => import("./pages/portal/teach/HistoryPage"));
+const HelpPage = lazy(() => import("./pages/portal/teach/HelpPage"));
+const InstructorGuide = lazy(() => import("./pages/portal/teach/InstructorGuide"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
+const ForgotPassword = lazy(() => import("./pages/portal/teach/ForgotPassword"));
+const UpdatePassword = lazy(() => import("./pages/portal/teach/UpdatePassword"));
+const ResetEmailSent = lazy(() => import("./pages/portal/teach/ResetEmailSent"));
+const AboutPage = lazy(() => import("./pages/portal/AboutPage"));
+const ProgramsPage = lazy(() => import("./pages/portal/ProgramsPage"));
+const LocationsPage = lazy(() => import("./pages/portal/LocationsPage"));
+const CityLandingPage = lazy(() => import("./pages/portal/CityLandingPage"));
+const AdmissionsPage = lazy(() => import("./pages/portal/AdmissionsPage"));
+const PreQualificationPage = lazy(() => import("./pages/portal/PreQualificationPage"));
+const CohortsPage = lazy(() => import("./pages/portal/CohortsPage"));
+const GalleryPage = lazy(() => import("./pages/portal/GalleryPage"));
+const ContactPage = lazy(() => import("./pages/portal/ContactPage"));
+const BlogPage = lazy(() => import("./pages/portal/BlogPage"));
+const HealthcareCareerPath = lazy(() => import("./pages/blog/HealthcareCareerPath"));
+const CNATrainingExcellence = lazy(() => import("./pages/blog/CNATrainingExcellence"));
+const NursingCareerFoundations = lazy(() => import("./pages/blog/NursingCareerFoundations"));
+const HowToBecomeCnaCalifornia = lazy(() => import("./pages/blog/HowToBecomeCnaCalifornia"));
+const FastCnaCertificationBayArea = lazy(() => import("./pages/blog/FastCnaCertificationBayArea"));
+const CdphApprovedCnaSacramento = lazy(() => import("./pages/blog/CdphApprovedCnaSacramento"));
+const HybridCnaClassesStockton = lazy(() => import("./pages/blog/HybridCnaClassesStockton"));
+const Programs2027HhaAndCna = lazy(() => import("./pages/blog/Programs2027HhaAndCna"));
+const HybridCnaProgramsCalifornia = lazy(() => import("./pages/blog/HybridCnaProgramsCalifornia"));
+const CnaStateExamPrep22Skills = lazy(() => import("./pages/blog/CnaStateExamPrep22Skills"));
+const CnaSalaryCalifornia2026 = lazy(() => import("./pages/blog/CnaSalaryCalifornia2026"));
+const DayInTheLifeOfCna = lazy(() => import("./pages/blog/DayInTheLifeOfCna"));
+const FinancingCnaTraining = lazy(() => import("./pages/blog/FinancingCnaTraining"));
+const CnaVsHhaVsMedTech = lazy(() => import("./pages/blog/CnaVsHhaVsMedTech"));
+const CnaProgramsFremontEastBay = lazy(() => import("./pages/blog/CnaProgramsFremontEastBay"));
+const CnaToRnCalifornia = lazy(() => import("./pages/blog/CnaToRnCalifornia"));
+const AgentBlogPost = lazy(() => import("./pages/blog/AgentBlogPost"));
+const ExamPrepPage = lazy(() => import("./pages/portal/ExamPrepPage"));
+const CareersPage = lazy(() => import("./pages/portal/CareersPage"));
+const CommunityResourcesPage = lazy(() => import("./pages/portal/CommunityResourcesPage"));
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const StudentDashboard = lazy(() => import("./pages/portal/teach/StudentDashboard"));
+const StudentHome = lazy(() => import("./pages/portal/teach/StudentHome"));
+const AssignmentView = lazy(() => import("./pages/portal/teach/AssignmentView"));
+const AssignmentDetail = lazy(() => import("./pages/portal/teach/AssignmentDetail"));
+const QuizView = lazy(() => import("./pages/portal/teach/QuizView"));
+const Account = lazy(() => import("./pages/portal/teach/Account"));
+const CareerPortal = lazy(() => import("./pages/portal/teach/CareerPortal"));
+const RequiredWork = lazy(() => import("./pages/portal/teach/RequiredWork"));
+const AllCoursesPage = lazy(() => import("./pages/portal/teach/AllCoursesPage"));
+const PrivacyPolicyPage = lazy(() => import("./pages/portal/PrivacyPolicyPage"));
+const TermsOfServicePage = lazy(() => import("./pages/portal/TermsOfServicePage"));
+const RefundPolicyPage = lazy(() => import("./pages/portal/RefundPolicyPage"));
+const NotFound = lazy(() => import("./pages/portal/NotFound"));
+const ComparePage = lazy(() => import("./pages/portal/ComparePage"));
+const CompetitorPage = lazy(() => import("./pages/portal/CompetitorPage"));
+const StarChartPage = lazy(() => import("./pages/portal/StarChartPage"));
+const StarChartIssuePage = lazy(() => import("./pages/portal/StarChartIssuePage"));
 
 const queryClient = new QueryClient();
 
@@ -91,6 +93,7 @@ const AppShell = () => {
       {!isApp && <Header />}
       {!isApp && <AnnouncementBar />}
       <div className="flex-grow">
+        <Suspense fallback={<div className="flex justify-center py-24" aria-label="Loading"><div className="h-8 w-8 rounded-full border-2 border-purple border-t-transparent animate-spin" /></div>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -158,6 +161,7 @@ const AppShell = () => {
           <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </div>
       {!isApp && <Footer />}
       {!isApp && <StickyMobileCTA />}

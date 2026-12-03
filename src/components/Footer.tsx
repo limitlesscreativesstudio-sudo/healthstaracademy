@@ -41,7 +41,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
           {/* Logo & Tagline */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-3 mb-3">
-              <img 
+              <img decoding="async" 
                 src={logo} 
                 alt="Health Star Academy Logo" 
                 className="w-10 h-10 object-contain"

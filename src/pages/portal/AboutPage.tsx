@@ -100,7 +100,7 @@ const leadership = [
               </p>
             </div>
             <div className="animate-slide-in-right">
-              <img src={studentsBpTraining} alt="Health Star Academy diverse students in clinical training" className="rounded-xl shadow-medium w-full" />
+              <img loading="lazy" decoding="async" src={studentsBpTraining} alt="Health Star Academy diverse students in clinical training" className="rounded-xl shadow-medium w-full" />
             </div>
           </div>
         </div>
@@ -119,7 +119,7 @@ const leadership = [
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
             {leadership.map((leader, index) => (
               <div key={leader.name} className="bg-background rounded-xl overflow-hidden shadow-soft hover:shadow-medium transition-shadow animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
-                <img src={leader.image} alt={leader.name} className="w-full h-64 object-cover object-top" />
+                <img loading="lazy" decoding="async" src={leader.image} alt={leader.name} className="w-full h-64 object-cover object-top" />
                 <div className="p-6">
                   <h3 className="font-heading font-semibold text-xl text-charcoal">{leader.name}</h3>
                   <p className="text-purple font-medium text-sm mb-4">{leader.role}</p>
@@ -139,7 +139,7 @@ const leadership = [
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {instructors.map((instructor, index) => (
               <div key={instructor.name} className="bg-background rounded-xl overflow-hidden shadow-soft hover:shadow-medium transition-shadow animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
-                <img src={instructor.image} alt={instructor.name} className="w-full h-64 object-cover object-top" />
+                <img loading="lazy" decoding="async" src={instructor.image} alt={instructor.name} className="w-full h-64 object-cover object-top" />
                 <div className="p-6">
                   <h3 className="font-heading font-semibold text-xl text-charcoal">{instructor.name}</h3>
                   <p className="text-purple font-medium text-sm mb-4">{instructor.role}</p>

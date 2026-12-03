@@ -59,7 +59,7 @@ const CNATrainingExcellence = () => {
           <div className="max-w-3xl mx-auto prose prose-lg">
             {/* Featured Image */}
             <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={instructorTeachingMannequin} 
                 alt="CNA instructor teaching student with clinical mannequin" 
                 className="w-full h-64 md:h-80 object-cover"
@@ -100,7 +100,7 @@ const CNATrainingExcellence = () => {
 
             {/* Inline Image */}
             <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={studentsTrainingGroup} 
                 alt="Diverse CNA students practicing clinical skills together" 
                 className="w-full h-64 md:h-72 object-cover"
@@ -124,7 +124,7 @@ const CNATrainingExcellence = () => {
 
             {/* Inline Image */}
             <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={instructorStethoscopeTraining} 
                 alt="Experienced instructor guiding student with stethoscope technique" 
                 className="w-full h-64 md:h-72 object-cover"

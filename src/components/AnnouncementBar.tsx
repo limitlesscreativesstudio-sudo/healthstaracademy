@@ -342,14 +342,16 @@ const AnnouncementBar = () => {
           </div>
 
           <div className="flex items-center justify-center gap-3 mt-1.5">
-            <div className="flex gap-2">
+            <div className="flex gap-1">
               {announcements.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setCurrentIndex(i)}
-                  className={`h-2 rounded-full transition-all ${i === currentIndex ? 'bg-white w-4' : 'bg-white/50 w-2'}`}
+                  className="h-6 min-w-[24px] px-1 flex items-center justify-center"
                   aria-label={`Go to announcement ${i + 1}`}
-                />
+                >
+                  <span className={`block h-2 rounded-full transition-all ${i === currentIndex ? 'bg-white w-4' : 'bg-white/50 w-2'}`} />
+                </button>
               ))}
             </div>
             <div className="flex items-center gap-1 text-[10px] opacity-75">

@@ -21,7 +21,7 @@ interface Resource {
   name: string;
   helps: string;
   eligibility?: string;
-  url: string;
+  url?: string;
   phone?: string;
 }
 
@@ -54,7 +54,7 @@ const CATEGORIES: ResourceCategory[] = [
         name: "Sacramento Works (WIOA)",
         helps: "Funding for short-term healthcare training and career services across Sacramento County.",
         eligibility: "Sacramento County residents who meet WIOA income or dislocated-worker criteria.",
-        url: "https://www.sacramentoworks.org/",
+        url: "https://sacworks.seta.net/",
         phone: "(916) 263-3800",
       },
       {
@@ -81,7 +81,7 @@ const CATEGORIES: ResourceCategory[] = [
         name: "Veterans Education Benefits (CalVet / GI Bill)",
         helps: "Tuition and living-stipend benefits for veterans and qualifying dependents.",
         eligibility: "Veterans, active-duty service members, and certain dependents.",
-        url: "https://www.calvet.ca.gov/VetServices/Pages/Education.aspx",
+        url: "",
         phone: "(800) 952-5626",
       },
     ],
@@ -104,7 +104,7 @@ const CATEGORIES: ResourceCategory[] = [
         name: "Kaiser Permanente Community Scholarships",
         helps: "Local scholarships supporting underrepresented students entering healthcare.",
         eligibility: "Varies by region and program — check current cycles.",
-        url: "https://about.kaiserpermanente.org/community-health/improving-community-conditions/educational-pathways",
+        url: "",
       },
       {
         name: "Local Community Foundation Scholarships",
@@ -131,7 +131,7 @@ const CATEGORIES: ResourceCategory[] = [
       {
         name: "Family Resource & Referral Center — San Joaquin",
         helps: "Local childcare subsidies, referrals, and family support in Stockton and surrounding areas.",
-        url: "https://www.frrcsj.org/",
+        url: "",
         phone: "(209) 461-2908",
       },
       {
@@ -239,7 +239,7 @@ const CommunityResourcesPage = () => {
         "@type": "ListItem",
         position: ci * 100 + ri + 1,
         name: r.name,
-        url: r.url,
+        ...(r.url ? { url: r.url } : {}),
       })),
     ),
   };
@@ -326,14 +326,14 @@ const CommunityResourcesPage = () => {
                           </p>
                         )}
                         <div className="mt-auto pt-3 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between border-t border-border">
-                          <a
+                          {r.url ? (<a
                             href={r.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`inline-flex items-center gap-1 font-semibold text-sm ${a.link} hover:underline`}
                           >
-                            Visit site <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
+                            Visit site <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>) : <span />}
                           {r.phone && (
                             <a
                               href={`tel:${r.phone.replace(/[^\d]/g, "")}`}

@@ -59,7 +59,7 @@ const Programs2027HhaAndCna = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={cnaStudentsConfident} alt="Health Star Academy students in training" className="w-full h-auto object-cover" />
+                <img loading="lazy" decoding="async" src={cnaStudentsConfident} alt="Health Star Academy students in training" className="w-full h-auto object-cover" />
               </div>
 
               <p className="text-lg text-gray-dark leading-relaxed mb-10">

@@ -18,7 +18,7 @@ import {
 import HeroBanner from "@/components/HeroBanner";
 import SEO from "@/components/SEO";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbs";
-import heroDiverseStudents from "@/assets/hero-diverse-students.jpg";
+import heroDiverseStudents from "@/assets/hero-diverse-students.webp";
 import studentCareTraining from "@/assets/student-care-training.jpg";
 
 const ENROLLMENT_LINK = "/pre-qualification";
@@ -128,6 +128,7 @@ const HomePage = () => {
       {/* Hero Section - 16:9 */}
       <HeroBanner
         imageSrc={heroDiverseStudents}
+        priority
         imageAlt="Diverse group of Health Star Academy CNA students in clinical training"
         title={
           <>
@@ -268,7 +269,7 @@ const HomePage = () => {
 
       {/* Training Lab Image Section */}
       <section className="relative h-96 overflow-hidden">
-        <img
+        <img decoding="async"
           src={studentCareTraining}
           alt="Health Star Academy CNA student providing compassionate patient care"
           className="w-full h-full object-cover"
@@ -372,7 +373,7 @@ const HomePage = () => {
             Your New Career in Healthcare Starts with a Single Decision
           </h2>
           <p className="text-gray-dark max-w-2xl mx-auto mb-6">
-            No prerequisites required. Payment plans available. New classes start monthly.
+            No prerequisites required. Payment plans available. New cohorts start throughout the year.
           </p>
           <Button variant="default" size="lg" asChild>
             <Link to={ENROLLMENT_LINK}>

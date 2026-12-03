@@ -81,7 +81,7 @@ const CnaStateExamPrep22Skills = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={studentsBpTraining} alt="CNA student practicing blood pressure measurement for state exam" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={studentsBpTraining} alt="CNA student practicing blood pressure measurement for state exam" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <p className="text-gray-dark mb-6 leading-relaxed text-lg">
@@ -113,7 +113,7 @@ const CnaStateExamPrep22Skills = () => {
               </ol>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={trainingLab} alt="Hands-on CNA skills training lab" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={trainingLab} alt="Hands-on CNA skills training lab" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">The #1 Reason CNA Candidates Fail</h2>

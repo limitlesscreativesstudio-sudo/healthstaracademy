@@ -7,10 +7,11 @@ interface HeroBannerProps {
   title: React.ReactNode;
   subtitle?: string;
   className?: string;
+  priority?: boolean;
 }
 
 const HeroBanner = forwardRef<HTMLElement, HeroBannerProps>(
-  ({ imageSrc, imageAlt, title, subtitle, className }, ref) => {
+  ({ imageSrc, imageAlt, title, subtitle, className, priority }, ref) => {
     return (
       <section ref={ref} className={cn("relative w-full", className)}>
         {/* 16:9 Aspect Ratio Container */}
@@ -23,6 +24,10 @@ const HeroBanner = forwardRef<HTMLElement, HeroBannerProps>(
                 alt={imageAlt}
                 className="w-full h-full object-cover"
                 loading="eager"
+                width={1280}
+                height={720}
+                decoding={priority ? "sync" : "async"}
+                {...(priority ? { fetchpriority: "high" } : {})}
               />
               {/* Mobile-only gradient overlay so text is readable on top of image */}
               <div className="md:hidden absolute inset-0 bg-gradient-to-br from-purple/85 via-purple/70 to-magenta/80" />

@@ -70,7 +70,7 @@ const CnaVsHhaVsMedTech = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={instructorsHealthcare} alt="Comparing California healthcare career paths" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={instructorsHealthcare} alt="Comparing California healthcare career paths" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <p className="text-gray-dark mb-6 leading-relaxed text-lg">
@@ -123,7 +123,7 @@ const CnaVsHhaVsMedTech = () => {
               </ul>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={studentBloodPressure} alt="CNA student measuring blood pressure" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={studentBloodPressure} alt="CNA student measuring blood pressure" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Choose Medical Assistant If You Want…</h2>

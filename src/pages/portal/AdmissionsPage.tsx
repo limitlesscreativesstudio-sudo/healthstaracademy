@@ -90,7 +90,7 @@ const AdmissionsPage = () => {
             <span className="text-cyan-deep">Simple & Clear</span>
           </>
         }
-        subtitle="New Classes Start Monthly!"
+        subtitle="Daytime and Weekend Cohorts Open for 2027"
       />
 
       {/* Pre-Qualification CTA */}
@@ -425,7 +425,7 @@ const AdmissionsPage = () => {
       <section className="py-12 bg-background">
         <div className="container-custom text-center">
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-3">Ready to Take the First Step?</h2>
-          <p className="text-gray-dark max-w-2xl mx-auto mb-6">Start your journey today. New classes start monthly - limited seats available!</p>
+          <p className="text-gray-dark max-w-2xl mx-auto mb-6">Start your journey today. Seats in each cohort are limited.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button variant="default" size="lg" asChild>
               <Link to={ENROLLMENT_LINK}>Start Your Application <ArrowRight className="ml-2 h-5 w-5" /></Link>

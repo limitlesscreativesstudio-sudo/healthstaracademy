@@ -59,7 +59,7 @@ const HealthcareCareerPath = () => {
           <div className="max-w-3xl mx-auto prose prose-lg">
             {/* Featured Image */}
             <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={studentSmilingStethoscope} 
                 alt="Confident CNA student ready to start their healthcare career" 
                 className="w-full h-64 md:h-80 object-cover"
@@ -86,7 +86,7 @@ const HealthcareCareerPath = () => {
 
             {/* Inline Image */}
             <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={cnaPatientCare} 
                 alt="CNA providing compassionate care to elderly patient" 
                 className="w-full h-64 md:h-72 object-cover"
@@ -121,7 +121,7 @@ const HealthcareCareerPath = () => {
 
             {/* Inline Image */}
             <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={diverseStudentsTraining} 
                 alt="Diverse group of CNA students in clinical training" 
                 className="w-full h-64 md:h-72 object-cover"
@@ -176,7 +176,7 @@ const HealthcareCareerPath = () => {
               The healthcare industry offers stability, purpose, and opportunity unlike any other field. Whether you're seeking your first career, transitioning from another industry, or returning to the workforce, CNA certification provides a solid foundation for a lifetime of professional growth.
             </p>
             <p className="text-gray-dark mb-6 leading-relaxed">
-              At Health Star Academy, new classes start monthly, and seats fill quickly. Our admissions team is available Monday through Friday from 9 AM to 2 PM to answer your questions and guide you through the enrollment process.
+              At Health Star Academy, new cohorts start throughout the year, and seats fill quickly. Our admissions team is available Monday through Friday from 9 AM to 2 PM to answer your questions and guide you through the enrollment process.
             </p>
             <p className="text-gray-dark mb-6 leading-relaxed">
               Don't let another day pass without taking action toward your healthcare career. Your future patients are waiting for compassionate, skilled caregivers like you. Start your application today and take the first step on your healthcare career path.

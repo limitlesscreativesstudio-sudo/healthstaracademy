@@ -59,7 +59,7 @@ const NursingCareerFoundations = () => {
           <div className="max-w-3xl mx-auto prose prose-lg">
             {/* Featured Image */}
             <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={cnaStudentsGroup} 
                 alt="Diverse group of CNA students ready for their nursing careers" 
                 className="w-full h-64 md:h-80 object-cover"
@@ -92,7 +92,7 @@ const NursingCareerFoundations = () => {
 
             {/* Inline Image */}
             <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={studentBloodPressure} 
                 alt="CNA student practicing vital signs measurement" 
                 className="w-full h-64 md:h-72 object-cover"
@@ -148,7 +148,7 @@ const NursingCareerFoundations = () => {
 
             {/* Inline Image */}
             <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={cnaPatientCare} 
                 alt="CNA providing compassionate care to elderly patient" 
                 className="w-full h-64 md:h-72 object-cover"
@@ -223,7 +223,7 @@ const NursingCareerFoundations = () => {
               We're proud to be accredited by the Better Business Bureau and committed to transparency in all operations. Our job placement support helps graduates connect with employment opportunities, beginning their journey up the nursing career ladder.
             </p>
             <p className="text-gray-dark mb-6 leading-relaxed">
-              New classes start monthly, and our admissions team is available Monday through Friday from 9 AM to 2 PM to answer questions and guide you through enrollment. Contact us at (209) 323-4169 to begin your nursing career foundation today.
+              New cohorts start throughout the year, and our admissions team is available Monday through Friday from 9 AM to 2 PM to answer questions and guide you through enrollment. Contact us at (209) 323-4169 to begin your nursing career foundation today.
             </p>
 
             <div className="bg-neutral-light rounded-xl p-8 mt-10 text-center">

@@ -224,7 +224,7 @@ const ProgramsPage = () => {
               </div>
             </div>
             <div>
-              <img
+              <img loading="lazy" decoding="async"
                 src={diverseStudentsTraining}
                 alt="CNA students practicing clinical skills with instructor"
                 className="rounded-xl shadow-medium w-full"

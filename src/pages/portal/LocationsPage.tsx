@@ -107,7 +107,7 @@ const LocationItem = ({ location }: { location: Location }) => {
               {/* Facility Image */}
               {facility.image && (
                 <div className="aspect-video overflow-hidden">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={facility.image} 
                     alt={`${facility.name} training facility`}
                     className="w-full h-full object-cover"

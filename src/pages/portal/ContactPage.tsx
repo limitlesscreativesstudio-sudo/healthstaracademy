@@ -137,7 +137,7 @@ const ContactPage = () => {
               {/* Map Embed */}
               <div className="mt-6 rounded-xl overflow-hidden shadow-soft h-56">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3145.8!2d-121.3!3d37.96!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDU3JzM2LjAiTiAxMjHCsDE4JzAwLjAiVw!5e0!3m2!1sen!2sus!4v1635959481234"
+                  src="https://www.google.com/maps?q=5250+Claremont+Avenue+Suite+127+Stockton+CA+95207&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}

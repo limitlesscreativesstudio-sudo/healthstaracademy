@@ -114,7 +114,7 @@ const HybridCnaProgramsCalifornia = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={heroDiverseStudents} alt="Students in a hybrid CNA program attending live online theory class" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+                <img decoding="async" src={heroDiverseStudents} alt="Students in a hybrid CNA program attending live online theory class" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
 
               <div className="bg-neutral-light rounded-xl p-6 mb-10">
@@ -162,7 +162,7 @@ const HybridCnaProgramsCalifornia = () => {
               </div>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={studentCareTraining} alt="CNA student practicing patient care during in-person clinical hours" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+                <img decoding="async" src={studentCareTraining} alt="CNA student practicing patient care during in-person clinical hours" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">How to choose a hybrid CNA school</h2>

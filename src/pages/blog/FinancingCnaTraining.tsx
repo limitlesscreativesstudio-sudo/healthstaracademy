@@ -70,7 +70,7 @@ const FinancingCnaTraining = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={scholarshipBanner} alt="CNA training financing and scholarship options in California" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={scholarshipBanner} alt="CNA training financing and scholarship options in California" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <p className="text-gray-dark mb-6 leading-relaxed text-lg">
@@ -102,7 +102,7 @@ const FinancingCnaTraining = () => {
               </p>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={studentSmilingStethoscope} alt="CNA student starting career through financing" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={studentSmilingStethoscope} alt="CNA student starting career through financing" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Option 3: WIOA Workforce Grants</h2>

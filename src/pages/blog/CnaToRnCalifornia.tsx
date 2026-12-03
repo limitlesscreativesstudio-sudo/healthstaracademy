@@ -70,7 +70,7 @@ const CnaToRnCalifornia = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={graduateMaria} alt="Health Star Academy graduate on path to becoming a Registered Nurse" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={graduateMaria} alt="Health Star Academy graduate on path to becoming a Registered Nurse" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <p className="text-gray-dark mb-6 leading-relaxed text-lg">
@@ -111,7 +111,7 @@ const CnaToRnCalifornia = () => {
               </ul>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={graduationGroup} alt="Nursing graduates at the next stage of their career" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={graduationGroup} alt="Nursing graduates at the next stage of their career" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Top California ADN Programs Friendly to Working CNAs</h2>

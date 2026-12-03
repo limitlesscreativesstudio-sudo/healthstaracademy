@@ -70,7 +70,7 @@ const CnaProgramsFremontEastBay = () => {
           <div className="container-custom">
             <div className="max-w-3xl mx-auto">
               <div className="mb-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={sherwoodBuilding} alt="East Bay CNA clinical training facility in Hayward" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={sherwoodBuilding} alt="East Bay CNA clinical training facility in Hayward" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <p className="text-gray-dark mb-6 leading-relaxed text-lg">
@@ -99,7 +99,7 @@ const CnaProgramsFremontEastBay = () => {
               </ul>
 
               <div className="my-10 rounded-xl overflow-hidden shadow-soft">
-                <img src={cohortStudentFemale2} alt="East Bay CNA student succeeding in hybrid program" className="w-full h-64 md:h-80 object-cover" />
+                <img loading="lazy" decoding="async" src={cohortStudentFemale2} alt="East Bay CNA student succeeding in hybrid program" className="w-full h-64 md:h-80 object-cover" />
               </div>
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">East Bay Hospital and SNF Hiring</h2>

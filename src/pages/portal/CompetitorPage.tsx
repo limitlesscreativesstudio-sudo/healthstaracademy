@@ -61,7 +61,7 @@ const CompetitorPage = () => {
         </Link>
         <h1 className="text-3xl md:text-4xl font-bold mb-3">{page.title}</h1>
         {page.tldr && <p className="text-lg text-muted-foreground mb-6">{page.tldr}</p>}
-        {page.hero_image_url && <img src={page.hero_image_url} alt={page.title} className="w-full rounded-lg mb-8" loading="lazy" />}
+        {page.hero_image_url && <img decoding="async" src={page.hero_image_url} alt={page.title} className="w-full rounded-lg mb-8" loading="lazy" />}
 
         <div className="prose prose-slate max-w-none prose-headings:font-bold prose-a:text-teal-600 prose-table:text-sm">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{page.body_markdown}</ReactMarkdown>
