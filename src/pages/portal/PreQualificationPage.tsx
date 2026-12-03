@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getCohortsByType, getCohortDeadlines, getCohortApplyByISO, getDeadlineDate, isDeadlinePassed, isCohortOpenForSignup, type CohortSchedule } from "@/data/cohortSchedule";
 import { format } from "date-fns";
+import { WEEKENDS_PAUSED, WEEKEND_PAUSE_HEADLINE, WEEKEND_PAUSE_MESSAGE } from "@/data/cohortPause";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -116,7 +117,13 @@ const CnaQuestionnaire = () => {
   const [needsConsent, setNeedsConsent] = useState(false);
   const [qualificationNotes, setQualificationNotes] = useState("");
   const [cohortDateLabel, setCohortDateLabel] = useState("");
-  const [programTrack, setProgramTrack] = useState<"daytime" | "weekend" | "">("");
+  const [rawProgramTrack, setRawProgramTrack] = useState<"daytime" | "weekend" | "">("");
+  // While weekends are paused, a weekend track is treated as no track selected.
+  const programTrack: "daytime" | "weekend" | "" = WEEKENDS_PAUSED && rawProgramTrack === "weekend" ? "" : rawProgramTrack;
+  const setProgramTrack = (track: "daytime" | "weekend" | "") => {
+    if (WEEKENDS_PAUSED && track === "weekend") return;
+    setRawProgramTrack(track);
+  };
 
   const daytimeCohortDates = useMemo(() => getCohortsByType("daytime"), []);
   const weekendCohortDates = useMemo(() => getCohortsByType("weekend"), []);
@@ -748,21 +755,37 @@ const CnaQuestionnaire = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => { setProgramTrack("weekend"); setSelectedCohort(""); }}
+                      disabled={WEEKENDS_PAUSED}
+                      aria-disabled={WEEKENDS_PAUSED}
+                      onClick={() => { if (WEEKENDS_PAUSED) return; setProgramTrack("weekend"); setSelectedCohort(""); }}
                       className={`rounded-xl border-2 p-4 text-left transition-all ${
-                        programTrack === "weekend"
+                        WEEKENDS_PAUSED
+                          ? "border-border bg-background opacity-60 cursor-not-allowed"
+                          : programTrack === "weekend"
                           ? "border-cyan bg-cyan/5"
                           : "border-border bg-background hover:border-cyan/40"
                       }`}
                     >
                       <div className="flex items-center gap-2">
                         <p className="font-semibold text-charcoal">🌙 Weekend Program</p>
-                        <span className="bg-cyan/20 text-cyan-deep text-xs font-bold px-2 py-0.5 rounded">NEW</span>
+                        {WEEKENDS_PAUSED ? (
+                          <span className="bg-muted text-muted-foreground text-xs font-bold px-2 py-0.5 rounded">PAUSED</span>
+                        ) : (
+                          <span className="bg-cyan/20 text-cyan-deep text-xs font-bold px-2 py-0.5 rounded">NEW</span>
+                        )}
                       </div>
                       <p className="text-sm text-muted-foreground">Sat & Sun, 6:00 AM – 6:00 PM</p>
                       <p className="text-xs text-muted-foreground">8 weekends (16 class days)</p>
+                      {WEEKENDS_PAUSED && (
+                        <p className="text-xs text-muted-foreground mt-1">{WEEKEND_PAUSE_HEADLINE}</p>
+                      )}
                     </button>
                   </div>
+                  {WEEKENDS_PAUSED && (
+                    <div className="mt-3 rounded-xl border border-border bg-muted/50 p-3">
+                      <p className="text-xs md:text-sm text-muted-foreground">{WEEKEND_PAUSE_MESSAGE}</p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Weekend minimum notice */}
@@ -820,7 +843,7 @@ const CnaQuestionnaire = () => {
                               </label>
                             );
                           })
-                      ) : (
+                      ) : WEEKENDS_PAUSED ? null : (
                         weekendCohortDates
                           .filter((w) => getDeadlineDate(getCohortApplyByISO(w)) >= new Date())
                           .map((w) => {
