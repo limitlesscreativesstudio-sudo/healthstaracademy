@@ -78,7 +78,7 @@ function getButtonHtml(text: string, url: string, color = "#7c3aed"): string {
 </td></tr></table>`;
 }
 
-const ENROLLMENT_LINK = "https://docs.google.com/forms/d/1FSLGdKSFD6HWoUUBYxLNLMxYXvoiDz0LVCFbrfX4Gj0/viewform?edit_requested=true";
+const ENROLLMENT_LINK = "https://drive.google.com/file/d/1Y5RPD8ur2DedLR-4C3FYkF7vUdiEEqX7/view?usp=drive_link";
 const DENEFITS_LINK = "https://request.denefits.com/finance-panel?product_code=pc_f28b592da1a9&auth_token=e8e50ae34c588f3dbea2c194d7e8440a";
 const HANDBOOK_LINK = "https://drive.google.com/file/d/1Ayg61Hbudxsvp1NiWSq7dg7wVtHlxGqI/view";
 const ORIENTATION_PACKAGE_LINK = "https://drive.google.com/file/d/1eBsCJnhbS-47RvQfj3DgLDA5dGn18RbS/view";
