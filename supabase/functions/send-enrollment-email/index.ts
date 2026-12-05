@@ -528,7 +528,7 @@ Deno.serve(async (req) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            from: data.program === "HHA" ? "Health Star Academy <info@healthstaracademy.org>" : "Health Star Academy <healthstaracademy01@gmail.com>",
+            from: "Health Star Academy <info@healthstaracademy.org>",
             to: [data.student_email],
             reply_to: "healthstaracademy01@gmail.com",
             subject: email.subject,
