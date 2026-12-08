@@ -200,7 +200,7 @@ const AdmissionsPage = () => {
             <p className="text-gray-dark mb-3">To enroll, you need to:</p>
             <ol className="list-decimal pl-6 space-y-2 text-gray-dark">
               <li>Be at least 17 years old.</li>
-              <li>Have a high school diploma or GED.</li>
+              <li>A high school diploma or GED is preferred. Applicants without one can qualify by passing an entrance exam at orientation (70% or above).</li>
               <li>Complete a background check with fingerprints.</li>
               <li>Complete the online theory portion of the program.</li>
             </ol>

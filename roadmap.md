@@ -54,3 +54,8 @@
 - [x] Change only the listed entrance exam thresholds to 70%, preserving other pass marks and email format.
 - [x] Verify CNA under 18 without diploma remains qualified with exam and consent requirements, and admin status fallback; all 30 CNA and HHA rule tests passed.
 - [x] Deploy enrollment-webhook, send-enrollment-email, agent-concierge and agent-scribe.
+
+## Public diploma wording and automatic backup security fix
+- [x] Clarify diploma alternatives in admissions metadata, Stockton requirements and the admissions requirement list; description is 159 characters.
+- [x] Protect the internal blog backup with backend-only access; preserve all 17 records and verify anonymous reads return no rows.
+- [x] Verify 30 admissions tests and automatic build; public layouts, schedules and links unchanged.

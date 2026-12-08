@@ -30,3 +30,4 @@
 - Redirect public paths only on the portal host before rendering; keep auth returns on the caller origin and a portal or admin path so the public-site redirect cannot intercept sign-in.
 - Route pages in src/App.tsx load with React.lazy inside one Suspense (HomePage stays eager), because public visitors must not download portal, admin and blog code.
 - Admissions regression tests isolate existing pure edge-function code before Deno.serve, so qualification and email status can be verified without sending emails or modifying applicant records.
+- Internal blog backup tables use row-level security with service-role-only policies, because backup snapshots must not be exposed through public app access.
