@@ -48,3 +48,9 @@
 - [x] Append supplied scenario questions 216 through 260 exactly, without altering existing questions or LMS assessments.
 - [x] Derive displayed category counts from the public bank without circular imports.
 - [x] Verify data and public category drill preview; report existing hardcoded public totals without changing wording. Automatic build and typecheck passed.
+
+## Owner admissions corrections, December 7, 2026
+- [x] Pass explicit CNA qualification status to admin emails, correct legacy fallback and Reason row, and check HHA admin handling.
+- [x] Change only the listed entrance exam thresholds to 70%, preserving other pass marks and email format.
+- [x] Verify CNA under 18 without diploma remains qualified with exam and consent requirements, and admin status fallback; all 30 CNA and HHA rule tests passed.
+- [x] Deploy enrollment-webhook, send-enrollment-email, agent-concierge and agent-scribe.

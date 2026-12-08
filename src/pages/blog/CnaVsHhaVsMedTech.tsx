@@ -147,7 +147,7 @@ const CnaVsHhaVsMedTech = () => {
                 </div>
                 <div>
                   <h3 className="font-heading font-semibold text-lg text-charcoal mb-2">Do I need a high school diploma for CNA training?</h3>
-                  <p className="text-gray-dark">Not in California. You need to be 16+, pass a background check, complete a TB test, and pass our entrance exam at 75% or higher.</p>
+                  <p className="text-gray-dark">Not in California. You need to be 16+, pass a background check, complete a TB test, and pass our entrance exam at 70% or higher.</p>
                 </div>
               </div>
 

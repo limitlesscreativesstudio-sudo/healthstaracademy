@@ -108,7 +108,7 @@ const CdphApprovedCnaSacramento = () => {
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">Enrollment Steps for Sacramento Students</h2>
               <ol className="list-decimal pl-6 mb-6 text-gray-dark space-y-2">
                 <li>Complete the free 2-minute pre-qualification questionnaire</li>
-                <li>Take our entrance exam (75% passing score required)</li>
+                <li>Take our entrance exam (70% passing score required)</li>
                 <li>Submit your physical, original government-issued ID</li>
                 <li>Complete Live Scan and TB testing</li>
                 <li>Attend orientation (held the second Friday before each cohort)</li>

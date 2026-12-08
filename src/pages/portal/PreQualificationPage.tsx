@@ -242,7 +242,7 @@ const CnaQuestionnaire = () => {
     { key: "has_ssn" as const, label: "Do you have your physical Social Security Card?", note: "You must bring the original card — no photocopies or digital versions accepted" },
     { key: "can_pass_background" as const, label: "Can you pass a criminal background check (LiveScan)?", note: "If you know something on your record may keep you from passing the California DOJ LiveScan, check with CDPH, the agency that certifies CNAs, before you apply. The $175 enrollment fee is non-refundable." },
     { key: "has_health_proof" as const, label: "Can you provide proof of good health?", note: "Physical exam, PPD TB Test, or Chest X-ray" },
-    { key: "has_diploma" as const, label: "Do you have a GED or High School Diploma?", note: "If no, you can qualify by passing an entrance exam (75%+)" },
+    { key: "has_diploma" as const, label: "Do you have a GED or High School Diploma?", note: "If no, you can qualify by passing an entrance exam (70%+)" },
     { key: "can_pay_fee" as const, label: "Are you able to pay the $175 non-refundable program enrollment fee if you qualify for enrollment?", note: "Answering no will not disqualify you — our admissions team will go over payment options with you" },
   ];
 
@@ -285,7 +285,7 @@ const CnaQuestionnaire = () => {
                     {needsExam && (
                       <li className="flex gap-2">
                         <span className="text-amber-600 font-bold">•</span>
-                        <span><strong>Entrance Exam Required:</strong> Since you don't have a GED/High School Diploma, you'll need to pass our entrance exam with 75% or above before starting the program.</span>
+                        <span><strong>Entrance Exam Required:</strong> Since you don't have a GED/High School Diploma, you'll need to pass our entrance exam with 70% or above before starting the program.</span>
                       </li>
                     )}
                     {needsConsent && (

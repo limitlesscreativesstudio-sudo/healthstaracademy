@@ -469,6 +469,7 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             email_type: "admin_notification",
             program: "CNA",
+            qualification_status: qualification.status,
             student_email: "healthstaracademy01@gmail.com",
             student_name: `${payload.first_name} ${payload.last_name}`,
             cohort_date: payload.selected_cohort_date,

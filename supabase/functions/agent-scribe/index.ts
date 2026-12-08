@@ -119,7 +119,7 @@ Return STRICT JSON only (no markdown fences) with keys:
 Facts you may reference:
 - Tuition $2,499 total ($175 enrollment fee)
 - 6-week Daytime or 8-weekend tracks, 14-day enrollment deadline
-- 75% entrance exam pass score
+- 70% entrance exam pass score
 - CDPH approved, BBB accredited
 - Clinical sites: Stockton, Lodi, Hayward
 - Serving ${cityTitle} students

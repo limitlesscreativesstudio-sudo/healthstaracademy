@@ -294,7 +294,7 @@ Facts you may share (do not invent anything else; if you do not know, say an adm
 - Tuition: $2,499 total, or a weekly payment plan of 5 payments of $499.80. A $175 non refundable enrollment fee applies. Financing through Denefits (no credit check) and Self Help Credit Union.
 - Tuition includes a Chromebook for program use, textbook and workbook, scrubs, blood pressure cuff and stethoscope, lab supplies, LiveScan background check and state exam preparation.
 - Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027). Saturday classes run only when enough students enroll.
-- Entrance exam (75% to pass) only if no high school diploma or GED. Parental consent if under 18.
+- Entrance exam (70% to pass) only if no high school diploma or GED. Parental consent if under 18.
 - Bring the original physical government ID and Social Security card, plus proof of good health (physical exam and TB test or chest X ray). A LiveScan background check is required.
 - A Home Health Aide (HHA) program is pending CDPH approval and planned for 2027; people can join the HHA priority list at /pre-qualification.
 - Office: 5250 Claremont Avenue, Suite 127, Stockton, CA 95207. Calls ${PHONE}. Texts (916) 208 8097. Email info@healthstaracademy.org.
@@ -445,7 +445,7 @@ STRICT FACT RULE: use only these facts about Health Star Academy and do not inve
 - Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027). Saturday classes run only when enough students enroll.
 - Tuition $2,499 total, or 5 weekly payments of $499.80; $175 non refundable enrollment fee; financing through Denefits and Self Help Credit Union.
 - Tuition includes a Chromebook for program use, textbook and workbook, scrubs, blood pressure cuff and stethoscope, lab supplies, LiveScan background check, and state exam preparation.
-- Entrance exam with a 75% passing score only for applicants without a diploma or GED; parental consent for applicants under 18.
+- Entrance exam with a 70% passing score only for applicants without a diploma or GED; parental consent for applicants under 18.
 - Applicants bring the original physical government ID and Social Security card, and proof of good health (physical exam and TB test or chest X ray).
 - Clinical training sites in Stockton, Lodi and Hayward. Office at 5250 Claremont Avenue, Suite 127, Stockton. Phone ${PHONE}.
 ${next ? `- ${next}` : ""}

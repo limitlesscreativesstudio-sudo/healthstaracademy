@@ -156,7 +156,7 @@ const ProgramsPage = () => {
     { question: "How much does the CNA program cost?", answer: "Total tuition is $2,499, which includes textbooks, workbook, uniform, BP cuff/stethoscope, lab supplies, and Chromebook use. A separate $175 enrollment fee is required to apply, and a $495 administrative fee applies in specific refund scenarios outlined in our refund policy." },
     { question: "Where are the clinical sites located?", answer: "Clinical training is held at approved partner facilities in Stockton, Lodi, and Hayward (Bay Area Skilled Nursing). Students attend the location assigned to their cohort." },
     { question: "When does the next cohort start?", answer: "We launch new Daytime and Weekend cohorts on a rolling schedule. Visit our Cohorts page for upcoming start dates and application deadlines (applications close 14 days before each cohort start date)." },
-    { question: "What are the requirements to enroll?", answer: "Applicants must be 16+, pass a LiveScan background check, provide a physical original government-issued ID, and either hold a high school diploma/GED or pass our entrance exam with 75% or higher." },
+    { question: "What are the requirements to enroll?", answer: "Applicants must be 16+, pass a LiveScan background check, provide a physical original government-issued ID, and either hold a high school diploma/GED or pass our entrance exam with 70% or higher." },
     { question: "Will I be qualified to take the California CNA state exam?", answer: "Yes. Upon successful completion of the 160-hour program, you will receive a CDPH-approved certificate of completion that qualifies you to sit for the California CNA state competency exam." }
   ];
 

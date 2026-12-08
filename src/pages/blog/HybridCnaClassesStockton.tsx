@@ -117,7 +117,7 @@ const HybridCnaClassesStockton = () => {
 
               <h2 className="font-heading text-2xl font-bold text-charcoal mb-4 mt-10">How to Enroll</h2>
               <p className="text-gray-dark mb-6 leading-relaxed">
-                Enrollment closes <strong>14 days before each cohort start</strong>. Complete our free pre-qualification, take the entrance exam (75% to pass), submit your physical, original government-issued ID, and attend orientation.
+                Enrollment closes <strong>14 days before each cohort start</strong>. Complete our free pre-qualification, take the entrance exam (70% to pass), submit your physical, original government-issued ID, and attend orientation.
               </p>
 
               <div className="bg-neutral-light rounded-xl p-8 my-10 text-center">

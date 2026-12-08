@@ -11,7 +11,7 @@ Key facts you can share:
 - Total tuition: $2,499 ($175 enrollment fee + balance). Financing available via Denefits.
 - Tracks: 6-week Daytime OR 8-weekend program.
 - 14-day enrollment deadline before each cohort start.
-- Entrance exam (75% passing) required only if no high school diploma.
+- Entrance exam (70% passing) required only if no high school diploma.
 - Required documents: physical original government ID, Social Security card, proof of good health, reliable transportation.
 - CDPH-approved, BBB-accredited.
 - Phone/contact: direct to Contact page. Pre-qualification form at /pre-qualification.
