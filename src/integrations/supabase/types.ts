@@ -581,6 +581,70 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_merge_backup_20261207: {
+        Row: {
+          agent: string | null
+          body_markdown: string | null
+          category: string | null
+          created_at: string | null
+          hero_image_alt: string | null
+          hero_image_url: string | null
+          id: string | null
+          meta_description: string | null
+          published_at: string | null
+          read_time: string | null
+          scheduled_for: string | null
+          slug: string | null
+          status: string | null
+          target_city: string | null
+          target_keyword: string | null
+          title: string | null
+          tldr: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          agent?: string | null
+          body_markdown?: string | null
+          category?: string | null
+          created_at?: string | null
+          hero_image_alt?: string | null
+          hero_image_url?: string | null
+          id?: string | null
+          meta_description?: string | null
+          published_at?: string | null
+          read_time?: string | null
+          scheduled_for?: string | null
+          slug?: string | null
+          status?: string | null
+          target_city?: string | null
+          target_keyword?: string | null
+          title?: string | null
+          tldr?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          agent?: string | null
+          body_markdown?: string | null
+          category?: string | null
+          created_at?: string | null
+          hero_image_alt?: string | null
+          hero_image_url?: string | null
+          id?: string | null
+          meta_description?: string | null
+          published_at?: string | null
+          read_time?: string | null
+          scheduled_for?: string | null
+          slug?: string | null
+          status?: string | null
+          target_city?: string | null
+          target_keyword?: string | null
+          title?: string | null
+          tldr?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       career_jobs: {
         Row: {
           active: boolean
