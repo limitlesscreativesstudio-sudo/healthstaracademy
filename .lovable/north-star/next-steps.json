@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "run_id": "01a2808c-29fb-74fc-b0ec-547c12c78bbf",
+  "refreshed_at": "2026-12-16T20:31:45.055883334Z",
+  "nudged_at": "2026-12-16T20:09:20.066Z",
+  "period": "Dec 9 – Dec 16, 2026",
+  "window": {
+    "from": "2026-12-09",
+    "to": "2026-12-16",
+    "visits": 33
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "add-completion-date-to-certificate",
+      "lane": "polish",
+      "title": "Print the completion date on each certificate",
+      "status": "open",
+      "problem": "Students who pass get a certificate with no completion date",
+      "cause": "The printed certificate fills in only the student's name, so the date line on the certificate stays blank.",
+      "kind": "change",
+      "cta": "Add the date to certificates",
+      "change": "Fill the certificate's date line with the completion date, so graduates hold a complete record.",
+      "message": "Printed completion certificates from Course Tools only show the student's name; the date line on the certificate is left blank. Please fill in the completion date on the printed certificate (ask me whether it should be today's date or the course end date), lined up with the date line on the certificate design. Step ID: add-completion-date-to-certificate, in .lovable/north-star/next-steps.json.",
+      "context": "The certificate is printed from the Course Tools tab of a course's settings: instructors open a dialog, confirm the student's name and tick \"I confirm this student passed the course\", then a print window opens over the certificate design. The print layout already defines a position for a date (left 59.9%, top 74.5%, width 17.6%) but writes nothing there. Visits to the app Dec 9–16, 2026: 33, none looked automated; no visits to the course pages were recorded, so this rests on the code alone."
+    },
+    {
+      "id": "record-printed-certificates",
+      "lane": "measurement",
+      "title": "Keep a record of every certificate printed",
+      "status": "open",
+      "problem": "You can't see how many students got a certificate each month",
+      "cause": "Printing a certificate saves nothing, so there is no list of who received one, when, or who confirmed they passed.",
+      "kind": "feature",
+      "target": {
+        "metric": "Certificates printed after passing each month",
+        "window_days": 30
+      },
+      "cta": "Log each printed certificate",
+      "change": "Store the student, course, date and confirming instructor, so you can count them by month.",
+      "message": "When an instructor prints a completion certificate in Course Tools, nothing is saved, so I can't count how many students get their certificate after passing each month. Please save a record each time a certificate is printed (student, course, printed name, date, and the instructor who confirmed the student passed), show a list of issued certificates in Course Tools, and a monthly count for admins. Step ID: record-printed-certificates, in .lovable/north-star/next-steps.json.",
+      "context": "The north star's metric is \"Students whose course completion certificate is printed after passing each month\". No named event exists in the last 7 days and the app saves nothing when the Print button in the certificate dialog is used, so the metric is not counted today. Keep the existing \"I confirm this student passed the course\" tick as the pass confirmation and store it with the record. Records should follow the app's 4-year records retention. Visits Dec 9–16, 2026: 33, none looked automated."
+    },
+    {
+      "id": "ask-graduates-for-reviews",
+      "lane": "reach",
+      "title": "Ask recent graduates for a Google review",
+      "status": "open",
+      "problem": "Few aspiring caregivers reach the site yet",
+      "cause": "The site gets few visits, most of them from Google search to the home page.",
+      "kind": "change",
+      "cta": "Ask graduates for reviews",
+      "change": "Message the last cohort's graduates for a Google review, so searchers see their words.",
+      "message": "The site had 33 visits in the last week, 26 of them from Google search landing on the home page. Please draft a short, friendly message I can send to our most recent graduates asking them to leave a Google review of the school, and tell me where to find the review link for each campus. Step ID: ask-graduates-for-reviews, in .lovable/north-star/next-steps.json.",
+      "context": "Visits Dec 9–16, 2026: 33, none looked automated (no hour had more than 3 visits). By source: 26 from Google, 5 with no referrer, 2 from healthstaracademy.org. 29 of 33 visits opened only the home page. No marketing plan is saved yet. Use the marketing skill for the wording."
+    }
+  ]
+}
