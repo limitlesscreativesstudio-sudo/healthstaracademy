@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Calendar, CreditCard, Clock, CheckCircle, ArrowRight, DollarSign, Users, Loader2 } from "lucide-react";
-import WeekendEnrollmentCounter from "@/components/WeekendEnrollmentCounter";
+import { Calendar, CreditCard, Clock, CheckCircle, ArrowRight, DollarSign, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import HeroBanner from "@/components/HeroBanner";
 import SEO from "@/components/SEO";
@@ -80,9 +79,6 @@ const CohortsPage = () => {
   const daytimeCohorts = allCohorts.filter(c => (c.program_type || "daytime") === "daytime");
   const weekendCohorts = allCohorts.filter(c => c.program_type === "weekend");
 
-  // Placeholder enrollment counts — will be replaced by Google Sheet integration
-  const weekendEnrollmentCounts: Record<string, number> = {};
-
   const includedItems = [
     "160-Hour CDPH Approved Program",
     "60 Hours Online Theory",
@@ -152,13 +148,6 @@ const CohortsPage = () => {
               <p className={cn("text-sm font-semibold mt-1", isWeekend ? "text-cyan-deep" : "text-purple")}>
                 ⏰ Apply by: {deadline}
               </p>
-            )}
-            {isWeekend && (
-              <WeekendEnrollmentCounter
-                enrolled={weekendEnrollmentCounts[startDateFormatted] ?? 0}
-                minimum={15}
-                cohortLabel={startDateFormatted}
-              />
             )}
           </div>
 
@@ -354,7 +343,6 @@ const CohortsPage = () => {
                       <span className="ml-3 inline-block bg-cyan/20 text-cyan-deep text-sm font-bold px-3 py-1 rounded-full align-middle">NEW</span>
                     </h2>
                     <p className="text-gray-dark max-w-2xl mx-auto">Saturday & Sunday, 6:00 AM – 6:00 PM · 8 weekends (16 class days)</p>
-                    <p className="text-sm text-gray-dark max-w-2xl mx-auto mt-3 bg-cyan/5 border border-cyan/20 rounded-xl p-3">Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.</p>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
                     {weekendCohorts.map((c, i) => renderCohortCard(c, i, true))}
@@ -388,9 +376,6 @@ const CohortsPage = () => {
                     <p className="text-gray-dark text-sm md:text-base mb-4">
                       We're restructuring the Weekend track and folding in our upcoming Psych Tech program. Daytime cohorts continue on schedule.
                     </p>
-                  <p className="text-gray-dark text-sm md:text-base mb-4">
-                    Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.
-                  </p>
                     <Button variant="outline" size="sm" asChild>
                       <Link to="/pre-qualification">Join the Weekend interest list</Link>
                     </Button>

@@ -374,10 +374,7 @@ const ProgramsPage = () => {
                 <span className="inline-block bg-cyan/20 text-cyan text-xs font-bold px-2 py-0.5 rounded mb-2">NEW</span>
                 <p className="text-cyan font-medium mb-1">Saturday & Sunday</p>
                 <p className="text-gray-dark text-sm mb-1">Classroom & Clinical: 6:00 AM – 6:00 PM</p>
-                <p className="text-charcoal font-semibold mb-3">8 Weekends (16 class days)</p>
-                <div className="bg-cyan/5 border border-cyan/20 rounded-lg p-2 text-xs text-muted-foreground">
-                  ⚠️ Minimum 15 students required per cohort
-                </div>
+                <p className="text-charcoal font-semibold">8 Weekends (16 class days)</p>
               </div>
             )}
           </div>
@@ -453,9 +450,6 @@ const ProgramsPage = () => {
               <p className="text-gray-dark text-sm mb-4">
                 We're restructuring the Weekend track and folding in our upcoming Psych Tech program. Daytime cohorts continue on schedule.
               </p>
-            <p className="text-gray-dark text-sm mb-4">
-              Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.
-            </p>
               <Button variant="outline" size="sm" asChild>
                 <Link to="/pre-qualification">Join the Weekend interest list</Link>
               </Button>

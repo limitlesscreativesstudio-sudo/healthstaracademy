@@ -44,7 +44,6 @@ const trackCtaClick = (cohortType: 'daytime' | 'weekend', variant: Variant, ctaT
 
 // Date the cohort dates were last changed. Update this whenever the schedule changes.
 const COHORT_DATES_UPDATED = 'December 22, 2026';
-const WEEKEND_MINIMUM_NOTE = 'Weekend classes run only when enough students enroll. If not enough students sign up, the class will not move forward.';
 
 const AnnouncementBar = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -251,10 +250,6 @@ const AnnouncementBar = () => {
                 </div>
               )}
 
-              {current.cohortType === 'weekend' && (
-                <p className="text-[10px] leading-snug opacity-90 mb-2">{WEEKEND_MINIMUM_NOTE}</p>
-              )}
-
               <a
                 href={current.ctaLink}
                 onClick={() => trackCtaClick(current.cohortType, variant, current.ctaText)}
@@ -357,10 +352,6 @@ const AnnouncementBar = () => {
               </button>
             </div>
           </div>
-
-          {current.cohortType === 'weekend' && (
-            <p className="text-center text-xs opacity-90 mt-1.5">{WEEKEND_MINIMUM_NOTE}</p>
-          )}
 
           <div className="flex items-center justify-center gap-3 mt-1.5">
             <div className="flex gap-1">

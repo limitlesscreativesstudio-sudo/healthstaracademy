@@ -270,8 +270,6 @@ async function allPosts(env: Env): Promise<Post[]> {
 
 // ---------- chat bubble ----------
 
-const WEEKEND_MINIMUM_NOTE = "Weekend classes run only when enough students enroll. If not enough students sign up, the class will not move forward.";
-
 /** Next cohort across daytime and weekend (earliest start first), plus the next daytime option. */
 async function conciergeFacts(env: Env): Promise<string> {
   const today = new Date().toISOString().slice(0, 10);
@@ -299,7 +297,6 @@ async function conciergeFacts(env: Env): Promise<string> {
   const applyBy = (c: Row) => (c.deadlineLabel ? `, apply by ${c.deadlineLabel} at 11:59 PM` : "");
   let next = `Next cohort: ${first.type}, starts ${first.startLabel}${applyBy(first)}.`;
   if (first.type === "weekend") {
-    next += ` ${WEEKEND_MINIMUM_NOTE}`;
     const day = open.find((c) => c.type === "daytime");
     if (day) next += ` The next daytime cohort starts ${day.startLabel}${applyBy(day)}.`;
   }
@@ -313,7 +310,7 @@ Facts you may share (do not invent anything else; if you do not know, say an adm
 - Hybrid program: 160 hours, 60 hours of online theory plus 100 hours of in person clinical training.
 - Tuition: $2,499 total, or a weekly payment plan of 5 payments of $499.80. A $175 non refundable enrollment fee applies. Financing through Denefits (no credit check) and Self Help Credit Union.
 - Tuition includes a Chromebook for program use, textbook and workbook, scrubs, blood pressure cuff and stethoscope, lab supplies, LiveScan background check and state exam preparation.
-- Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027). Saturday classes run only when enough students enroll.
+- Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027).
 - Entrance exam (70% to pass) only if no high school diploma or GED. Parental consent if under 18.
 - Bring the original physical government ID and Social Security card, plus proof of good health (physical exam and TB test or chest X ray). A LiveScan background check is required.
 - A Home Health Aide (HHA) program is pending CDPH approval and planned for 2027; people can join the HHA priority list at /pre-qualification.
@@ -462,7 +459,7 @@ Voice: warm, professional, empowering, compassionate. Use "career support", neve
 
 STRICT FACT RULE: use only these facts about Health Star Academy and do not invent statistics, wages, pass rates, quotes, testimonials, rankings or dates:
 - CDPH approved, BBB accredited, hybrid program of 160 hours: 60 hours online theory and 100 hours in person clinical training.
-- Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027). Saturday classes run only when enough students enroll.
+- Daytime track is 6 weeks. Two weekend cohorts run in 2027 (Saturdays and Sundays, 6 AM to 6 PM, 8 weekends): Saturday February 20 to Sunday April 11 (apply by February 8, 2027) and Saturday August 28 to Sunday October 17 (apply by August 16, 2027).
 - Tuition $2,499 total, or 5 weekly payments of $499.80; $175 non refundable enrollment fee; financing through Denefits and Self Help Credit Union.
 - Tuition includes a Chromebook for program use, textbook and workbook, scrubs, blood pressure cuff and stethoscope, lab supplies, LiveScan background check, and state exam preparation.
 - Entrance exam with a 70% passing score only for applicants without a diploma or GED; parental consent for applicants under 18.

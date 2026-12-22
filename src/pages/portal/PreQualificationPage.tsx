@@ -270,9 +270,6 @@ const CnaQuestionnaire = () => {
                 <ul className="space-y-2 text-gray-dark">
                   <li><strong>Student Name:</strong> {personal.first_name} {personal.last_name}</li>
                   {cohortDateLabel && <li><strong>Cohort Start Date:</strong> {cohortDateLabel}</li>}
-                  {cohortDateLabel && programTrack === "weekend" && (
-                    <li className="list-none bg-cyan/5 border border-cyan/20 rounded-lg p-3 text-sm text-charcoal">Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.</li>
-                  )}
                   <li><strong>Qualification Status:</strong> <span className="text-green-600 font-semibold">QUALIFIED</span></li>
                 </ul>
               </div>
@@ -787,15 +784,6 @@ const CnaQuestionnaire = () => {
                     </div>
                   )}
                 </div>
-
-                {/* Weekend minimum notice */}
-                {programTrack === "weekend" && (
-                  <div className="bg-cyan/5 border border-cyan/20 rounded-xl p-4 mb-6">
-                    <p className="text-sm text-charcoal">
-                      ℹ️ Saturday classes run only when enough students enroll. If not enough students sign up, the Saturday class will not move forward, and we will contact you about your options.
-                    </p>
-                  </div>
-                )}
 
                 {/* Cohort Date Selection */}
                 {programTrack && (
