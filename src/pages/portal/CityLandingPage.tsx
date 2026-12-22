@@ -1,4 +1,5 @@
 import { Link, useParams, Navigate } from "react-router-dom";
+import { getNextCohortInfo } from "@/data/cohortSchedule";
 import { MapPin, Phone, Clock, CheckCircle2, Building2, ArrowRight, Calendar, DollarSign } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import HeroBanner from "@/components/HeroBanner";
@@ -84,7 +85,7 @@ const CityLandingPage = () => {
   if (market.slug === "stockton") {
     return (
       <>
-        <SEO title="CNA Training in Stockton, CA | Health Star Academy" description="CDPH approved hybrid CNA training in Stockton: 60 hours online theory, 100 hours clinical training, 6 week daytime or 8 weekend track. Next cohort January 4, 2027." canonical={canonical} keywords={market.keywords} structuredData={structuredData} />
+        <SEO title="CNA Training in Stockton, CA | Health Star Academy" description={`CDPH approved hybrid CNA training in Stockton: 60 hours online theory, 100 hours clinical training, 6 week daytime or 8 weekend track. Next cohort ${getNextCohortInfo().summary}.`} canonical={canonical} keywords={market.keywords} structuredData={structuredData} />
         <StocktonMarketingContent />
       </>
     );

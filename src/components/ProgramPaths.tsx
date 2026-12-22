@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { HeartHandshake, GraduationCap, ArrowRight } from "lucide-react";
+import { getNextCohortInfo } from "@/data/cohortSchedule";
 import { HHA_STATUS, HHA_PRIORITY_NOTICE } from "../../supabase/functions/_shared/hha";
 export default function ProgramPaths() {
+  const next = getNextCohortInfo();
   return <section className="section-padding bg-neutral-light"><div className="container-custom">
     <h2 className="font-heading text-3xl font-bold text-charcoal mb-6">Choose your healthcare program</h2>
     <div className="grid md:grid-cols-2 gap-6">
@@ -20,7 +22,7 @@ export default function ProgramPaths() {
         <h3 className="font-heading text-2xl font-semibold mb-3">Step 2: Certified Nursing Assistant (CNA)</h3>
         <p className="text-purple font-semibold mb-3">CDPH approved hybrid training</p>
         <p className="text-gray-dark mb-4">60 hours online theory and 100 hours clinical training in Stockton, Lodi and Hayward.</p>
-        <p className="text-sm text-gray-dark mb-6">a 6 week Daytime track or an 8 weekend Weekend track. Tuition $2,499 plus $175 enrollment fee. Next CNA cohort January 4, 2027.</p>
+        <p className="text-sm text-gray-dark mb-6">a 6 week Daytime track or an 8 weekend Weekend track. Tuition $2,499 plus $175 enrollment fee. Next CNA cohort: {next.type}, starting {next.startDate}.</p>
         <div className="flex flex-wrap gap-3 mt-auto"><Button asChild><Link to="/pre-qualification?program=cna">Start Your Application</Link></Button><Button variant="outline" asChild><Link to="/programs">View Program</Link></Button></div>
       </article>
     </div>

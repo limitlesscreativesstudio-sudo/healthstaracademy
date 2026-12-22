@@ -70,7 +70,7 @@ const CohortsPage = () => {
   const allCohorts = allCohortsRaw
     .filter(c => c.status !== "archived")
     .filter(c => new Date(c.start_date + "T00:00:00") >= today)
-    // Remaining 2026 dates are closed out — only next year's cohorts are offered
+    // Cohorts that start before enrollment resumes (ENROLLMENT_RESUMES_ISO) are not shown at all
     .filter(c => isCohortOpenForSignup(c.start_date))
     .map(c => {
       const pastDeadline = isDeadlinePassed(c.start_date, c.enrollment_deadline);
@@ -344,21 +344,6 @@ const CohortsPage = () => {
               </section>
             )}
 
-            {/* Daytime Cohorts */}
-            {!isLoading && daytimeCohorts.length > 0 && (
-              <section className="py-12 bg-neutral-light">
-                <div className="container-custom">
-                  <div className="text-center mb-10">
-                    <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3">Daytime Cohorts</h2>
-                    <p className="text-gray-dark max-w-2xl mx-auto">Monday – Thursday, 6:00 AM – 2:30 PM · 6 weeks</p>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                    {daytimeCohorts.map((c, i) => renderCohortCard(c, i, false))}
-                  </div>
-                </div>
-              </section>
-            )}
-
             {/* Weekend Cohorts */}
             {!isLoading && !WEEKENDS_PAUSED && weekendCohorts.length > 0 && (
               <section className="py-12 bg-background">
@@ -373,6 +358,21 @@ const CohortsPage = () => {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
                     {weekendCohorts.map((c, i) => renderCohortCard(c, i, true))}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* Daytime Cohorts */}
+            {!isLoading && daytimeCohorts.length > 0 && (
+              <section className="py-12 bg-neutral-light">
+                <div className="container-custom">
+                  <div className="text-center mb-10">
+                    <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3">Daytime Cohorts</h2>
+                    <p className="text-gray-dark max-w-2xl mx-auto">Monday – Thursday, 6:00 AM – 2:30 PM · 6 weeks</p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    {daytimeCohorts.map((c, i) => renderCohortCard(c, i, false))}
                   </div>
                 </div>
               </section>
@@ -408,14 +408,14 @@ const CohortsPage = () => {
                     const nextWeekend = getNextUpcomingCohort("weekend");
                     return (
                       <>
-                        <p className="text-charcoal text-lg md:text-xl font-bold mb-2">
-                          ⚠️ Next daytime deadline: {next.deadline} ({next.startDate} start)
-                        </p>
                         {!WEEKENDS_PAUSED && (
-                          <p className="text-charcoal text-lg md:text-xl font-bold mb-4">
+                          <p className="text-charcoal text-lg md:text-xl font-bold mb-2">
                             ⚠️ Next weekend deadline: {nextWeekend.deadline} ({nextWeekend.startDate} start)
                           </p>
                         )}
+                        <p className="text-charcoal text-lg md:text-xl font-bold mb-4">
+                          ⚠️ Next daytime deadline: {next.deadline} ({next.startDate} start)
+                        </p>
                       </>
                     );
                   })()}

@@ -231,7 +231,7 @@ const AdmissionsPage = () => {
           </div>
           <div>
             <h2 className="font-heading text-2xl font-bold text-charcoal mb-4">How do I find out if I'm eligible?</h2>
-            <p className="text-gray-dark leading-relaxed">Take the 2 minute eligibility check at <Link to="/pre-qualification" className="text-purple hover:underline">healthstaracademy.org/pre-qualification</Link>. When you're ready to apply, complete the enrollment questionnaire on <Link to="/pre-qualification" className="text-purple hover:underline">healthstaracademy.org</Link>. The next cohort starts January 4, 2027. Upcoming start dates and enrollment deadlines are listed at <Link to="/programs/cohorts" className="text-purple hover:underline">healthstaracademy.org/programs/cohorts</Link>.</p>
+            <p className="text-gray-dark leading-relaxed">Take the 2 minute eligibility check at <Link to="/pre-qualification" className="text-purple hover:underline">healthstaracademy.org/pre-qualification</Link>. When you're ready to apply, complete the enrollment questionnaire on <Link to="/pre-qualification" className="text-purple hover:underline">healthstaracademy.org</Link>. The next cohort is the {nextCohort.programType || "daytime"} cohort starting {nextCohort.startDate}. Upcoming start dates and enrollment deadlines are listed at <Link to="/programs/cohorts" className="text-purple hover:underline">healthstaracademy.org/programs/cohorts</Link>.</p>
           </div>
           <div>
             <h2 className="font-heading text-2xl font-bold text-charcoal mb-4">Still have questions?</h2>

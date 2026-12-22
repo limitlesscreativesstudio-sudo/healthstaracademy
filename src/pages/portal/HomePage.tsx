@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import HeroBanner from "@/components/HeroBanner";
 import SEO from "@/components/SEO";
+import { getNextCohortInfo } from "@/data/cohortSchedule";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbs";
 import heroDiverseStudents from "@/assets/hero-diverse-students.webp";
 import studentCareTraining from "@/assets/student-care-training.jpg";
@@ -119,7 +120,7 @@ const HomePage = () => {
     <>
       <SEO
         title="Hybrid CNA Training in California | Health Star Academy"
-        description="CDPH approved hybrid CNA program in Stockton: 60 hours online theory, 100 hours clinical training. Next cohort January 4, 2027. Check eligibility in 2 minutes."
+        description={`CDPH approved hybrid CNA program in Stockton: 60 hours online theory, 100 hours clinical training. Next cohort ${getNextCohortInfo().summary}. Check eligibility in 2 minutes.`}
         canonical="/"
         keywords="hybrid CNA training, fast-track CNA program, CDPH approved CNA program, state-certified CNA, hands-on clinical training, small CNA classes, personalized CNA instruction, CNA training Stockton, CNA classes Sacramento, CNA program Bay Area, CNA training Los Angeles, CNA program LA County, hybrid CNA program California"
         structuredData={buildBreadcrumbSchema([])}

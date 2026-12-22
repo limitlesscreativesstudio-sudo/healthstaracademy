@@ -31,3 +31,4 @@
 - Route pages in src/App.tsx load with React.lazy inside one Suspense (HomePage stays eager), because public visitors must not download portal, admin and blog code.
 - Admissions regression tests isolate existing pure edge-function code before Deno.serve, so qualification and email status can be verified without sending emails or modifying applicant records.
 - Internal blog backup tables use row-level security with service-role-only policies, because backup snapshots must not be exposed through public app access.
+- Public "next cohort" wording in React pages comes from getNextCohortInfo in src/data/cohortSchedule.ts (earliest open start across daytime and weekend); static files (index.html, publicSeo.ts) are written out by hand, because a cancelled cohort must not need edits in every page.

@@ -42,8 +42,9 @@ const trackCtaClick = (cohortType: 'daytime' | 'weekend', variant: Variant, ctaT
   }
 };
 
-// Module-load time acts as the "Last updated" indicator (refreshes on each deploy).
-const LAST_UPDATED = new Date();
+// Date the cohort dates were last changed. Update this whenever the schedule changes.
+const COHORT_DATES_UPDATED = 'December 22, 2026';
+const WEEKEND_MINIMUM_NOTE = 'Weekend classes run only when enough students enroll. If not enough students sign up, the class will not move forward.';
 
 const AnnouncementBar = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -60,7 +61,15 @@ const AnnouncementBar = () => {
   const daytimeDeadlines = useMemo(() => getCohortDeadlines(nextDaytime), [nextDaytime]);
   const weekendDeadlines = useMemo(() => getCohortDeadlines(nextWeekend), [nextWeekend]);
   // Countdown targets the cohort's stored apply-by deadline at 11:59 PM.
-  const deadlineDate = useMemo(() => daytimeDeadlines.applyByAt, [daytimeDeadlines]);
+  // The first, main slide is whichever cohort starts soonest (daytime or weekend).
+  const mainKind: 'daytime' | 'weekend' = useMemo(
+    () => (!WEEKENDS_PAUSED && getNextUpcomingCohort().programType === 'weekend' ? 'weekend' : 'daytime'),
+    [],
+  );
+  const deadlineDate = useMemo(
+    () => (mainKind === 'weekend' ? weekendDeadlines.applyByAt : daytimeDeadlines.applyByAt),
+    [mainKind, daytimeDeadlines, weekendDeadlines],
+  );
 
   const stripDay = (d: string) => d.replace(/^Monday, |^Tuesday, |^Wednesday, |^Thursday, |^Friday, |^Saturday, |^Sunday, /, '');
 
@@ -70,6 +79,10 @@ const AnnouncementBar = () => {
     const dl = kind === 'daytime' ? daytimeDeadlines : weekendDeadlines;
     const label = kind === 'daytime' ? 'Daytime Cohort' : 'Weekend Cohort';
     const suffix = kind === 'weekend' ? ' (8 Weekends, Sat & Sun)' : '';
+    if (kind === mainKind) {
+      const weekday = new Date(c.startISO + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long' });
+      return `Next cohort: ${kind === 'weekend' ? 'Weekend' : 'Daytime'}, starts ${weekday}, ${c.startDate}. Apply by ${dl.applyByLabel}`;
+    }
     if (variant === 'B') {
       return `${label}: Apply by ${dl.applyByLabel} — Starts ${c.startDate}${suffix}`;
     }
@@ -88,37 +101,37 @@ const AnnouncementBar = () => {
       ctaLink: string;
       hasCountdown: boolean;
       accent: string;
-    }> = [
-      {
-        id: 'cohort-daytime',
-        cohortType: 'daytime',
-        icon: Calendar,
-        title: buildTitle('daytime'),
-        startDate: nextDaytime.startDate,
-        deadline: daytimeDeadlines.applyByLabel,
-        ctaText: 'View Cohorts',
-        ctaLink: '/programs/cohorts',
-        hasCountdown: true,
-        accent: 'from-purple to-magenta',
-      },
-    ];
-    if (!WEEKENDS_PAUSED) {
-      items.push({
-        id: 'cohort-weekend',
-        cohortType: 'weekend',
-        icon: Sparkles,
-        title: buildTitle('weekend'),
-        startDate: nextWeekend.startDate,
-        deadline: weekendDeadlines.applyByLabel,
-        ctaText: 'Weekend Info',
-        ctaLink: '/programs/cohorts',
-        hasCountdown: false,
-        accent: 'from-cyan to-purple',
-      });
-    }
+    }> = [];
+    const daytimeItem = {
+      id: 'cohort-daytime',
+      cohortType: 'daytime' as const,
+      icon: Calendar,
+      title: buildTitle('daytime'),
+      startDate: nextDaytime.startDate,
+      deadline: daytimeDeadlines.applyByLabel,
+      ctaText: 'View Cohorts',
+      ctaLink: '/programs/cohorts',
+      hasCountdown: mainKind === 'daytime',
+      accent: 'from-purple to-magenta',
+    };
+    const weekendItem = {
+      id: 'cohort-weekend',
+      cohortType: 'weekend' as const,
+      icon: Sparkles,
+      title: buildTitle('weekend'),
+      startDate: nextWeekend.startDate,
+      deadline: weekendDeadlines.applyByLabel,
+      ctaText: mainKind === 'weekend' ? 'View Cohorts' : 'Weekend Info',
+      ctaLink: '/programs/cohorts',
+      hasCountdown: mainKind === 'weekend',
+      accent: 'from-cyan to-purple',
+    };
+    if (WEEKENDS_PAUSED) items.push(daytimeItem);
+    else if (mainKind === 'weekend') items.push(weekendItem, daytimeItem);
+    else items.push(daytimeItem, weekendItem);
     return items;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nextDaytime, nextWeekend, variant]);
+  }, [nextDaytime, nextWeekend, variant, mainKind]);
 
   useEffect(() => {
     const calculateCountdown = () => {
@@ -186,7 +199,7 @@ const AnnouncementBar = () => {
   const next = () => setCurrentIndex((p) => (p + 1) % announcements.length);
   const prev = () => setCurrentIndex((p) => (p - 1 + announcements.length) % announcements.length);
 
-  const lastUpdatedStr = LAST_UPDATED.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const lastUpdatedStr = COHORT_DATES_UPDATED;
 
   return (
     <div className={`sticky top-[120px] z-40 bg-gradient-to-r ${current.accent} text-white overflow-hidden shadow-lg transition-all duration-500`}>
@@ -211,7 +224,7 @@ const AnnouncementBar = () => {
               <div className="flex items-center gap-1.5 mb-1">
                 <current.icon className="w-3.5 h-3.5 flex-shrink-0 animate-pulse" />
                 <span className="text-[10px] uppercase tracking-wider font-bold opacity-90">
-                  {current.cohortType === 'daytime' ? 'Daytime Cohort' : 'Weekend Cohort'}
+                  {current.cohortType === mainKind ? 'Next cohort: ' : ''}{current.cohortType === 'daytime' ? 'Daytime Cohort' : 'Weekend Cohort'}
                 </span>
               </div>
 
@@ -236,6 +249,10 @@ const AnnouncementBar = () => {
                   <span>:</span>
                   <span className="font-bold">{String(countdown.seconds).padStart(2, '0')}s</span>
                 </div>
+              )}
+
+              {current.cohortType === 'weekend' && (
+                <p className="text-[10px] leading-snug opacity-90 mb-2">{WEEKEND_MINIMUM_NOTE}</p>
               )}
 
               <a
@@ -340,6 +357,10 @@ const AnnouncementBar = () => {
               </button>
             </div>
           </div>
+
+          {current.cohortType === 'weekend' && (
+            <p className="text-center text-xs opacity-90 mt-1.5">{WEEKEND_MINIMUM_NOTE}</p>
+          )}
 
           <div className="flex items-center justify-center gap-3 mt-1.5">
             <div className="flex gap-1">

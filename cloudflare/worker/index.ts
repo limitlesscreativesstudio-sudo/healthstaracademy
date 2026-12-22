@@ -3,7 +3,7 @@
 // application intake with automatic retry, contact messages, cohort and blog backups,
 // the chat bubble, and the weekly blog writer (Cloudflare Workers AI).
 import { qualifyHha, type HhaAnswers } from "../../supabase/functions/_shared/hha";
-import { cohortSchedule } from "../../src/data/cohortSchedule";
+import { cohortSchedule, ENROLLMENT_RESUMES_ISO } from "../../src/data/cohortSchedule";
 
 interface Env {
   ASSETS: Fetcher;
@@ -270,18 +270,38 @@ async function allPosts(env: Env): Promise<Post[]> {
 
 // ---------- chat bubble ----------
 
+const WEEKEND_MINIMUM_NOTE = "Weekend classes run only when enough students enroll. If not enough students sign up, the class will not move forward.";
+
+/** Next cohort across daytime and weekend (earliest start first), plus the next daytime option. */
 async function conciergeFacts(env: Env): Promise<string> {
-  let next = "";
+  const today = new Date().toISOString().slice(0, 10);
+  type Row = { start: string; deadline: string; type: string; startLabel: string; deadlineLabel: string };
+  const label = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  let rows: Row[] = [];
   try {
     const cached = JSON.parse((await env.HSA.get("cache/cohorts")) ?? "null");
-    const today = new Date().toISOString().slice(0, 10);
-    const open = (cached?.cohorts ?? []).filter((c: any) => c.status === "open" && c.status !== "archived" && c.program_type === "daytime" && c.start_date >= today);
-    if (open[0]) next = `Next daytime cohort starts ${open[0].start_date}${open[0].enrollment_deadline ? `, apply by ${open[0].enrollment_deadline} at 11:59 PM` : ""}.`;
+    rows = (cached?.cohorts ?? [])
+      .filter((c: any) => c.status === "open" && c.start_date)
+      .map((c: any) => {
+        const start = String(c.start_date).slice(0, 10);
+        const deadline = c.enrollment_deadline ? String(c.enrollment_deadline).slice(0, 10) : "";
+        return { start, deadline, type: c.program_type === "weekend" ? "weekend" : "daytime", startLabel: label(start), deadlineLabel: deadline ? label(deadline) : "" };
+      });
   } catch { /* ignore */ }
-  if (!next) {
-    const now = new Date().toISOString().slice(0, 10);
-    const c = cohortSchedule.find((x) => (x.programType ?? "daytime") === "daytime" && x.deadlineISO >= now);
-    if (c) next = `Next daytime cohort start date: ${c.startDate}. Application deadline: ${c.deadline} at 11:59 PM.`;
+  if (!rows.length) {
+    rows = cohortSchedule.map((x) => ({ start: x.startISO, deadline: x.deadlineISO, type: x.programType ?? "daytime", startLabel: x.startDate, deadlineLabel: label(x.deadlineISO) }));
+  }
+  const open = rows
+    .filter((c) => c.start >= ENROLLMENT_RESUMES_ISO && c.start >= today && (!c.deadline || c.deadline >= today))
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const first = open[0];
+  if (!first) return "";
+  const applyBy = (c: Row) => (c.deadlineLabel ? `, apply by ${c.deadlineLabel} at 11:59 PM` : "");
+  let next = `Next cohort: ${first.type}, starts ${first.startLabel}${applyBy(first)}.`;
+  if (first.type === "weekend") {
+    next += ` ${WEEKEND_MINIMUM_NOTE}`;
+    const day = open.find((c) => c.type === "daytime");
+    if (day) next += ` The next daytime cohort starts ${day.startLabel}${applyBy(day)}.`;
   }
   return next;
 }

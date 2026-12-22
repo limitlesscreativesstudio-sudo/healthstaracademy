@@ -4,6 +4,7 @@ import { ArrowRight, ArrowLeft, Calendar, User, Clock, CheckCircle2, Phone, Mess
 import SEO from "@/components/SEO";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbs";
 import cnaStudentsConfident from "@/assets/cna-students-confident.jpg";
+import { getNextCohortInfo } from "@/data/cohortSchedule";
 import { HHA_PRIORITY_NOTICE } from "../../../supabase/functions/_shared/hha";
 
 const PATH = "/blog/programs-2027-hha-and-cna";
@@ -11,6 +12,7 @@ const TITLE = "Our Programs for 2027: Start With HHA, Grow Into CNA";
 const DESC = "Health Star Academy's career pathway now starts with Home Health Aide (pending CDPH approval, planned for 2027) and continues to our CDPH approved hybrid CNA program.";
 
 const Programs2027HhaAndCna = () => {
+  const next = getNextCohortInfo();
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -96,8 +98,10 @@ const Programs2027HhaAndCna = () => {
                   {[
                     "Online theory plus in person clinicals.",
                     "Finish in as little as 6 weeks (Daytime) or 8 weekends.",
-                    "Next daytime cohort starts January 4, 2027.",
-                    "Apply by December 21, 2026 at 11:59 PM.",
+                    next.type === "weekend"
+                      ? `Next cohort: weekend, starting ${next.startDate}. Next daytime cohort starts ${next.nextDaytime.startDate}.`
+                      : `Next cohort: daytime, starting ${next.startDate}.`,
+                    `Apply by ${next.applyByLabel}.`,
                     "Financing available through Denefits.",
                   ].map((t) => (
                     <li key={t} className="flex gap-3 text-gray-dark"><CheckCircle2 className="h-5 w-5 text-cyan shrink-0 mt-0.5" />{t}</li>

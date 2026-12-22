@@ -105,13 +105,6 @@ export const cohortSchedule: CohortSchedule[] = [
   },
   // 2027 Daytime (HSA closes mid November through the first week of January)
   {
-    startDate: "January 4, 2027",
-    endDate: "February 15, 2027",
-    deadline: "Monday, December 21, 2026",
-    deadlineISO: "2026-12-21",
-    startISO: "2027-01-04",
-  },
-  {
     startDate: "April 5, 2027",
     endDate: "May 17, 2027",
     deadline: "Monday, March 22, 2027",
@@ -152,10 +145,10 @@ export const cohortSchedule: CohortSchedule[] = [
 ];
 
 /**
- * Enrollment is closed for the remainder of 2026 while the business completes
- * internal work. Only cohorts starting on or after this date accept signups.
+ * Only cohorts starting on or after this date accept signups. Earlier dates
+ * (including the cancelled first daytime cohort of 2027) are not offered.
  */
-export const ENROLLMENT_RESUMES_ISO = "2027-01-04";
+export const ENROLLMENT_RESUMES_ISO = "2027-02-20";
 
 /** True when a cohort start date falls inside the currently open enrollment window. */
 export function isCohortOpenForSignup(startISO: string): boolean {
@@ -163,25 +156,35 @@ export function isCohortOpenForSignup(startISO: string): boolean {
 }
 
 /**
- * Returns the next cohort whose deadline hasn't passed yet.
- * Optionally filters by programType (defaults to any).
+ * Returns the open cohort with the EARLIEST start date whose deadline hasn't
+ * passed yet. With no programType it looks across daytime and weekend.
  */
-export function getNextUpcomingCohort(programType?: "daytime" | "weekend"): CohortSchedule {
-  const now = new Date();
+export function getNextUpcomingCohort(programType?: "daytime" | "weekend", now: Date = new Date()): CohortSchedule {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const byStart = cohortSchedule
+    .filter(c => !programType || (c.programType || "daytime") === programType)
+    .sort((a, b) => a.startISO.localeCompare(b.startISO));
 
-  for (const cohort of cohortSchedule) {
-    const cohortType = cohort.programType || "daytime";
-    if (programType && cohortType !== programType) continue;
-    if (!isCohortOpenForSignup(cohort.startISO)) continue;
-    const deadline = new Date(cohort.deadlineISO + "T23:59:59");
-    if (deadline >= today) {
-      return cohort;
-    }
-  }
+  const next = byStart.find(
+    c => isCohortOpenForSignup(c.startISO) && new Date(c.deadlineISO + "T23:59:59") >= today,
+  );
+  return next ?? byStart[byStart.length - 1];
+}
 
-  const filtered = cohortSchedule.filter(c => (c.programType || "daytime") === (programType || "daytime"));
-  return filtered[filtered.length - 1];
+/** Wording helpers for "next cohort" sentences, so public pages update themselves. */
+export function getNextCohortInfo(now: Date = new Date()) {
+  const cohort = getNextUpcomingCohort(undefined, now);
+  const type: "daytime" | "weekend" = cohort.programType || "daytime";
+  return {
+    cohort,
+    type,
+    startDate: cohort.startDate,
+    /** "February 20, 2027 (weekend)" */
+    summary: `${cohort.startDate} (${type})`,
+    /** "February 8, 2027 at 11:59 PM" */
+    applyByLabel: formatDeadlineLabel(getCohortApplyByISO(cohort)),
+    nextDaytime: getNextUpcomingCohort("daytime", now),
+  };
 }
 
 /**

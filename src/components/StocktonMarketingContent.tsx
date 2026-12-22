@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import HeroBanner from "@/components/HeroBanner";
+import { getNextCohortInfo } from "@/data/cohortSchedule";
 import heroImage from "@/assets/hero-programs.jpg";
 
 const sections = [
@@ -13,13 +14,14 @@ const sections = [
 ];
 
 export default function StocktonMarketingContent() {
+  const next = getNextCohortInfo();
   return (
     <main className="pt-28 md:pt-32">
       <HeroBanner imageSrc={heroImage} imageAlt="Health Star Academy CNA training" title="CNA Training in Stockton, CA" />
       <section className="py-12 bg-background">
         <div className="container mx-auto px-4 max-w-4xl">
           <p className="text-lg text-foreground/90 leading-relaxed mb-4">Health Star Academy is a state approved CNA school in Stockton, California, serving the Central Valley and Bay Area. Our CNA program is approved by the California Department of Public Health (CDPH).</p>
-          <p className="text-foreground/90 leading-relaxed mb-6">Next cohort: January 4, 2027. Daytime cohort application deadline: December 21, 2026 at 11:59 PM.</p>
+          <p className="text-foreground/90 leading-relaxed mb-6">Next cohort: {next.summary}. Apply by {next.applyByLabel}.</p>
           <Button asChild size="lg" className="h-auto min-h-11 whitespace-normal text-center">
             <Link to="/pre-qualification">Take the 2 minute eligibility check</Link>
           </Button>
