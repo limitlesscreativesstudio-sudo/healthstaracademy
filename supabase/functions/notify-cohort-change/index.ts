@@ -71,7 +71,7 @@ async function readSheet(serviceAccountKey: string): Promise<string[][]> {
 
 // Find the next daytime cohort start (from static schedule) whose date is >=
 // today. Keep this in sync with src/data/cohortSchedule.ts.
-const DAYTIME_STARTS = ["2027-01-04","2027-04-05","2027-07-12","2027-10-04"];
+const DAYTIME_STARTS = ["2027-04-05","2027-07-12","2027-10-04"];
 function nextDaytimeStart(): string {
   const today = new Date().toISOString().slice(0, 10);
   return DAYTIME_STARTS.find(d => d >= today) ?? DAYTIME_STARTS[0];
