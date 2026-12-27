@@ -8,7 +8,7 @@ export const HHA_QUESTIONS = [
   { key: "can_pass_background", label: "Are you willing to complete a Live Scan criminal background check (BCIA 8016) and obtain criminal record clearance?", note: "Required by CDPH before any patient contact", reason: "Live Scan and criminal record clearance requirement not met", resolution: "Contact admissions about completing BCIA 8016 and obtaining clearance before patient contact." },
   { key: "has_health_proof", label: "Can you provide a physical exam and TB clearance (PPD skin test or chest X ray) signed by your healthcare provider?", reason: "Missing physical exam and TB clearance", resolution: "Ask your healthcare provider for a signed physical exam and TB clearance." },
   { key: "physically_able", label: "Are you physically able to perform personal care tasks such as lifting, transferring, bathing and standing for long periods?", reason: "Physical ability requirement not met", resolution: "Discuss personal care tasks and any support needs with admissions and your healthcare provider." },
-  { key: "has_diploma", label: "Do you have a high school diploma or GED?", note: "Preferred but not required. Without one you must pass an entrance exam with a score of 70 or above." },
+  { key: "has_diploma", label: "Do you have a high school diploma or GED?", note: "Preferred but not required. Without one you must pass an entrance exam with a score of 75 or above." },
   { key: "has_transportation", label: "Do you have reliable transportation to clinical training sites?" },
   { key: "can_pay_fee", label: "Are you able to pay the non refundable program application fee if you qualify?" },
   { key: "is_cna", label: "Are you currently a Certified Nurse Assistant (CNA)?" },

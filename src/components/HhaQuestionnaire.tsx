@@ -59,7 +59,7 @@ export default function HhaQuestionnaire({ onChangeProgram }: { onChangeProgram:
           <p className="text-sm text-muted-foreground">{HHA_PRIORITY_NOTICE}</p>
           {!result.email_sent && <p className="text-muted-foreground">Your application is saved. The confirmation email could not be delivered. Please contact admissions if you need a copy.</p>}
           {result.needs_consent && <p className="text-gray-dark">Parental consent is required because you are under 18.</p>}
-          {result.needs_exam && <p className="text-gray-dark">Without a diploma or GED, an entrance exam score of 70 or above is required.</p>}
+          {result.needs_exam && <p className="text-gray-dark">Without a diploma or GED, an entrance exam score of 75 or above is required.</p>}
         </div> : <>
           <p className="text-sm text-muted-foreground mb-6">Step {step} of 3</p>
           {step === 1 && <><h2 className="font-heading text-2xl font-semibold mb-5">Personal information</h2><div className="space-y-4">

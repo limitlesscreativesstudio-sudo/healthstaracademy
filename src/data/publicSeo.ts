@@ -18,7 +18,7 @@ export const PUBLIC_SEO: Record<string, { title: string; description: string }> 
   },
   "/programs/admissions": {
     title: "CNA Admission Requirements | Health Star Academy Stockton",
-    description: "Age 17+. High school diploma or GED preferred; otherwise qualify with entrance exam at orientation (70% or above). Fingerprint background check. No CPR needed.",
+    description: "Age 17+. High school diploma or GED preferred; otherwise qualify with entrance exam at orientation (75% or above). Fingerprint background check. No CPR needed.",
   },
   "/programs/exam-prep": {
     title: "California CNA Exam Prep: 175 Questions, 22 Skills | Health Star Academy",
