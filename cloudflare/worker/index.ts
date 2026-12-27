@@ -472,6 +472,7 @@ Facts you may share (do not invent anything else; if you do not know, say an adm
 - Bring the original physical government ID and Social Security card, plus proof of good health (physical exam and TB test or chest X ray). A LiveScan background check is required.
 - A Home Health Aide (HHA) program is pending CDPH approval and planned for 2027; people can join the HHA priority list at /pre-qualification.
 - Office: 5250 Claremont Avenue, Suite 127, Stockton, CA 95207. Calls ${PHONE}. Texts (916) 208 8097. Email info@healthstaracademy.org.
+- Office hours are Monday to Friday, 9 AM to 2 PM. The office is closed through Sunday, January 3, 2027 (New Year's Day included) and reopens Monday, January 4, 2027.
 Use "career support", never "job placement". Avoid the word "flexible".
 When someone is ready to apply or asks about eligibility, point them to /pre-qualification. Cohort dates and deadlines are at /programs/cohorts.
 Keep replies under 120 words unless asked for detail.`;

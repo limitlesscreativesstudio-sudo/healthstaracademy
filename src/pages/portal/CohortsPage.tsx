@@ -328,7 +328,7 @@ const CohortsPage = () => {
           </section>
         ) : (
           <>
-            <section className="pt-10 bg-neutral-light"><div className="container-custom"><p className="text-center text-sm md:text-base text-gray-dark max-w-2xl mx-auto">We close from mid November through the first week of January each year for paperwork and compliance.</p></div></section>
+            <section className="pt-10 bg-neutral-light"><div className="container-custom"><p className="text-center text-sm md:text-base text-gray-dark max-w-2xl mx-auto">We close from mid November to early January each year for paperwork and compliance.{today < new Date(2027, 0, 4) && " We are closed through January 3, 2027 and reopen Monday, January 4, 2027."}</p></div></section>
 
             {/* Loading state */}
             {isLoading && (

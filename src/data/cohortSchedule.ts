@@ -103,7 +103,7 @@ export const cohortSchedule: CohortSchedule[] = [
     deadlineISO: "2026-10-05",
     startISO: "2026-10-19",
   },
-  // 2027 Daytime (HSA closes mid November through the first week of January)
+  // 2027 Daytime (HSA closes mid November to early January; for this winter it reopens January 4, 2027)
   {
     startDate: "April 5, 2027",
     endDate: "May 17, 2027",
