@@ -384,7 +384,7 @@ const HomePage = () => {
             Your New Career in Healthcare Starts with a Single Decision
           </h2>
           <p className="text-gray-dark max-w-2xl mx-auto mb-6">
-            No prerequisites required. Payment plans available. New cohorts start throughout the year.
+            No experience needed. Payment plans available. New cohorts start throughout the year.
           </p>
           <Button variant="default" size="lg" asChild>
             <Link to={ENROLLMENT_LINK}>
