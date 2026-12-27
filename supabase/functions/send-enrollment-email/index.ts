@@ -265,7 +265,7 @@ function generateEmail(data: EmailRequest): { subject: string; html: string } {
             <p style="color:#166534;margin:0 0 4px;font-size:14px;font-weight:600;">Your Selected Cohort Start Date:</p>
             <p style="color:#166534;margin:0;font-size:18px;font-weight:700;">${cohortFormatted}</p>
           </div>
-          ${data.needs_entrance_exam ? '<div style="background-color:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;"><p style="color:#92400e;margin:0;font-size:14px;">📝 <strong>Note:</strong> You will need to take an entrance exam during orientation (score 70% or above).</p></div>' : ""}
+          ${data.needs_entrance_exam ? '<div style="background-color:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;"><p style="color:#92400e;margin:0;font-size:14px;">📝 <strong>Note:</strong> You will need to take an entrance exam during orientation (score 75% or above).</p></div>' : ""}
           ${data.needs_parent_consent ? '<div style="background-color:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;"><p style="color:#92400e;margin:0;font-size:14px;">📋 <strong>Note:</strong> Parental consent is required since you are under 18.</p></div>' : ""}
           <h3 style="color:#1e1b2e;margin:24px 0 12px;font-size:18px;">Next Steps:</h3>
           <ol style="color:#4a4a5a;line-height:2;font-size:15px;padding-left:20px;">
@@ -347,7 +347,7 @@ function generateEmail(data: EmailRequest): { subject: string; html: string } {
             <p style="color:#1e1b2e;margin:0;font-size:24px;font-weight:700;">${orientationFormatted}</p>
             <p style="color:#ef4444;margin:8px 0 0;font-size:14px;font-weight:600;">⚠️ Attendance is MANDATORY</p>
           </div>
-          ${data.needs_entrance_exam ? '<div style="background-color:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;"><p style="color:#92400e;margin:0;font-size:14px;">📝 <strong>Entrance Exam:</strong> You will take the entrance exam during orientation. You must score 70% or above to continue in the program.</p></div>' : ""}
+          ${data.needs_entrance_exam ? '<div style="background-color:#fffbeb;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;"><p style="color:#92400e;margin:0;font-size:14px;">📝 <strong>Entrance Exam:</strong> You will take the entrance exam during orientation. You must score 75% or above to continue in the program.</p></div>' : ""}
           <h3 style="color:#1e1b2e;margin:24px 0 12px;font-size:18px;">📋 Orientation Topics:</h3>
           <ul style="color:#4a4a5a;line-height:2;font-size:15px;padding-left:20px;">
             <li>Program expectations and outcomes</li>
