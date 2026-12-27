@@ -12,7 +12,7 @@ const FastCnaCertificationBayArea = () => {
     "@type": "Article",
     "headline": "Fast CNA Certification Program in the Bay Area — Get Certified in 6 Weeks",
     "description": "Looking for a fast CNA certification program in the Bay Area? Health Star Academy offers a 6-week CDPH-approved hybrid CNA program with clinicals in Hayward.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-05-05",

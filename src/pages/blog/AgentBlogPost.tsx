@@ -15,16 +15,29 @@ type Post = {
   target_city: string | null; target_keyword: string | null;
 };
 
+/** The post the Cloudflare worker already put in the page (see blogPostPage in cloudflare/worker/index.ts). */
+function embeddedPost(slug: string | undefined): Post | null {
+  if (typeof document === "undefined") return null;
+  try {
+    const post = JSON.parse(document.getElementById("hsa-post")?.textContent ?? "null") as Post | null;
+    return post && post.slug === slug ? post : null;
+  } catch {
+    return null;
+  }
+}
+
 const AgentBlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [post, setPost] = useState<Post | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [post, setPost] = useState<Post | null>(() => embeddedPost(slug));
+  const [loading, setLoading] = useState(!post);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     (async () => {
       if (!slug) return;
+      const ready = embeddedPost(slug);
+      if (ready) { setPost(ready); setNotFound(false); setLoading(false); return; }
       const data = await loadBlogPost(slug);
       if (!data) { setNotFound(true); setLoading(false); return; }
       setPost(data as Post);

@@ -12,7 +12,7 @@ const CnaSalaryCalifornia2026 = () => {
     "@type": "Article",
     "headline": "CNA Salary in California 2026: Pay by City, Setting, and Shift",
     "description": "What CNAs really earn in California in 2026 — hourly pay by city (Stockton, Sacramento, Hayward, Bay Area), shift differentials, and how to boost your wage.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-06-03",

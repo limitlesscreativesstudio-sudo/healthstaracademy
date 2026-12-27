@@ -11,7 +11,7 @@ import cohortStudentFemale3 from "@/assets/cohort-student-female-3.jpg";
 import cohortStudentFemale4 from "@/assets/cohort-student-female-4.jpg";
 import cohortStudentMale2 from "@/assets/cohort-student-male-2.jpg";
 import cohortStudentMale3 from "@/assets/cohort-student-male-3.jpg";
-import { loadPublicCohorts } from "@/lib/hsaCloud";
+import { loadPublicCohorts, scheduleCohorts } from "@/lib/hsaCloud";
 import { isActivePaymentLink } from "@/data/paymentLinks";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -58,9 +58,11 @@ const getDeadline = (startDateStr: string, storedDeadline?: string | null) =>
 const CohortsPage = () => {
   const denefitsLink = "https://request.denefits.com/finance-panel?product_code=pc_f28b592da1a9&auth_token=e8e50ae34c588f3dbea2c194d7e8440a";
 
-  const { data: allCohortsRaw = [], isLoading } = useQuery({
+  const { data: allCohortsRaw = [], isLoading, isPlaceholderData } = useQuery({
     queryKey: ["all-cohorts-public"],
     queryFn: fetchCohorts,
+    // The published schedule shows right away (and in the pre-rendered page) while the live list loads.
+    placeholderData: () => scheduleCohorts() as CohortRow[],
   });
 
   // Hide cohorts whose start date has already passed; auto-close cohorts past their stored deadline
@@ -177,7 +179,12 @@ const CohortsPage = () => {
                     </a>
                   </Button>
                 )}
-                {!isActivePaymentLink(cohort.paid_in_full_link) && !isActivePaymentLink(cohort.payment_plan_link) && (
+                {isPlaceholderData && (
+                  <p className="text-sm text-gray-dark text-center min-h-[5.5rem] flex items-center justify-center">
+                    Tuition is $2,499, or 5 weekly payments of $499.80.
+                  </p>
+                )}
+                {!isPlaceholderData && !isActivePaymentLink(cohort.paid_in_full_link) && !isActivePaymentLink(cohort.payment_plan_link) && (
                   <p className="text-sm text-gray-dark text-center">
                     Tuition payment links for this cohort are coming soon.{" "}
                     <Link to="/pre-qualification" className="font-semibold text-purple underline">

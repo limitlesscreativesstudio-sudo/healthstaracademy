@@ -23,23 +23,20 @@ const CityLandingPage = () => {
     {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
-      "@id": `${fullUrl}#org`,
-      name: `Health Star Academy — CNA Classes in ${market.city}`,
-      url: fullUrl,
+      // One school, at its real Stockton address (same @id as index.html). The city is an area it serves.
+      "@id": "https://healthstaracademy.org/#school",
+      name: "Health Star Academy",
+      url: "https://healthstaracademy.org",
       telephone: "(209) 323-4169",
       email: "info@healthstaracademy.org",
       areaServed: [market.city, market.county, market.region, ...market.nearbyAreas],
       address: {
         "@type": "PostalAddress",
-        addressLocality: market.city,
-        addressRegion: market.state,
-        postalCode: market.zip,
+        streetAddress: "5250 Claremont Avenue, Suite 127",
+        addressLocality: "Stockton",
+        addressRegion: "CA",
+        postalCode: "95207",
         addressCountry: "US",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: market.lat,
-        longitude: market.lng,
       },
     },
     {
@@ -50,7 +47,7 @@ const CityLandingPage = () => {
       provider: {
         "@type": "EducationalOrganization",
         name: "Health Star Academy",
-        sameAs: "https://www.healthstaracademy.org",
+        sameAs: "https://healthstaracademy.org",
       },
       educationalCredentialAwarded: "California CNA Certification (CDPH-approved)",
       offers: {

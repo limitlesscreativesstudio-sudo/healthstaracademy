@@ -1,4 +1,4 @@
-const BASE_URL = "https://www.healthstaracademy.org";
+const BASE_URL = "https://healthstaracademy.org";
 
 interface BreadcrumbItem {
   name: string;

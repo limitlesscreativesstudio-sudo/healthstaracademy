@@ -17,7 +17,9 @@ import {
 } from "lucide-react";
 import HeroBanner from "@/components/HeroBanner";
 import SEO from "@/components/SEO";
-import { getNextCohortInfo } from "@/data/cohortSchedule";
+import { getHomeFaqs, faqSchema } from "@/data/homeFaqs";
+import { PUBLIC_SEO } from "@/data/publicSeo";
+import FaqSection from "@/components/FaqSection";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumbs";
 import heroDiverseStudents from "@/assets/hero-diverse-students.webp";
 import studentCareTraining from "@/assets/student-care-training.jpg";
@@ -106,6 +108,8 @@ const HomePage = () => {
     },
   ];
 
+  const homeFaqs = getHomeFaqs();
+
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
   const nextTestimonial = () => {
@@ -120,10 +124,10 @@ const HomePage = () => {
     <>
       <SEO
         title="Hybrid CNA Training in California | Health Star Academy"
-        description={`CDPH approved hybrid CNA program in Stockton: 60 hours online theory, 100 hours clinical training. Next cohort ${getNextCohortInfo().summary}. Check eligibility in 2 minutes.`}
+        description={PUBLIC_SEO["/"].description}
         canonical="/"
         keywords="hybrid CNA training, fast-track CNA program, CDPH approved CNA program, state-certified CNA, hands-on clinical training, small CNA classes, personalized CNA instruction, CNA training Stockton, CNA classes Sacramento, CNA program Bay Area, CNA training Los Angeles, CNA program LA County, hybrid CNA program California"
-        structuredData={buildBreadcrumbSchema([])}
+        structuredData={[faqSchema(homeFaqs), buildBreadcrumbSchema([])]}
       />
       <main className="pt-28 md:pt-32">
       {/* Hero Section - 16:9 */}
@@ -295,7 +299,7 @@ const HomePage = () => {
             <div className="flex items-center justify-center gap-2 mb-3">
               <span className="text-2xl font-bold text-charcoal">5.0</span>
               <span className="text-yellow-500 text-xl">★★★★★</span>
-              <span className="text-gray-dark text-sm">(10 Google Reviews)</span>
+              <span className="text-gray-dark text-sm">(18 Google Reviews)</span>
             </div>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3">
               What Others Say About Us
@@ -366,6 +370,12 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        title="CNA Training Questions, Answered"
+        intro="Quick answers about cost, dates and requirements for our Stockton CNA program."
+        faqs={homeFaqs}
+      />
 
       {/* Final CTA Section - Simplified */}
       <section className="py-12 bg-neutral-light">

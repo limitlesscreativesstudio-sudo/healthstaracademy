@@ -2,7 +2,7 @@
 export const PUBLIC_SEO: Record<string, { title: string; description: string }> = {
   "/": {
     title: "Hybrid CNA Training in Stockton, CA | Health Star Academy",
-    description: "CDPH approved hybrid CNA program in Stockton: 60 hours online theory, 100 hours clinical training. Next cohort February 20, 2027 (weekend). Check eligibility in 2 minutes.",
+    description: "CDPH approved hybrid CNA training in Stockton. Finish in 6 weeks or 8 weekends. Next cohort February 20, 2027 (weekend). Check eligibility in 2 minutes.",
   },
   "/about": {
     title: "About Health Star Academy | CNA School in Stockton, CA",
@@ -34,7 +34,7 @@ export const PUBLIC_SEO: Record<string, { title: string; description: string }> 
   },
   "/cna-classes/stockton": {
     title: "CNA Training in Stockton, CA | Health Star Academy",
-    description: "CDPH approved hybrid CNA training in Stockton: 60 hours online theory, 100 hours clinical training, 6 week daytime or 8 weekend track. Next cohort February 20, 2027 (weekend).",
+    description: "CNA training in Stockton: 60 hours online theory, 100 hours clinical, 6 week daytime or 8 weekend track. Next cohort February 20, 2027 (weekend).",
   },
   "/cna-classes/lodi": {
     title: "CNA Training for Lodi Students | Health Star Academy",

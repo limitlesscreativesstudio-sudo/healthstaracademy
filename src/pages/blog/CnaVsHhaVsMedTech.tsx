@@ -12,7 +12,7 @@ const CnaVsHhaVsMedTech = () => {
     "@type": "Article",
     "headline": "CNA vs HHA vs Medical Assistant: Which California Healthcare Role Fits You?",
     "description": "Side-by-side comparison of CNA, HHA, and Medical Assistant roles in California — pay, training time, scope of practice, and which leads to the best long-term career.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-06-24",
@@ -147,7 +147,7 @@ const CnaVsHhaVsMedTech = () => {
                 </div>
                 <div>
                   <h3 className="font-heading font-semibold text-lg text-charcoal mb-2">Do I need a high school diploma for CNA training?</h3>
-                  <p className="text-gray-dark">Not in California. You need to be 16+, pass a background check, complete a TB test, and pass our entrance exam at 70% or higher.</p>
+                  <p className="text-gray-dark">Not in California. You need to be at least 17, pass a background check, complete a TB test, and pass our entrance exam at 70% or higher.</p>
                 </div>
               </div>
 

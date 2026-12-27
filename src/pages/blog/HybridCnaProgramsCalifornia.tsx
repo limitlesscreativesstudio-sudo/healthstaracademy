@@ -38,7 +38,7 @@ const HybridCnaProgramsCalifornia = () => {
     headline: "Hybrid CNA Programs in California: How Hybrid CNA Schools Work in 2027",
     description:
       "How hybrid CNA programs work in California: online theory, in-person clinicals, CDPH approval, cost, schedule and how to choose a hybrid CNA school.",
-    image: "https://www.healthstaracademy.org/og-image.png",
+    image: "https://healthstaracademy.org/og-image.png",
     author: { "@type": "Organization", name: "Health Star Academy" },
     publisher: { "@type": "Organization", name: "Health Star Academy" },
     datePublished: PUBLISHED,

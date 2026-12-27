@@ -12,7 +12,7 @@ const CnaToRnCalifornia = () => {
     "@type": "Article",
     "headline": "From CNA to RN in California: Bridge Programs, Costs, and Real Timeline",
     "description": "How to use your CNA certification as a launchpad to LVN and RN in California — bridge programs, costs, timeline, and how to minimize debt.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-07-08",

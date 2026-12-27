@@ -12,7 +12,7 @@ const FinancingCnaTraining = () => {
     "@type": "Article",
     "headline": "Financing Your CNA Training: Denefits, Payment Plans, and Free Program Options Explained",
     "description": "Real ways to pay for CNA school in California — Denefits no-credit-check financing, payment plans, WIOA grants, and employer-paid options.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-06-17",

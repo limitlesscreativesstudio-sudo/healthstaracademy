@@ -198,6 +198,13 @@
   }
 }
 
+/* A pre-rendered page is already readable when the app starts, so it must not fade in a second time. */
+.prerendered [class*="animate-fade-in"],
+.prerendered .animate-scale-in,
+.prerendered [class*="animate-slide-in"] {
+  animation: none !important;
+}
+
 .animate-fade-in-up {
   animation: fade-in-up 0.6s ease-out forwards;
 }

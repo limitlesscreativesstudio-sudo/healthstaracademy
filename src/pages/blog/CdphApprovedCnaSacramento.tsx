@@ -12,7 +12,7 @@ const CdphApprovedCnaSacramento = () => {
     "@type": "Article",
     "headline": "CDPH-Approved CNA Training in Sacramento — Hybrid Program for 2026",
     "description": "Find CDPH-approved CNA training serving the Sacramento area. Online theory plus in-person clinicals in Stockton and Lodi. 6-week and weekend tracks available.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-05-12",

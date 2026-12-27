@@ -14,8 +14,11 @@
   "assets": {
     "directory": "../dist",
     "binding": "ASSETS",
+    // Pre-rendered pages live at dist/<path>/index.html and are served at /<path> with no trailing slash
+    // (the same form as each page's canonical URL); /<path>/ redirects to /<path>.
+    "html_handling": "drop-trailing-slash",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/", "/robots.txt", "/api/*", "/sitemap.xml", "/staff/*", "/portal", "/portal/*", "/admin", "/admin/*", "/~oauth/*", "/.lovable/*"]
+    "run_worker_first": ["/", "/robots.txt", "/api/*", "/sitemap.xml", "/staff/*", "/portal", "/portal/*", "/admin", "/admin/*", "/~oauth/*", "/.lovable/*", "/blog/*"]
   },
   "kv_namespaces": [{ "binding": "HSA", "id": "7227461d415542269db0fefe807e791c" }],
   "ai": { "binding": "AI" },

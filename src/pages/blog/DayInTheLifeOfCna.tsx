@@ -12,7 +12,7 @@ const DayInTheLifeOfCna = () => {
     "@type": "Article",
     "headline": "A Day in the Life of a CNA: What 8 and 12-Hour Shifts Really Look Like",
     "description": "Hour-by-hour breakdown of a real CNA shift in a California skilled nursing facility and hospital — what tasks, breaks, and patient loads to expect.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-06-10",

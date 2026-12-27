@@ -403,18 +403,17 @@ const AdmissionsPage = () => {
           <div className="max-w-3xl mx-auto">
             {faqs.map((faq, index) => (
               <div key={index} className="border-b border-border last:border-0 animate-fade-in-up" style={{ animationDelay: `${index * 50}ms` }}>
-                <button className="w-full py-6 flex items-center justify-between text-left" onClick={() => setOpenFaq(openFaq === index ? null : index)}>
+                <button className="w-full py-6 flex items-center justify-between text-left" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}>
                   <div className="flex items-center gap-4">
                     <HelpCircle className="h-5 w-5 text-purple flex-shrink-0" />
                     <span className="font-semibold text-charcoal pr-4">{faq.question}</span>
                   </div>
                   {openFaq === index ? <ChevronUp className="h-5 w-5 text-purple flex-shrink-0" /> : <ChevronDown className="h-5 w-5 text-gray-dark flex-shrink-0" />}
                 </button>
-                {openFaq === index && (
-                  <div className="pb-6 pl-9 animate-fade-in">
-                    {faq.answerNode ? faq.answerNode : <p className="text-gray-dark leading-relaxed">{faq.answer}</p>}
-                  </div>
-                )}
+                {/* Closed answers stay in the page so search engines and AI tools can read them. */}
+                <div className={openFaq === index ? "pb-6 pl-9 animate-fade-in" : "hidden"}>
+                  {faq.answerNode ? faq.answerNode : <p className="text-gray-dark leading-relaxed">{faq.answer}</p>}
+                </div>
               </div>
             ))}
           </div>

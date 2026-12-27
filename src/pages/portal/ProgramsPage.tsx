@@ -2,6 +2,8 @@ import ProgramPaths from "@/components/ProgramPaths";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { getCohortsByType } from "@/data/cohortSchedule";
+import { faqSchema, nextCohortSentence } from "@/data/homeFaqs";
+import FaqSection from "@/components/FaqSection";
 import {
   Clock,
   Calendar,
@@ -132,7 +134,7 @@ const ProgramsPage = () => {
     "provider": {
       "@type": "Organization",
       "name": "Health Star Academy",
-      "sameAs": "https://www.healthstaracademy.org"
+      "sameAs": "https://healthstaracademy.org"
     },
     "hasCourseInstance": {
       "@type": "CourseInstance",
@@ -155,23 +157,12 @@ const ProgramsPage = () => {
     { question: "What is a hybrid CNA program?", answer: "Hybrid means the 60 hours of theory are completed online through our learning portal, while the 100 hours of clinical training are completed in person at our partner facilities in Stockton, Lodi, or Hayward (Bay Area Skilled Nursing)." },
     { question: "How much does the CNA program cost?", answer: "Total tuition is $2,499, which includes textbooks, workbook, uniform, BP cuff/stethoscope, lab supplies, and Chromebook use. A separate $175 enrollment fee is required to apply, and a $495 administrative fee applies in specific refund scenarios outlined in our refund policy." },
     { question: "Where are the clinical sites located?", answer: "Clinical training is held at approved partner facilities in Stockton, Lodi, and Hayward (Bay Area Skilled Nursing). Students attend the location assigned to their cohort." },
-    { question: "When does the next cohort start?", answer: "We launch new Daytime and Weekend cohorts on a rolling schedule. Visit our Cohorts page for upcoming start dates and application deadlines (applications close 14 days before each cohort start date)." },
-    { question: "What are the requirements to enroll?", answer: "Applicants must be 16+, pass a LiveScan background check, provide a physical original government-issued ID, and either hold a high school diploma/GED or pass our entrance exam with 70% or higher." },
+    { question: "When does the next cohort start?", answer: `${nextCohortSentence()} See the Cohorts page for every start date and deadline.` },
+    { question: "What are the requirements to enroll?", answer: "You must be at least 17 years old (parent or guardian consent is required under 18), pass a LiveScan background check, and bring a physical, original government issued ID and your Social Security card. You also need a high school diploma or GED, or you can qualify by passing our entrance exam." },
     { question: "Will I be qualified to take the California CNA state exam?", answer: "Yes. Upon successful completion of the 160-hour program, you will receive a CDPH-approved certificate of completion that qualifies you to sit for the California CNA state competency exam." }
   ];
 
-  const programFaqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": programFaqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  };
+  const programFaqStructuredData = faqSchema(programFaqs);
 
   return (
     <>
@@ -826,6 +817,8 @@ const ProgramsPage = () => {
           </div>
         </div>
       </section>
+
+      <FaqSection title="CNA Program Questions" faqs={programFaqs} />
 
       {/* CTA Section */}
       <section className="gradient-hero section-padding">

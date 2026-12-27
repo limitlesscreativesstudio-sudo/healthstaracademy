@@ -268,6 +268,163 @@ async function allPosts(env: Env): Promise<Post[]> {
   return [...out.values()].sort((a, b) => new Date(b.published_at ?? 0).getTime() - new Date(a.published_at ?? 0).getTime());
 }
 
+// ---------- pre-rendered pages ----------
+// The build writes one static HTML file per public page (scripts/prerender.mjs) so search engines and
+// AI tools that skip JavaScript get real content. dist/index.html stays the empty app shell for the
+// portal and admin. Blog posts kept in KV are written into that shell here.
+
+const PUBLIC_SITE = "https://healthstaracademy.org";
+
+/** A static asset by path, following the one redirect the asset handler may answer with. */
+async function assetAt(req: Request, env: Env, pathname: string): Promise<Response> {
+  const headers = new Headers(req.headers);
+  const res = await env.ASSETS.fetch(new Request(new URL(pathname, req.url), { method: req.method, headers }));
+  const location = res.headers.get("location");
+  if (res.status >= 300 && res.status < 400 && location) {
+    return env.ASSETS.fetch(new Request(new URL(location, req.url), { method: req.method, headers }));
+  }
+  return res;
+}
+
+let prerenderedPaths: Set<string> | null = null;
+/** Paths with a pre-rendered file, or an empty set when the build could not make them. */
+async function prerendered(req: Request, env: Env): Promise<Set<string>> {
+  if (!prerenderedPaths) {
+    let list: unknown = [];
+    try {
+      const res = await env.ASSETS.fetch(new Request(new URL("/_prerendered.json", req.url)));
+      if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) list = await res.json();
+    } catch { /* serve the app as before */ }
+    prerenderedPaths = new Set(Array.isArray(list) ? (list as string[]) : []);
+  }
+  return prerenderedPaths;
+}
+
+function inlineMarkdown(text: string): string {
+  return esc(text)
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|mailto:|tel:|sms:)[^)\s]*)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+/** Markdown to simple HTML: headings, paragraphs, lists, quotes. The post title is the only H1. */
+function markdownToHtml(markdown: string, title: string): string {
+  const out: string[] = [];
+  let paragraph: string[] = [];
+  let list: { tag: "ul" | "ol"; items: string[] } | null = null;
+  const flush = () => {
+    if (paragraph.length) { out.push(`<p>${inlineMarkdown(paragraph.join(" "))}</p>`); paragraph = []; }
+    if (list) { out.push(`<${list.tag}>${list.items.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</${list.tag}>`); list = null; }
+  };
+  for (const raw of markdown.replace(/\r/g, "").split("\n")) {
+    const line = raw.trim();
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    const bullet = line.match(/^[-*+]\s+(.*)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    if (!line) { flush(); continue; }
+    if (heading) {
+      flush();
+      const text = heading[2].replace(/\s+#+$/, "");
+      if (heading[1].length === 1 && text.toLowerCase() === title.trim().toLowerCase()) continue;
+      const level = Math.max(2, heading[1].length);
+      out.push(`<h${level}>${inlineMarkdown(text)}</h${level}>`);
+    } else if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+      flush();
+      out.push("<hr>");
+    } else if (bullet || numbered) {
+      const tag = bullet ? "ul" : "ol";
+      if (paragraph.length || (list && list.tag !== tag)) flush();
+      list ??= { tag, items: [] };
+      list.items.push((bullet ?? numbered)![1]);
+    } else if (line.startsWith(">")) {
+      flush();
+      out.push(`<blockquote><p>${inlineMarkdown(line.replace(/^>\s?/, ""))}</p></blockquote>`);
+    } else if (/^\|?[\s:|-]+\|?$/.test(line) && line.includes("-")) {
+      continue; // table divider row
+    } else {
+      if (list) flush();
+      paragraph.push(line.replace(/^\||\|$/g, "").replace(/\s*\|\s*/g, ", "));
+    }
+  }
+  flush();
+  return out.join("\n");
+}
+
+/** The app shell with a KV blog post's head tags and article text, so the post reads without JavaScript. */
+async function blogPostPage(req: Request, env: Env, post: Post): Promise<Response | null> {
+  const shellRes = await env.ASSETS.fetch(new Request(new URL("/", req.url)));
+  if (!shellRes.ok) return null;
+  const shell = await shellRes.text();
+  if (!shell.includes('<div id="root"></div>')) return null;
+
+  const canonical = `${PUBLIC_SITE}/blog/${post.slug}`;
+  const title = `${post.title} | Health Star Academy`;
+  const description = post.meta_description ?? post.tldr ?? "";
+  const image = post.hero_image_url ? new URL(post.hero_image_url, PUBLIC_SITE).toString() : `${PUBLIC_SITE}/og-image.png`;
+  const tag = (attr: string, name: string, content: string) => `<meta data-rh="true" ${attr}="${name}" content="${esc(content)}" />`;
+  const script = (attrs: string, data: unknown) => `<script ${attrs}>${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+  const head = [
+    `<title>${esc(title)}</title>`,
+    tag("name", "description", description),
+    `<link data-rh="true" rel="canonical" href="${canonical}" />`,
+    tag("property", "og:type", "article"),
+    tag("property", "og:url", canonical),
+    tag("property", "og:title", title),
+    tag("property", "og:description", description),
+    tag("property", "og:image", image),
+    tag("property", "og:site_name", "Health Star Academy"),
+    tag("property", "og:locale", "en_US"),
+    tag("name", "twitter:card", "summary_large_image"),
+    tag("name", "twitter:title", title),
+    tag("name", "twitter:description", description),
+    tag("name", "twitter:image", image),
+    ...(post.published_at ? [tag("property", "article:published_time", post.published_at)] : []),
+    script('data-rh="true" type="application/ld+json"', {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description,
+      image,
+      ...(post.published_at ? { datePublished: post.published_at } : {}),
+      author: { "@type": "Organization", name: "Health Star Academy" },
+      publisher: { "@type": "Organization", name: "Health Star Academy", logo: { "@type": "ImageObject", url: `${PUBLIC_SITE}/favicon.png` } },
+      mainEntityOfPage: canonical,
+    }),
+    // The app reads the post from here, so the article does not disappear behind a spinner while it starts.
+    script('type="application/json" id="hsa-post"', post),
+  ].join("\n    ");
+  const article = `<main style="max-width:48rem;margin:0 auto;padding:9rem 1.25rem 3rem;line-height:1.7"><article><h1 style="font-size:2rem;line-height:1.25;font-weight:700">${esc(post.title)}</h1>${post.tldr ? `<p>${esc(post.tldr)}</p>` : ""}\n${markdownToHtml(post.body_markdown ?? "", post.title)}</article><p><a href="/programs">CNA program</a> <a href="/programs/cohorts">Start dates</a> <a href="/pre-qualification">Eligibility check</a> <a href="/blog">All articles</a></p></main>`;
+
+  const html = shell
+    .replace(/<title>[\s\S]*?<\/title>\s*/, "")
+    .replace(/<meta data-rh="true"[^>]*>\s*/g, "")
+    .replace("</head>", () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${article}</div>`);
+  return new Response(req.method === "HEAD" ? null : html, {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" },
+  });
+}
+
+/** Home page and KV blog posts with their words in the HTML; null hands the request to the static files. */
+async function readablePage(req: Request, env: Env, path: string): Promise<Response | null> {
+  const ready = await prerendered(req, env);
+  if (path === "/") {
+    if (!ready.has("/")) return null;
+    const home = await assetAt(req, env, "/_home");
+    return home.ok || home.status === 304 ? home : null;
+  }
+  const slug = path.match(/^\/blog\/([a-z0-9-]+)\/?$/)?.[1];
+  if (!slug || ready.has(`/blog/${slug}`)) return null;
+  try {
+    const raw = (await env.HSA.get(`blog/${slug}`)) ?? (await env.HSA.get(`dbpost/${slug}`));
+    const post = raw ? (JSON.parse(raw) as Post) : null;
+    return post && (post.status ?? "published") === "published" ? await blogPostPage(req, env, post) : null;
+  } catch {
+    return null; // the app loads the post in the browser
+  }
+}
+
 // ---------- chat bubble ----------
 
 /** Next cohort across daytime and weekend (earliest start first), plus the next daytime option. */
@@ -682,6 +839,11 @@ export default {
       } catch (e) {
         return json(req, { error: e instanceof Error ? e.message : String(e) }, 500);
       }
+    }
+
+    if (req.method === "GET" || req.method === "HEAD") {
+      const page = await readablePage(req, env, path);
+      if (page) return page;
     }
 
     return env.ASSETS.fetch(req);

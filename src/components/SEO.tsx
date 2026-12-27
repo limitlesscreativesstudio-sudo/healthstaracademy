@@ -21,7 +21,7 @@ const SEO = ({
   canonical,
   keywords,
   type = "website",
-  image = "https://www.healthstaracademy.org/og-image.png",
+  image = "https://healthstaracademy.org/og-image.png",
   author,
   publishedTime,
   robots,
@@ -29,8 +29,10 @@ const SEO = ({
 }: SEOProps) => {
   const { pathname } = useLocation();
   const approved = PUBLIC_SEO[pathname];
-  const baseUrl = approved ? "https://healthstaracademy.org" : "https://www.healthstaracademy.org";
-  const fullCanonical = approved ? `${baseUrl}${pathname}` : canonical ? `${baseUrl}${canonical}` : baseUrl;
+  const baseUrl = "https://healthstaracademy.org";
+  // Bare domain, no trailing slash (the home page is the only URL that ends in "/").
+  const canonicalPath = (approved ? pathname : canonical ?? pathname).replace(/\/+$/, "");
+  const fullCanonical = `${baseUrl}${canonicalPath || "/"}`;
   title = approved?.title ?? title;
   description = approved?.description ?? description;
   const publicKeywords = keywords?.split(",").map((keyword) => keyword.trim()).filter((keyword) =>

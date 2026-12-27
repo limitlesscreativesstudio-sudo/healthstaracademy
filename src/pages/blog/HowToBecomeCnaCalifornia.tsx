@@ -12,7 +12,7 @@ const HowToBecomeCnaCalifornia = () => {
     "@type": "Article",
     "headline": "How to Become a CNA in California: Step-by-Step Certification Guide (2026)",
     "description": "Complete guide to becoming a Certified Nursing Assistant in California. Requirements, training hours, CDPH approval, state exam, and how to get certified fast.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-04-28",

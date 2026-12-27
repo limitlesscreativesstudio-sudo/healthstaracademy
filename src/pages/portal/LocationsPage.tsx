@@ -177,7 +177,7 @@ const LocationsPage = () => {
             "@context": "https://schema.org",
             "@type": "EducationalOrganization",
             "name": "Health Star Academy",
-            "url": "https://www.healthstaracademy.org",
+            "url": "https://healthstaracademy.org",
             "telephone": "(209) 323-4169",
             "email": "info@healthstaracademy.org",
             "areaServed": ["Stockton", "Lodi", "Hayward", "Sacramento", "Bay Area", "Central Valley", "Los Angeles County", "Los Angeles"],

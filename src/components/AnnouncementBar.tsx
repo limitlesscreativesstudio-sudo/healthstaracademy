@@ -48,7 +48,7 @@ const COHORT_DATES_UPDATED = 'December 22, 2026';
 const AnnouncementBar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [countdown, setCountdown] = useState<{ days: number; hours: number; minutes: number; seconds: number } | null>(null); // set in the browser, never in the pre-rendered page
   const [variant, setVariant] = useState<Variant>('A');
 
   useEffect(() => {
@@ -238,7 +238,7 @@ const AnnouncementBar = () => {
                 </div>
               </div>
 
-              {current.hasCountdown && (
+              {current.hasCountdown && countdown && (
                 <div className="flex items-center justify-center gap-1 bg-white/20 rounded-md px-2 py-1 mb-2 font-mono text-[11px]">
                   <span className="font-bold">{countdown.days}d</span>
                   <span>:</span>
@@ -309,7 +309,7 @@ const AnnouncementBar = () => {
                 <span className="font-bold text-sm lg:text-base">{current.title}</span>
               </div>
 
-              {current.hasCountdown && (
+              {current.hasCountdown && countdown && (
                 <div className="flex items-center gap-1 bg-white/20 rounded-lg px-3 py-1 font-mono">
                   <div className="flex flex-col items-center"><span className="font-bold text-base">{countdown.days}</span><span className="text-[9px] uppercase">Days</span></div>
                   <span className="font-bold">:</span>

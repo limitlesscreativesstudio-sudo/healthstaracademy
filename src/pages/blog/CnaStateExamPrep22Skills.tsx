@@ -12,7 +12,7 @@ const CnaStateExamPrep22Skills = () => {
     "@type": "Article",
     "headline": "CNA State Exam Prep: The 22 CDPH Skills Examiners Test (and How to Pass First Try)",
     "description": "A complete breakdown of the 22 CDPH skills tested on the California CNA state exam, with study tips and the most common reasons candidates fail.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-05-27",

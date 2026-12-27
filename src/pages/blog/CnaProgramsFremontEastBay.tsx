@@ -12,7 +12,7 @@ const CnaProgramsFremontEastBay = () => {
     "@type": "Article",
     "headline": "CNA Programs in Fremont & the East Bay: Hybrid Options That Work With Your Schedule",
     "description": "Find CDPH-approved CNA programs serving Fremont, Hayward, Union City, and the East Bay. Hybrid online theory plus local clinicals — finish in 6 weeks.",
-    "image": "https://www.healthstaracademy.org/og-image.png",
+    "image": "https://healthstaracademy.org/og-image.png",
     "author": { "@type": "Organization", "name": "Health Star Academy" },
     "publisher": { "@type": "Organization", "name": "Health Star Academy" },
     "datePublished": "2026-07-01",
