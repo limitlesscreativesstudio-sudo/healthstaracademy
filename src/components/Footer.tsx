@@ -190,7 +190,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
       <div className="border-t border-primary-foreground/10">
         <div className="container-custom py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-medium text-sm">
-            © {currentYear} Health Star Academy. All rights reserved.
+            {`© ${currentYear} Health Star Academy. All rights reserved.`}
           </p>
           <div className="flex gap-6">
             <Link
