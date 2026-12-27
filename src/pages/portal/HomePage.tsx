@@ -1,3 +1,4 @@
+import { ENROLLMENT_FEE_LINK } from "@/data/paymentLinks";
 import ProgramPaths from "@/components/ProgramPaths";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -268,6 +269,13 @@ const HomePage = () => {
                 See Full Enrollment Process <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
+            <p className="text-gray-dark text-sm mt-4">
+              Already qualified?{" "}
+              <a href={ENROLLMENT_FEE_LINK} target="_blank" rel="noopener noreferrer" className="text-purple font-semibold underline">
+                Pay your $175 enrollment fee online
+              </a>
+              .
+            </p>
           </div>
         </div>
       </section>

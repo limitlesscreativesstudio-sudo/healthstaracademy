@@ -7,6 +7,7 @@ import { buildBreadcrumbSchema } from "@/lib/breadcrumbs";
 import studentBloodPressure from "@/assets/student-blood-pressure.jpg";
 import { useState, useMemo, type ReactNode } from "react";
 import { getNextUpcomingCohort, getCohortDeadlines } from "@/data/cohortSchedule";
+import { ENROLLMENT_FEE_LINK } from "@/data/paymentLinks";
 
 const ENROLLMENT_LINK = "/pre-qualification";
 
@@ -126,10 +127,21 @@ const AdmissionsPage = () => {
                   <h3 className="font-heading font-semibold text-xl text-charcoal mb-2">{item.title}</h3>
                   <p className="text-gray-dark leading-relaxed">{item.description}</p>
                   {item.sendTo && (
-                    <p className="text-gray-dark leading-relaxed mt-2">
-                      Once you complete your application, email it to{" "}
-                      <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline whitespace-nowrap">info@healthstaracademy.org</a>.
-                    </p>
+                    <>
+                      <p className="text-gray-dark leading-relaxed mt-2">
+                        Once you complete your application, email it to{" "}
+                        <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline whitespace-nowrap">info@healthstaracademy.org</a>.
+                      </p>
+                      <Button variant="default" size="lg" asChild className="mt-4">
+                        <a href={ENROLLMENT_FEE_LINK} target="_blank" rel="noopener noreferrer">
+                          <CreditCard className="mr-2 h-5 w-5" />
+                          Pay Enrollment Fee ($175)
+                        </a>
+                      </Button>
+                      <p className="text-gray-dark text-sm leading-relaxed mt-2">
+                        Please pay it after you qualify in Step 1, since the fee is not refundable.
+                      </p>
+                    </>
                   )}
                 </div>
               </div>

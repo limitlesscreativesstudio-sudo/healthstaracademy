@@ -1,3 +1,6 @@
+// The live $175 enrollment fee checkout in Health Star's Stripe (checked Dec 27, 2026). One place, so every pay button uses the same link.
+export const ENROLLMENT_FEE_LINK = "https://buy.stripe.com/dRm28k2j1fwx9Kv36X6sw02";
+
 // Old Stripe tuition links being retired (Dec 3, 2026). Buttons using these are hidden on the public site.
 export const RETIRED_PAYMENT_LINKS = new Set<string>([
   "https://buy.stripe.com/28E9AM4r9cklg8T9vl6sw01",

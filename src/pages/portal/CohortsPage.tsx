@@ -256,7 +256,7 @@ const CohortsPage = () => {
                   <p className="text-sm text-gray-dark">Total Program Cost</p>
                 </div>
                 <ul className="space-y-2 text-sm text-gray-dark">
-                  <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-purple" />Best value - save on payment plan fees</li>
+                  <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-purple" />Pay once and your tuition is done</li>
                   <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-purple" />Immediate enrollment confirmation</li>
                 </ul>
               </div>

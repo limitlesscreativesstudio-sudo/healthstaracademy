@@ -1,3 +1,4 @@
+import { ENROLLMENT_FEE_LINK } from "@/data/paymentLinks";
 import HhaQuestionnaire from "@/components/HhaQuestionnaire";
 import ProgramChoice from "@/components/ProgramChoice";
 import { useState, useMemo } from "react";
@@ -330,7 +331,7 @@ const CnaQuestionnaire = () => {
                   </a>
                 </Button>
                 <Button variant="default" size="lg" asChild>
-                  <a href="https://buy.stripe.com/dRm28k2j1fwx9Kv36X6sw02" target="_blank" rel="noopener noreferrer">
+                  <a href={ENROLLMENT_FEE_LINK} target="_blank" rel="noopener noreferrer">
                     💳 Pay Enrollment Fee ($175)
                   </a>
                 </Button>
