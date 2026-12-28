@@ -39,7 +39,7 @@ const HomePage = () => {
     {
       icon: HandHeart,
       title: "Hands-On Training",
-      description: "100 hours of clinical training at approved facilities in Stockton, Lodi, and Hayward — convenient for students from Sacramento, Elk Grove, and the Bay Area.",
+      description: "100 hours of clinical training at approved facilities in Stockton, Lodi, and Hayward, convenient for students from Sacramento, Elk Grove, and the Bay Area.",
     },
     {
       icon: GraduationCap,
@@ -179,7 +179,7 @@ const HomePage = () => {
             Health Star Academy Is Expanding to Los Angeles County
           </h2>
           <p className="text-primary-foreground/90 max-w-2xl mx-auto mb-8">
-            The same CDPH-approved hybrid CNA training — theory online, hands-on clinical hours close to home — is coming to the LA County area. Join the interest list and be the first to know when enrollment opens near you.
+            The same CDPH-approved hybrid CNA training, with theory online and hands-on clinical hours close to home, is coming to the LA County area. Join the interest list and be the first to know when enrollment opens near you.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button variant="secondary" size="sm" asChild>
@@ -294,7 +294,7 @@ const HomePage = () => {
               Clinical Training at Approved Facilities
             </h3>
             <p className="text-primary-foreground/80 max-w-xl">
-              Hands-on experience at approved healthcare facilities in Stockton, Lodi, and Hayward — easily accessible from Sacramento, Modesto, and the Bay Area.
+              Hands-on experience at approved healthcare facilities in Stockton, Lodi, and Hayward, easily accessible from Sacramento, Modesto, and the Bay Area.
             </p>
           </div>
         </div>
@@ -394,7 +394,7 @@ const HomePage = () => {
           <p className="text-gray-dark max-w-2xl mx-auto mb-6">
             No experience needed. Payment plans available. New cohorts start throughout the year.
           </p>
-          <Button variant="default" size="lg" asChild>
+          <Button variant="default" size="lg" asChild className="whitespace-normal h-auto min-h-12 py-3 max-w-full">
             <Link to={ENROLLMENT_LINK}>
               Secure Your Spot in the Next Class <ArrowRight className="ml-2 h-5 w-5" />
             </Link>

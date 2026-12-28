@@ -63,7 +63,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
                 href="https://www.facebook.com/healthstaracademy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-purple transition-colors"
+                className="w-11 h-11 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-purple transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="h-4 w-4" />
@@ -72,7 +72,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
                 href="https://www.instagram.com/healthstaracademy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-purple transition-colors"
+                className="w-11 h-11 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-purple transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-4 w-4" />

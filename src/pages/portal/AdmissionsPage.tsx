@@ -98,7 +98,7 @@ const AdmissionsPage = () => {
       <section className="bg-cyan/10 py-6">
         <div className="container-custom text-center">
           <Link to="/pre-qualification">
-            <Button variant="secondary" size="lg">Start Pre-Qualification Questionnaire <ArrowRight className="ml-2 h-5 w-5" /></Button>
+            <Button variant="secondary" size="lg" className="whitespace-normal h-auto min-h-12 py-3 max-w-full">Start Pre-Qualification Questionnaire <ArrowRight className="ml-2 h-5 w-5" /></Button>
           </Link>
         </div>
       </section>
@@ -132,7 +132,7 @@ const AdmissionsPage = () => {
                         Once you complete your application, email it to{" "}
                         <a href="mailto:info@healthstaracademy.org?subject=Completed%20Enrollment%20Application" className="text-purple font-semibold hover:underline whitespace-nowrap">info@healthstaracademy.org</a>.
                       </p>
-                      <Button variant="default" size="lg" asChild className="mt-4">
+                      <Button variant="default" size="lg" asChild className="mt-4 whitespace-normal h-auto min-h-12 py-3 max-w-full">
                         <a href={ENROLLMENT_FEE_LINK} target="_blank" rel="noopener noreferrer">
                           <CreditCard className="mr-2 h-5 w-5" />
                           Pay Enrollment Fee ($175)

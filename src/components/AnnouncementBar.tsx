@@ -181,7 +181,7 @@ const AnnouncementBar = () => {
             </a>
             <button
               onClick={() => setIsVisible(false)}
-              className="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors"
+              className="relative after:absolute after:-inset-2 after:content-[''] flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
@@ -213,7 +213,7 @@ const AnnouncementBar = () => {
           <div className="flex items-start gap-2">
             <button
               onClick={prev}
-              className="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors mt-1"
+              className="relative after:absolute after:-inset-2 after:content-[''] flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors mt-1"
               aria-label="Previous announcement"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -262,14 +262,14 @@ const AnnouncementBar = () => {
             <div className="flex flex-col items-center gap-1">
               <button
                 onClick={() => setIsVisible(false)}
-                className="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors"
+                className="relative after:absolute after:-inset-2 after:content-[''] flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
               <button
                 onClick={next}
-                className="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors"
+                className="relative after:absolute after:-inset-2 after:content-[''] flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors"
                 aria-label="Next announcement"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -283,9 +283,11 @@ const AnnouncementBar = () => {
                 <button
                   key={i}
                   onClick={() => setCurrentIndex(i)}
-                  className={`h-1.5 rounded-full transition-all ${i === currentIndex ? 'bg-white w-4' : 'bg-white/50 w-1.5'}`}
+                  className="h-6 min-w-[24px] px-1 flex items-center justify-center"
                   aria-label={`Go to announcement ${i + 1}`}
-                />
+                >
+                  <span className={`block h-1.5 rounded-full transition-all ${i === currentIndex ? 'bg-white w-4' : 'bg-white/50 w-1.5'}`} />
+                </button>
               ))}
             </div>
             <div className="flex items-center gap-1 text-[9px] opacity-75">
@@ -298,7 +300,7 @@ const AnnouncementBar = () => {
         {/* ======== DESKTOP: Single scrolling row with both cohorts visible ======== */}
         <div className="hidden md:block py-2.5">
           <div className="flex items-center justify-between gap-3">
-            <button onClick={prev} className="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors" aria-label="Previous">
+            <button onClick={prev} className="relative after:absolute after:-inset-2 after:content-[''] flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors" aria-label="Previous">
               <ChevronLeft className="w-5 h-5" />
             </button>
 
@@ -344,10 +346,10 @@ const AnnouncementBar = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <button onClick={next} className="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors" aria-label="Next">
+              <button onClick={next} className="relative after:absolute after:-inset-2 after:content-[''] flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors" aria-label="Next">
                 <ChevronRight className="w-5 h-5" />
               </button>
-              <button onClick={() => setIsVisible(false)} className="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors ml-1" aria-label="Close">
+              <button onClick={() => setIsVisible(false)} className="relative after:absolute after:-inset-2 after:content-[''] flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors ml-1" aria-label="Close">
                 <X className="w-4 h-4" />
               </button>
             </div>

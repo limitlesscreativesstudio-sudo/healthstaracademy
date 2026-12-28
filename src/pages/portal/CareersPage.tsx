@@ -77,7 +77,7 @@ const CareersPage = () => {
               <span className="text-cyan">Start With CNA</span>
             </>
           }
-          subtitle="Shape the future of healthcare — one student at a time"
+          subtitle="Shape the future of healthcare, one student at a time"
         />
 
         {/* Current Openings */}

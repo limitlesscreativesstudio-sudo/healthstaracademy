@@ -61,7 +61,7 @@ const ConciergeBubble = () => {
         <button
           onClick={() => setOpen(true)}
           aria-label="Ask Health Star Academy"
-          className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-50 rounded-full p-4 shadow-lg bg-[#319795] text-white hover:scale-105 transition"
+          className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-50 rounded-full p-3 md:p-4 shadow-lg bg-[#319795] text-white hover:scale-105 transition"
         >
           <MessageCircle className="h-6 w-6" />
         </button>

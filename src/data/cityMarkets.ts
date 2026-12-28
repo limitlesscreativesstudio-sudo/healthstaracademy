@@ -46,7 +46,7 @@ export const CITY_MARKETS: CityMarket[] = [
       driveTime: "On-site",
     },
     heroHeadline: "CNA Classes in Stockton, CA",
-    heroSubhead: "CDPH-approved hybrid CNA training at our Stockton main campus — online theory plus in-person clinicals at Meadowood Health and Rehabilitation Center.",
+    heroSubhead: "CDPH-approved hybrid CNA training at our Stockton main campus, with online theory plus in-person clinicals at Meadowood Health and Rehabilitation Center.",
     metaTitle: "CNA Classes in Stockton, CA — CDPH-Approved Hybrid Training",
     metaDescription: "CNA classes in Stockton, CA. Hybrid program with online theory and in-person clinicals at Meadowood. 6-week daytime or 8-weekend tracks. $2,499 tuition.",
     keywords: "CNA classes Stockton, CNA training Stockton CA, CDPH CNA Stockton, hybrid CNA Stockton, nursing assistant Stockton",
@@ -81,7 +81,7 @@ export const CITY_MARKETS: CityMarket[] = [
     keywords: "CNA classes Lodi, CNA training Lodi CA, Lodi nursing assistant program, CDPH CNA Lodi",
     intro: "Lodi students train at Lodi Creek Post-Acute, our partner skilled-nursing facility on West Turner Road. Theory hours happen online, so you only commute for clinical days.",
     whyHere: [
-      "Dedicated clinical site in Lodi — no Stockton commute required for clinicals",
+      "Dedicated clinical site in Lodi, no Stockton commute required for clinicals",
       "Hybrid format pairs online theory with hands-on Lodi shifts",
       "Small cohorts with licensed-nurse mentors at the facility",
     ],
@@ -110,7 +110,7 @@ export const CITY_MARKETS: CityMarket[] = [
     keywords: "CNA classes Hayward, CNA training Hayward CA, Bay Area CNA program, East Bay CNA, CDPH CNA Hayward",
     intro: "Hayward is our Bay Area training hub. Clinicals run at Bay Area Skilled Nursing Facility on Foothill Blvd, so East Bay students never need to cross the bridge.",
     whyHere: [
-      "Bay Area clinical site — no Central Valley commute",
+      "Bay Area clinical site, no Central Valley commute",
       "Serves Hayward, Fremont, Union City, San Leandro, Oakland students",
       "Hybrid schedule keeps Bay Area working students employed during training",
     ],
@@ -140,7 +140,7 @@ export const CITY_MARKETS: CityMarket[] = [
     intro: "Sacramento-area students complete all 60 hours of CNA theory online and drive ~45 minutes south to our Meadowood clinical site in Stockton for hands-on training. Most Sacramento students choose the Weekend track to keep weekday jobs.",
     whyHere: [
       "Online theory works from anywhere in the Sacramento metro",
-      "Short I-5 drive to clinicals — done in 6–8 weeks total",
+      "Short I-5 drive to clinicals, done in 6 to 8 weeks total",
       "Weekend track is the most popular pick for Sacramento students",
     ],
     nearbyAreas: ["Elk Grove", "Galt", "Folsom", "Rancho Cordova", "Citrus Heights"],
@@ -195,7 +195,7 @@ export const CITY_MARKETS: CityMarket[] = [
     metaTitle: "CNA Classes in Oakland, CA — Hybrid CDPH Training",
     metaDescription: "CNA classes for Oakland, CA. Hybrid CDPH-approved program with clinicals at Bay Area Skilled Nursing in Hayward. 6-week daytime or 8-weekend tracks.",
     keywords: "CNA classes Oakland, CNA training Oakland CA, East Bay CNA Oakland, CDPH CNA Oakland",
-    intro: "Oakland students join the Bay Area cohort. Theory is fully online, and clinicals run at Bay Area Skilled Nursing in Hayward — a short I-880 commute south.",
+    intro: "Oakland students join the Bay Area cohort. Theory is fully online, and clinicals run at Bay Area Skilled Nursing in Hayward, a short I-880 commute south.",
     whyHere: [
       "Closest Bay Area CDPH clinical partner for Oakland residents",
       "Weekend cohort works for Oakland students with weekday jobs",
@@ -224,7 +224,7 @@ export const CITY_MARKETS: CityMarket[] = [
     metaTitle: "CNA Classes in Tracy, CA — Hybrid CDPH Program",
     metaDescription: "CNA classes for Tracy, CA. CDPH-approved hybrid program with online theory and clinicals at Meadowood (Stockton, ~25 min). 6-week daytime track available.",
     keywords: "CNA classes Tracy, CNA training Tracy CA, CDPH CNA Tracy, San Joaquin CNA",
-    intro: "Tracy students keep theory online and commute 25 minutes north on I-205 to clinicals at Meadowood in Stockton — a Bay Area-friendly schedule from a Central Valley home base.",
+    intro: "Tracy students keep theory online and commute 25 minutes north on I-205 to clinicals at Meadowood in Stockton, a Bay Area-friendly schedule from a Central Valley home base.",
     whyHere: [
       "Short I-205 commute to clinical site",
       "Hybrid format saves gas vs. daily classroom schools",
