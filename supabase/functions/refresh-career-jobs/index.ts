@@ -3,12 +3,13 @@
 // list of current CNA openings at HSA partner sites + regional employers,
 // then upserts them into public.career_jobs.
 
+import { aiKey } from "../_shared/ai-gateway.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY")!;
+const LOVABLE_API_KEY = aiKey();
 
 const PROMPT = `You are a job-board curator for Health Star Academy (a CNA school in California).
 Return a JSON array of 12-18 CURRENT Certified Nursing Assistant (CNA) job openings in California.

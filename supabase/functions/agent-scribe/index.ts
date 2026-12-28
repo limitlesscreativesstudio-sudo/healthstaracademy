@@ -3,7 +3,7 @@
 // - Drafts one full blog post (title, meta, markdown body) targeting a rotating city keyword.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { generateText } from "npm:ai";
-import { createLovableAiGatewayProvider, corsHeaders } from "../_shared/ai-gateway.ts";
+import { createLovableAiGatewayProvider, corsHeaders, aiKey } from "../_shared/ai-gateway.ts";
 import { notifyAdmin } from "../_shared/notify-admin.ts";
 
 const CITY_URLS = [
@@ -39,7 +39,7 @@ const slugify = (s: string) =>
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-  const apiKey = Deno.env.get("LOVABLE_API_KEY")!;
+  const apiKey = aiKey();
   const gateway = createLovableAiGatewayProvider(apiKey);
 
   const { data: run } = await supabase.from("agent_runs").insert({ agent: "scribe", status: "running" }).select("id").single();

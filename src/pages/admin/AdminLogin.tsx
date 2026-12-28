@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
+import { signInWithGoogle } from "@/lib/googleSignIn";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { LogIn } from "lucide-react";
@@ -50,7 +50,7 @@ const AdminLogin = () => {
   const handleGoogleLogin = async () => {
     setLoading(true);
     try {
-      const { error } = await lovable.auth.signInWithOAuth("google", {
+      const { error } = await signInWithGoogle({
         redirect_uri: `${window.location.origin}/admin`,
         extraParams: {
           login_hint: "healthstaracademy01@gmail.com",

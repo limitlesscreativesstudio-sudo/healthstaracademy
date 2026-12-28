@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth, UserRole } from './AuthContext';
-import { lovable } from '@/integrations/lovable';
+import { signInWithGoogle } from '@/lib/googleSignIn';
 import { oauthReturnPath } from '@/lib/oauth-return-path';
 
 const C = {
@@ -220,7 +220,7 @@ const PortalLogin: React.FC = () => {
           onClick={async () => {
             setError('');
             setLoading(true);
-            const result = await lovable.auth.signInWithOAuth('google', {
+            const result = await signInWithGoogle({
               redirect_uri: `${window.location.origin}/portal/teach/login${window.location.search}`,
             });
             if (result.redirected) return;

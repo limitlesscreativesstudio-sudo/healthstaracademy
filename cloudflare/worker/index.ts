@@ -3,6 +3,7 @@
 // application intake with automatic retry, contact messages, cohort and blog backups,
 // the chat bubble, and the weekly blog writer (Cloudflare Workers AI).
 import { qualifyHha, type HhaAnswers } from "../../supabase/functions/_shared/hha";
+import { handleAi } from "./ai-route";
 import { cohortSchedule, ENROLLMENT_RESUMES_ISO } from "../../src/data/cohortSchedule";
 
 interface Env {
@@ -816,6 +817,7 @@ export default {
         if (path === "/api/enroll" && req.method === "POST") return await handleEnroll(req, env);
         if (path === "/api/contact" && req.method === "POST") return await handleContact(req, env);
         if (path === "/api/concierge" && req.method === "POST") return await handleConcierge(req, env, ctx);
+        if (path.startsWith("/api/ai/") && req.method === "POST") return await handleAi(req, env, path);
         if (path === "/api/cohorts" && req.method === "GET") {
           const cached = JSON.parse((await env.HSA.get("cache/cohorts")) ?? '{"cohorts":[]}');
           return json(req, cached, 200, { "Cache-Control": "public, max-age=300" });

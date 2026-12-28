@@ -1,5 +1,5 @@
 import { convertToModelMessages, streamText, type UIMessage } from "npm:ai";
-import { createLovableAiGatewayProvider, corsHeaders } from "../_shared/ai-gateway.ts";
+import { createLovableAiGatewayProvider, corsHeaders, aiKey } from "../_shared/ai-gateway.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const SYSTEM = `You are the Concierge for Health Star Academy, a CNA training program in California (Stockton, Lodi, Hayward, Sacramento, Bay Area).
@@ -23,7 +23,7 @@ When a prospective student is ready to enroll or wants a decision on eligibility
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
-    const apiKey = Deno.env.get("LOVABLE_API_KEY");
+    const apiKey = aiKey();
     if (!apiKey) return new Response("Missing LOVABLE_API_KEY", { status: 500, headers: corsHeaders });
 
     const body = await req.json();

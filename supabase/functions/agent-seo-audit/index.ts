@@ -6,7 +6,7 @@
 // links. Findings are written to agent_findings and emailed (critical/high
 // immediately, the rest in the daily digest).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/ai-gateway.ts";
+import { corsHeaders, aiKey } from "../_shared/ai-gateway.ts";
 import { notifyAdmin } from "../_shared/notify-admin.ts";
 
 const SITE = Deno.env.get("PUBLIC_SITE_URL") ?? "https://healthstaracademy.org";
@@ -135,7 +135,7 @@ async function technicalAudit(sitemapUrls: string[]): Promise<Finding[]> {
 
 // Turns the raw findings into a prioritised, plain-language action plan.
 async function actionPlan(findings: Finding[], score: number): Promise<string> {
-  const key = Deno.env.get("LOVABLE_API_KEY");
+  const key = aiKey();
   if (!key || !findings.length) return "";
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {

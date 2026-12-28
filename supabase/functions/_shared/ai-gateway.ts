@@ -11,6 +11,14 @@ export function createLovableAiGatewayProvider(lovableApiKey: string) {
   });
 }
 
+/**
+ * Lovable's key on Lovable Cloud. On Health Star's own Supabase project there is no such key:
+ * _shared/outbound.ts sends these calls to the Cloudflare worker, which holds its own token.
+ */
+export function aiKey(): string {
+  return Deno.env.get("LOVABLE_API_KEY") ?? "cloudflare";
+}
+
 export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
