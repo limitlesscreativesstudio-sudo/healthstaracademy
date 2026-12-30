@@ -252,6 +252,13 @@ type Post = {
   status?: string;
 };
 
+// Near copies merged on Dec 29, 2026. The old addresses lead to the one post that was kept.
+const MERGED: Record<string, string> = {
+  "cna-classes-in-stockton-hybrid-training-guide-2": "cna-classes-in-stockton-hybrid-training-guide",
+  "cna-classes-in-stockton-hybrid-training-guide-3": "cna-classes-in-stockton-hybrid-training-guide",
+  "cna-state-exam-prep-stockton-22-skills-guide-2": "cna-state-exam-prep-stockton-22-skills-guide",
+};
+
 async function allPosts(env: Env): Promise<Post[]> {
   const out = new Map<string, Post>();
   const ownIndex: string[] = JSON.parse((await env.HSA.get("blog/index")) ?? "[]");
@@ -265,6 +272,7 @@ async function allPosts(env: Env): Promise<Post[]> {
     const raw = await env.HSA.get(`dbpost/${slug}`);
     if (raw) out.set(slug, JSON.parse(raw));
   }
+  for (const slug of Object.keys(MERGED)) out.delete(slug);
   return [...out.values()].sort((a, b) => new Date(b.published_at ?? 0).getTime() - new Date(a.published_at ?? 0).getTime());
 }
 
@@ -826,7 +834,8 @@ export default {
         }
         const one = path.match(/^\/api\/blog\/([a-z0-9-]+)$/);
         if (one && req.method === "GET") {
-          const raw = (await env.HSA.get(`blog/${one[1]}`)) ?? (await env.HSA.get(`dbpost/${one[1]}`));
+          const slug = MERGED[one[1]] ?? one[1];
+          const raw = (await env.HSA.get(`blog/${slug}`)) ?? (await env.HSA.get(`dbpost/${slug}`));
           const post = raw ? JSON.parse(raw) : null;
           return json(req, { post: post && (post.status ?? "published") === "published" ? post : null });
         }
@@ -843,6 +852,8 @@ export default {
     }
 
     if (req.method === "GET" || req.method === "HEAD") {
+      const merged = MERGED[path.match(/^\/blog\/([a-z0-9-]+)\/?$/)?.[1] ?? ""];
+      if (merged) return Response.redirect(`${url.origin}/blog/${merged}${url.search}`, 301);
       const page = await readablePage(req, env, path);
       if (page) return page;
     }

@@ -143,6 +143,13 @@ export interface BlogPost {
 
 export type BlogSummary = Omit<BlogPost, "body_markdown">;
 
+/** Near copies merged on Dec 29, 2026 (the worker redirects them; keep this list the same as MERGED there). */
+const MERGED_SLUGS = [
+  "cna-classes-in-stockton-hybrid-training-guide-2",
+  "cna-classes-in-stockton-hybrid-training-guide-3",
+  "cna-state-exam-prep-stockton-22-skills-guide-2",
+];
+
 /** Published AI blog posts from Cloudflare and the database, newest first. */
 export async function loadBlogList(): Promise<BlogSummary[]> {
   const bySlug = new Map<string, BlogSummary>();
@@ -163,6 +170,7 @@ export async function loadBlogList(): Promise<BlogSummary[]> {
   if (cloud.status === "fulfilled") {
     for (const p of cloud.value.posts ?? []) if (!bySlug.has(p.slug)) bySlug.set(p.slug, p);
   }
+  for (const slug of MERGED_SLUGS) bySlug.delete(slug);
   return [...bySlug.values()].sort(
     (a, b) => new Date(b.published_at ?? 0).getTime() - new Date(a.published_at ?? 0).getTime(),
   );
